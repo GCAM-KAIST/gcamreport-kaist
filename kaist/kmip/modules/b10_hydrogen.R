@@ -17,7 +17,7 @@
 ################################################################################
 
 add_hydrogen_rows <- function(data, prj, target_rgn = target_region) {
-  cat("\n=== Hydrogen rows from inputs by tech ===\n")
+  warning("\n=== Hydrogen rows from inputs by tech ===\n")
 
   inp <- tryCatch(getQuery(prj, "inputs by tech"), error = function(e) NULL)
   if (is.null(inp) || nrow(inp) == 0) {
