@@ -50,8 +50,11 @@ ref_scenario <- "cpM_ctl"
 # TRUE prints the diagnostic tables from modules a4 / b3 / b5 (CF check,
 # steel coal ratios, biomass share). FALSE keeps the step2 console output short.
 verbose_debug <- FALSE
-# bunker_mode: not set (default "split"); the standard gcam-9.1 xml pools Korea domestic and
-# international aviation / shipping, as in kaist9_low26.
+# The h2price2 runs used the standard gcam-9.1 xml (/data/shared/gcam-9.1/xml, built
+# 2026-06), which pools Korea domestic and international aviation / shipping, as in
+# kaist9_low26: re-split them. Set explicitly so a change of the default to "intl"
+# (for kaist9 master builds with the L154 split) does not change these runs.
+bunker_mode <- "split"
 # KMIP2025 MT reference workbook (steel coal split + process factor for b3/b6): the copy under
 # /home/jiheun/reporting/kmip is not readable from this account, so the built-in constants are used.
 mt_reference_path <- ""

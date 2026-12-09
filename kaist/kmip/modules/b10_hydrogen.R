@@ -13,7 +13,7 @@
 #     not electrolysis, so the filter is on technology "electrolysis". Replaces
 #     the b2 coefficient method, which multiplied all electrolysis output
 #     (nuclear and hybrid included, onsite left out) by the grid coefficient.
-# Must run after b2.
+# Independent of b2 (b2 no longer writes these rows); any position in part B.
 ################################################################################
 
 add_hydrogen_rows <- function(data, prj, target_rgn = target_region) {
@@ -21,7 +21,9 @@ add_hydrogen_rows <- function(data, prj, target_rgn = target_region) {
 
   inp <- tryCatch(getQuery(prj, "inputs by tech"), error = function(e) NULL)
   if (is.null(inp) || nrow(inp) == 0) {
-    warning("Skipped hydrogen rows (inputs by tech not in project)\n")
+    warning("b10: skipped hydrogen rows (inputs by tech not in project); ",
+            "Secondary Energy|Hydrogen|Import and Primary Energy|Electricity|Hydrogen stay empty",
+            call. = FALSE)
     return(data)
   }
   inp <- inp %>% filter(region == target_rgn, scenario %in% unique(data$Scenario))
