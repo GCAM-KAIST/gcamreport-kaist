@@ -32,7 +32,19 @@ rok_query_fixes <- list(
   # keyword in the model.
   list(title = "final energy consumption by sector and fuel",
        from  = "(exists(child::keyword/@final-energy)))]",
-       to    = "(exists(child::keyword/@final-energy)) or @name='HVC olefins' or @name='HVC aromatics' or @name='cracker furnace')]")
+       to    = "(exists(child::keyword/@final-energy)) or @name='HVC olefins' or @name='HVC aromatics' or @name='cracker furnace')]"),
+  # Electricity made outside the electricity sector: industrial cogeneration (the query names "industrial energy use",
+  # which GCAM 9.1 no longer has), CHP of district heat and industrial steam plants, steelworks and refinery power;
+  # on-site power goes to elect_td_ind.
+  list(title = "elec gen by gen tech",
+       from  = "(@name='electricity' or @name='elect_td_bld' or @name='industrial energy use')]",
+       to    = paste0("(@name='electricity' or @name='elect_td_bld' or @name='industrial energy use' or @name='other industrial energy use' or ",
+                      "@name='process heat food processing' or @name='process heat paper' or @name='waste biomass for paper' or ",
+                      "@name='district heat production' or @name='industrial steam production' or @name='iron and steel' or ",
+                      "@name='refining' or @name='refining fossil')]")),
+  list(title = "elec gen by gen tech",
+       from  = "*[@type='output' and (@name='electricity' or @name='elect_td_bld')]",
+       to    = "*[@type='output' and (@name='electricity' or @name='elect_td_bld' or @name='elect_td_ind')]")
 )
 
 # A variable and its parents: "A|B|C|D" -> A|B, A|B|C, A|B|C|D, plus

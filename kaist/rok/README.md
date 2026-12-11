@@ -32,7 +32,7 @@ step 2 (see "KMIP pipeline" below).
 
 The package joins every query strictly to its maps, and GCAM-ROK has names that GCAM 9.1 does not have.
 
-- `data/rok_map_rows.csv` holds the rows these names need: 385 names in 13 maps, one line each, either "reported
+- `data/rok_map_rows.csv` holds the rows these names need: 397 names in 13 maps, one line each, either "reported
   like an existing key" or with its variables (no commas inside a field). `patch_project_data()` adds them in memory
   after the KAIST overrides.
 - `tools/list_mapping_gaps.R` lists every missing name of a project in one pass (the package stops at the first).
@@ -48,6 +48,12 @@ The package joins every query strictly to its maps, and GCAM-ROK has names that 
   and furnaces to `Final Energy|Industry|Chemicals`; their inputs of `chemical energy use` and `cracker furnace` are not
   reported (the fuels of those sectors are). On run r26a this adds 2.3 EJ to South Korea's final energy in 2021 (non-energy
   use 0.18 to 2.22 EJ; KEEI 2.44 EJ gross) and 20.6 EJ to the world's (non-energy use 18.5 to 38.5 EJ).
+- The generation query ("elec gen by gen tech") also reads electricity made outside the electricity sector: industrial
+  cogeneration (the query names `industrial energy use`, a sector GCAM 9.1 no longer has, so this power was missing in
+  every region), the CHP of `district heat production` and `industrial steam production`, and steelworks and refinery
+  power (on-site power goes to `elect_td_ind`). On run r26a South Korea's generation in 2021 is 612.4 TWh against KEEI's
+  615.3 (before 519.5): coal with steelworks gases 226.5 (KEEI 226.6), gas 177.7 (175.5), oil 7.3 (7.3), bioenergy 11.5
+  (11.6), nuclear 158.0 (158.0).
 
 ## Step 2: emissions by inventory category
 

@@ -389,3 +389,15 @@ final_energy_map,sector;input,HVC olefins;cracker furnace,,NoReported,,,heat of 
 final_energy_map,sector;input,cracker furnace;gas,chemical energy use;gas,,,,fuel of steam cracker furnaces
 final_energy_map,sector;input,cracker furnace;electricity,chemical energy use;electricity,,,,electric cracker furnaces
 final_energy_map,sector;input,cracker furnace;H2 industrial pipeline,chemical energy use;hydrogen,,,,hydrogen-fired cracker furnaces
+secondary_energy_map,output;subsector;technology,electricity;biomass;biomass cogen,electricity;biomass;biomass (conv),,,,industrial cogeneration (autoproducer CHP)
+secondary_energy_map,output;subsector;technology,electricity;coal;coal cogen,electricity;coal;coal (conv pul),,,,industrial cogeneration (autoproducer CHP)
+secondary_energy_map,output;subsector;technology,electricity;gas;gas cogen,electricity;gas;gas (steam/CT),,,,industrial cogeneration (autoproducer CHP)
+secondary_energy_map,output;subsector;technology,electricity;refined liquids;refined liquids cogen,electricity;refined liquids;refined liquids (steam/CT),,,,industrial cogeneration (autoproducer CHP)
+secondary_energy_map,output;subsector;technology,electricity;hydrogen;hydrogen cogen,,Secondary Energy|Electricity|Hydrogen,yes,,industrial cogeneration on hydrogen
+secondary_energy_map,output;subsector;technology,electricity;biomass;biomass CHP,electricity;biomass;biomass (conv),,,,CHP of district heat and industrial steam plants
+secondary_energy_map,output;subsector;technology,electricity;coal;coal CHP,electricity;coal;coal (conv pul),,,,CHP of industrial steam plants
+secondary_energy_map,output;subsector;technology,electricity;gas;gas CHP,electricity;gas;gas (steam/CT),,,,CHP of district heat and industrial steam plants
+secondary_energy_map,output;subsector;technology,electricity;refined liquids;refined liquids CHP,electricity;refined liquids;refined liquids (steam/CT),,,,CHP of district heat and industrial steam plants
+secondary_energy_map,output;subsector;technology,electricity;BLASTFUR;BLASTFUR,electricity;coal;coal (conv pul),,,,power from steelworks gases (coal-derived)
+secondary_energy_map,output;subsector;technology,electricity;BLASTFUR;BLASTFUR with hydrogen,electricity;coal;coal (conv pul),,,,power from steelworks gases (coal-derived)
+secondary_energy_map,output;subsector;technology,electricity;oil refining;oil refining,electricity;refined liquids;refined liquids (steam/CT),,,,power from refinery gas
