@@ -378,3 +378,14 @@ energy_price_map,market,H2 central supplyDemand_int,,NoReported,,1,market of a m
 kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;regional coal;NA,,Emissions|Kyoto Gases|Energy|Supply|Solids,yes,1,as in co2_tech_map
 kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;traded LNG;NA,,Emissions|Kyoto Gases|Energy|Supply|Gases,yes,1,as in co2_tech_map
 kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;traded PAC pipeline gas;NA,,Emissions|Kyoto Gases|Energy|Supply|Gases,yes,1,as in co2_tech_map
+final_energy_map,sector;input,HVC olefins;refined liquids,chemical feedstocks;refined liquids,,,,feedstock of the chemical routes (non-energy use)
+final_energy_map,sector;input,HVC aromatics;refined liquids,chemical feedstocks;refined liquids,,,,feedstock of the chemical routes (non-energy use)
+final_energy_map,sector;input,HVC olefins;coal,chemical feedstocks;coal,,,,coal to olefins: feedstock and fuel in one input; booked as feedstock
+final_energy_map,sector;input,HVC olefins;gas,chemical energy use;gas,,,,fuel of steam crackers in regions without a cracker furnace sector
+final_energy_map,sector;input,HVC aromatics;gas,chemical energy use;gas,,,,fuel of aromatics plants
+final_energy_map,sector;input,HVC olefins;chemical energy use,,NoReported,,,service of the sector chemical energy use; its fuels are reported there
+final_energy_map,sector;input,HVC aromatics;chemical energy use,,NoReported,,,service of the sector chemical energy use; its fuels are reported there
+final_energy_map,sector;input,HVC olefins;cracker furnace,,NoReported,,,heat of the cracker furnaces; their fuels are reported there
+final_energy_map,sector;input,cracker furnace;gas,chemical energy use;gas,,,,fuel of steam cracker furnaces
+final_energy_map,sector;input,cracker furnace;electricity,chemical energy use;electricity,,,,electric cracker furnaces
+final_energy_map,sector;input,cracker furnace;H2 industrial pipeline,chemical energy use;hydrogen,,,,hydrogen-fired cracker furnaces

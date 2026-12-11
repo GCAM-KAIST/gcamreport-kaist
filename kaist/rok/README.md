@@ -32,7 +32,7 @@ step 2 (see "KMIP pipeline" below).
 
 The package joins every query strictly to its maps, and GCAM-ROK has names that GCAM 9.1 does not have.
 
-- `data/rok_map_rows.csv` holds the rows these names need: 374 names in 13 maps, one line each, either "reported
+- `data/rok_map_rows.csv` holds the rows these names need: 385 names in 13 maps, one line each, either "reported
   like an existing key" or with its variables (no commas inside a field). `patch_project_data()` adds them in memory
   after the KAIST overrides.
 - `tools/list_mapping_gaps.R` lists every missing name of a project in one pass (the package stops at the first).
@@ -42,6 +42,12 @@ The package joins every query strictly to its maps, and GCAM-ROK has names that 
 - One query of the package is changed for databases built before run r26a ("ag import vs. domestic supply"): the
   carbon carrier inputs were labelled Mt, and one of them sits on `regional natural gas`, whose nested subsectors
   stop ModelInterface in that query. From r26a the carriers are labelled GtC and the query runs as it is.
+- The final energy query ("final energy consumption by sector and fuel") also reads the sectors `HVC olefins`,
+  `HVC aromatics` and `cracker furnace`. They consume final energy but carry no final-energy keyword in the model, so
+  the query did not see them. Their naphtha and LPG go to `Final Energy|Non-Energy Use|Chemicals`, the fuel of crackers
+  and furnaces to `Final Energy|Industry|Chemicals`; their inputs of `chemical energy use` and `cracker furnace` are not
+  reported (the fuels of those sectors are). On run r26a this adds 2.3 EJ to South Korea's final energy in 2021 (non-energy
+  use 0.18 to 2.22 EJ; KEEI 2.44 EJ gross) and 20.6 EJ to the world's (non-energy use 18.5 to 38.5 EJ).
 
 ## Step 2: emissions by inventory category
 

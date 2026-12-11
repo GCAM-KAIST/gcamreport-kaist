@@ -27,7 +27,12 @@ rok_map_rows_file <- file.path(getwd(), "kaist/rok/data/rok_map_rows.csv")
 rok_query_fixes <- list(
   list(title = "ag import vs. domestic supply (Regional Armington competition)",
        from  = "contains(@name, 'regional'))",
-       to    = "(contains(@name, 'regional') and not(@name='regional natural gas')))")
+       to    = "(contains(@name, 'regional') and not(@name='regional natural gas')))"),
+  # The chemical routes and the cracker furnaces consume final energy (feedstock and fuel) but carry no final-energy
+  # keyword in the model.
+  list(title = "final energy consumption by sector and fuel",
+       from  = "(exists(child::keyword/@final-energy)))]",
+       to    = "(exists(child::keyword/@final-energy)) or @name='HVC olefins' or @name='HVC aromatics' or @name='cracker furnace')]")
 )
 
 # A variable and its parents: "A|B|C|D" -> A|B, A|B|C, A|B|C|D, plus
