@@ -1,0 +1,10 @@
+# IAMC variable that receives an owner's part of the pooled autoproducer plants (owner = inventory category code of kor_plant_owners_by_code.csv)
+code,iamc_variable
+1.A.1.b,Emissions|CO2|Energy|Supply|Liquids
+1.A.2.a,Emissions|CO2|Energy|Demand|Industry|Iron and Steel
+1.A.2.b,Emissions|CO2|Energy|Demand|Industry|Other Sector
+1.A.2.c,Emissions|CO2|Energy|Demand|Industry|Chemicals|Other Sector
+1.A.2.d,Emissions|CO2|Energy|Demand|Industry|Other Sector
+1.A.2.e,Emissions|CO2|Energy|Demand|Industry|Other Sector
+1.A.2.f,Emissions|CO2|Energy|Demand|Industry|Non-Metallic Minerals
+1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector

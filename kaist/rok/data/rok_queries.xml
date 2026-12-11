@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GCAM-ROK queries added to the step1 project (.dat) next to the gcamreport ones (settings: project_queries). -->
+<queries>
+    <!-- NF3 of the electronics industry (inventory 2.E). The package's emission queries do not return it. -->
+    <emissionsQueryBuilder title="NF3 emissions by subsector">
+        <axis1 name="GHG">GHG</axis1>
+        <axis2 name="Year">emissions</axis2>
+        <xPath buildList="true" dataName="emissions" group="false" sumAll="false">*[@type = 'sector']/*[@type = 'subsector']//*[@type = 'GHG' and @name = 'NF3']/emissions/node()</xPath>
+        <comments>Gg of NF3</comments>
+    </emissionsQueryBuilder>
+    <!-- The CO2_LULUCF_adj gas (KAIST LULUCF) that brings GCAM land-use CO2 to the coverage of the inventory, MtC.
+         Same query as kaist/kmip/data/nmsf2_queries.xml; used by the KMIP step2 module b9. -->
+    <emissionsQueryBuilder title="LULUCF inventory adjustment by region">
+        <axis1 name="GHG">GHG</axis1>
+        <axis2 name="Year">emissions</axis2>
+        <xPath buildList="true" dataName="emissions" group="false" sumAll="false">*[@type = 'sector' (:collapse:)]//*[@type = 'GHG' and @name = 'CO2_LULUCF_adj']/emissions/node()</xPath>
+        <comments>Inventory-coverage adjustment (South Korea only), MtC.</comments>
+    </emissionsQueryBuilder>
+    <!-- Output of the chemical routes (olefins and aromatics), Mt. The package's production query does not have these sectors. -->
+    <supplyDemandQuery title="high-value chemicals production by tech">
+        <axis1 name="technology">technology</axis1>
+        <axis2 name="Year">physical-output[@vintage]</axis2>
+        <xPath buildList="true" dataName="output" group="false" sumAll="false">*[@type='sector' and (@name='HVC olefins' or @name='HVC aromatics')]/*[@type='subsector']/*[@type='technology']/*[@type='output' and (@name='HVC olefins' or @name='HVC aromatics')]/physical-output/node()</xPath>
+        <comments>Mt</comments>
+    </supplyDemandQuery>
+</queries>

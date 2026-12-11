@@ -1,0 +1,12 @@
+# Sources of F-gases in GCAM-ROK and the node of the Kyoto tree that holds their inventory category.
+# subsector and family: * = all. family: HFC, PFC, SF6, NF3. node: the part of the variable after "Emissions|Kyoto Gases|".
+# The package books F-gases under energy demand or "Other"; the inventory has them all in sector 2.
+sector,subsector,family,inventory_code,node
+resid cooling modern,*,*,2.F.1,Product Use|ODS Substitutes
+comm cooling,*,*,2.F.1,Product Use|ODS Substitutes
+industrial processes,HCFC_22_Prod,*,2.F,Product Use|ODS Substitutes
+industrial processes,solvents,*,2.F,Product Use|ODS Substitutes
+urban processes,fire_exting,*,2.F.3,Product Use|ODS Substitutes
+industrial processes,semiconductors,*,2.E,Industrial Processes|Other Sector
+industrial processes,Al_Mg,*,2.C.4,Industrial Processes|Non-Ferrous Metals
+electricity_net_ownuse,*,SF6,2.G.1,Product Use|Other

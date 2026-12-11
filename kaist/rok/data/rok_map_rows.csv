@@ -1,0 +1,380 @@
+# Rows that GCAM-ROK names need in the package's mapping tables (GCAM 9.1), read by patch_project_data() in kaist/rok/functions.R.
+# One line per name. keys: the columns of the map that key and like give, separated by ";" (NA = no value).
+# like: an existing key of the map whose rows are copied; var: used when like is empty, NoReported or variables separated by ";".
+# chain: yes = each variable also counts in its parents (and in "...|Energy and Industrial Processes"). unit_conv: for var rows; empty = the map's usual value.
+# A name the package reports as missing (kaist/rok/tools/list_mapping_gaps.R lists them all) gets a line here.
+map,keys,key,like,var,chain,unit_conv,note
+ag_price_map,sector,HVC aromatics,,NoReported,,,not an agricultural commodity
+ag_price_map,sector,HVC olefins,,NoReported,,,not an agricultural commodity
+ag_price_map,sector,clinker,,NoReported,,,not an agricultural commodity
+ag_price_map,sector,collected scrap,,NoReported,,,not an agricultural commodity
+ag_price_map,sector,plastic waste treatment,,NoReported,,,not an agricultural commodity
+ag_price_map,sector,regional HVC aromatics,,NoReported,,,not an agricultural commodity
+ag_price_map,sector,regional HVC olefins,,NoReported,,,not an agricultural commodity
+ag_price_map,sector,regional cement,,NoReported,,,not an agricultural commodity
+ag_price_map,sector,regional clinker,,NoReported,,,not an agricultural commodity
+ag_price_map,sector,scrap,,NoReported,,,not an agricultural commodity
+co2_tech_map,sector;subsector;technology,HVC aromatics;aromatics plant;aromatics plant,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8
+co2_tech_map,sector;subsector;technology,HVC olefins;propane dehydrogenation;propane dehydrogenation,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8
+co2_tech_map,sector;subsector;technology,HVC olefins;steam cracking;LPG steam cracking,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8
+co2_tech_map,sector;subsector;technology,HVC olefins;steam cracking;naphtha steam cracking,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8
+co2_tech_map,sector;subsector;technology,cracker furnace;gas;gas,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8
+co2_tech_map,sector;subsector;technology,autoproducer electricity;fuel cell;fuel cell,,Emissions|CO2|Energy|Supply|Electricity,yes,3.666667,inventory 1.A.1.a
+co2_tech_map,sector;subsector;technology,autoproducer electricity;industry;biomass,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own power plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,autoproducer electricity;industry;coal,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own power plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,autoproducer electricity;industry;gas,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own power plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,autoproducer electricity;industry;gas CHP,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own power plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,autoproducer electricity;industry;refined liquids,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own power plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,clinker;clinker;clinker,cement;cement;cement,,,,inventory 2.A.1
+co2_tech_map,sector;subsector;technology,clinker;clinker;clinker high efficiency kiln,cement;cement;cement,,,,inventory 2.A.1
+co2_tech_map,sector;subsector;technology,district heat production;biomass;biomass,district heat;biomass;biomass,,,,inventory 1.A.1.a
+co2_tech_map,sector;subsector;technology,district heat production;biomass;biomass CHP,district heat;biomass;biomass,,,,inventory 1.A.1.a
+co2_tech_map,sector;subsector;technology,district heat production;gas;gas,district heat;gas;gas,,,,inventory 1.A.1.a
+co2_tech_map,sector;subsector;technology,district heat production;gas;gas CHP,district heat;gas;gas,,,,inventory 1.A.1.a
+co2_tech_map,sector;subsector;technology,district heat production;refined liquids;refined liquids,district heat;refined liquids;refined liquids,,,,inventory 1.A.1.a
+co2_tech_map,sector;subsector;technology,district heat production;refined liquids;refined liquids CHP,district heat;refined liquids;refined liquids,,,,inventory 1.A.1.a
+co2_tech_map,sector;subsector;technology,industrial steam production;biomass;biomass CHP,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,industrial steam production;biomass;biomass boiler,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,industrial steam production;coal;coal CHP,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,industrial steam production;gas;gas CHP,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,industrial steam production;gas;gas boiler,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,industrial steam production;refined liquids;refined liquids CHP,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,industrial steam production;refined liquids;refined liquids boiler,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,plastic waste treatment;chemical recycling;pyrolysis,,Emissions|CO2|Waste,yes,3.666667,inventory 5.C
+co2_tech_map,sector;subsector;technology,plastic waste treatment;energy recovery;energy recovery,,Emissions|CO2|Waste,yes,3.666667,inventory 5.C
+co2_tech_map,sector;subsector;technology,plastic waste treatment;incineration;incineration,,Emissions|CO2|Waste,yes,3.666667,inventory 5.C
+co2_tech_map,sector;subsector;technology,refining fossil;oil refining;oil refining,refining;oil refining;oil refining,,,,crude-only refinery good; inventory 1.A.1.b
+carbon_seq_tech_map,sector;technology,HVC aromatics;aromatics plant,,NoReported,,3.666667,feedstock carbon kept in products; not reported as capture or removal
+carbon_seq_tech_map,sector;technology,HVC olefins;LPG steam cracking,,NoReported,,3.666667,feedstock carbon kept in products; not reported as capture or removal
+carbon_seq_tech_map,sector;technology,HVC olefins;naphtha steam cracking,,NoReported,,3.666667,feedstock carbon kept in products; not reported as capture or removal
+carbon_seq_tech_map,sector;technology,cement;carbonatable,,NoReported,,3.666667,carbon the cement module books as not emitted; not reported as capture
+carbon_seq_tech_map,sector;technology,cement;cement LC3,,NoReported,,3.666667,less clinker in the cement booked as carbon not emitted; not capture
+carbon_seq_tech_map,sector;technology,plastic waste treatment;pyrolysis,,NoReported,,3.666667,plastic carbon to landfill or back to feedstock
+carbon_seq_tech_map,sector;technology,plastic waste treatment;energy recovery,,NoReported,,3.666667,plastic carbon to landfill or back to feedstock
+carbon_seq_tech_map,sector;technology,plastic waste treatment;incineration,,NoReported,,3.666667,plastic carbon to landfill or back to feedstock
+carbon_seq_tech_map,sector;technology,plastic waste treatment;landfill,,NoReported,,3.666667,plastic carbon to landfill or back to feedstock
+carbon_seq_tech_map,sector;technology,regional coal;Africa_Eastern coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Africa_Eastern crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Africa_Northern coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Africa_Northern crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Africa_Southern coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Africa_Southern crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Africa_Western coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Africa_Western crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Argentina coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Argentina crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Australia_NZ coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Australia_NZ crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Brazil coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Brazil crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Canada coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Canada crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Central America and Caribbean coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Central America and Caribbean crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Central Asia coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Central Asia crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;China coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;China crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Colombia coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Colombia crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;EU-12 coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;EU-12 crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;EU-15 coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;EU-15 crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Europe_Non_EU coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Europe_Non_EU crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;European Free Trade Association coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;European Free Trade Association crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;India coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;India crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Indonesia coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Indonesia crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Japan coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Japan crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Mexico coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Mexico crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Middle East coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Middle East crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Pakistan coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Pakistan crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Russia coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Russia crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;South Africa coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;South Africa crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;South America_Northern coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;South America_Northern crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;South America_Southern coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;South America_Southern crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;South Asia coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;South Asia crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;South Korea coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;South Korea crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Southeast Asia coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Southeast Asia crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Taiwan coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Taiwan crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;USA coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;USA crude oil,,NoReported,,3.666667,bilateral crude oil trade
+carbon_seq_tech_map,sector;technology,regional coal;Ukraine coal,,NoReported,,3.666667,bilateral coal trade
+carbon_seq_tech_map,sector;technology,regional oil;Ukraine crude oil,,NoReported,,3.666667,bilateral crude oil trade
+secondary_energy_map,output;subsector;technology,district heat;heat network;heat network,,Secondary Energy|Heat;Secondary Energy,,,heat delivered by the network; no split by fuel (the plants are in district heat production)
+secondary_energy_map,output;subsector;technology,refining fossil;oil refining;oil refining,refining;oil refining;oil refining,,,,crude-only refinery good
+final_energy_map,sector;input,ammonia;H2 central supply,ammonia;H2 central production,,,,
+final_energy_map,sector;input,iron and steel;H2 industrial pipeline,iron and steel;H2 industrial,,,,
+final_energy_map,sector;input,clinker;electricity,cement;electricity,,,,kiln electricity
+final_energy_map,sector;input,chemical energy use;industrial steam,chemical energy use;district heat,,,,steam bought from industrial steam plants (KEEI heat)
+final_energy_map,sector;input,other industrial energy use;industrial steam,other industrial energy use;district heat,,,,steam bought from industrial steam plants (KEEI heat)
+final_energy_map,sector;input,process heat food processing;industrial steam,process heat food processing;district heat,,,,steam bought from industrial steam plants (KEEI heat)
+final_energy_map,sector;input,process heat paper;industrial steam,process heat paper;district heat,,,,steam bought from industrial steam plants (KEEI heat)
+transport_final_en_map,sector;input;mode,trn_aviation_intl;refined liquids bunker;International Aviation,trn_aviation_intl;refined liquids bunkers;International Aviation,,,,
+transport_final_en_map,sector;input;mode,trn_shipping_intl;refined liquids bunker;International Ship,trn_shipping_intl;refined liquids bunkers;International Ship,,,,
+primary_energy_map,fuel,waste fuel carbon,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,lime process carbon,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,steel process carbon,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,gas carbon adjustment,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,bunker oil carbon,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,road fuel carbon,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,road fuel carbon credit,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,power fuel carbon,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,power fuel carbon credit,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,industry fuel carbon,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,industry fuel carbon credit,,NoReported,,1,carbon carrier input no energy
+production_map,sector,clinker,,NoReported,,,intermediate of cement
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;autoproducer electricity;industry,CH4;NA;other industrial energy use;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;autoproducer electricity;NA,CH4;NA;other industrial energy use;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;district heat production;biomass,CH4;NA;district heat;biomass,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;industrial steam production;biomass,CH4;NA;other industrial energy use;biomass,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;district heat production;NA,CH4;NA;district heat;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;industrial steam production;NA,CH4;NA;other industrial energy use;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;autoproducer electricity;industry,N2O;NA;other industrial energy use;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;autoproducer electricity;NA,N2O;NA;other industrial energy use;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;district heat production;biomass,N2O;NA;district heat;biomass,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;industrial steam production;biomass,N2O;NA;other industrial energy use;biomass,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;district heat production;NA,N2O;NA;district heat;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;industrial steam production;NA,N2O;NA;other industrial energy use;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;autoproducer electricity;industry,CO2;NA;other industrial energy use;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;autoproducer electricity;NA,CO2;NA;other industrial energy use;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;district heat production;biomass,CO2;NA;district heat;biomass,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;industrial steam production;biomass,CO2;NA;other industrial energy use;biomass,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;district heat production;NA,CO2;NA;district heat;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;industrial steam production;NA,CO2;NA;other industrial energy use;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;elec_biomass (IGCC);NA,CH4;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;elec_biomass (conv);NA,CH4;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;elec_coal (IGCC);NA,CH4;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;elec_coal (conv pul);NA,CH4;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;elec_gas (CC);NA,CH4;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;elec_gas (steam/CT);NA,CH4;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;elec_refined liquids (CC);NA,CH4;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;elec_refined liquids (steam/CT);NA,CH4;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;elec_biomass (IGCC);NA,N2O;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;elec_biomass (conv);NA,N2O;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;elec_coal (IGCC);NA,N2O;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;elec_coal (conv pul);NA,N2O;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;elec_gas (CC);NA,N2O;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;elec_gas (steam/CT);NA,N2O;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;elec_refined liquids (CC);NA,N2O;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;elec_refined liquids (steam/CT);NA,N2O;NA;electricity;NA,,,,CH4 and N2O of power plants sit on the cooling pass-through sectors
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;HVC aromatics;NA,,Emissions|Kyoto Gases|Industrial Processes|Chemicals|High-Value Chemicals,yes,1,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;HVC olefins;NA,,Emissions|Kyoto Gases|Industrial Processes|Chemicals|High-Value Chemicals,yes,1,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;cracker furnace;NA,,Emissions|Kyoto Gases|Industrial Processes|Chemicals|High-Value Chemicals,yes,1,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;clinker;NA,CO2;NA;cement;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;plastic waste treatment;NA,,Emissions|Kyoto Gases|Waste,yes,1,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;refining fossil;NA,CO2;NA;refining;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;autoproducer electricity;NA,CH4;other industrial energy use;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;industrial steam production;biomass,CH4;other industrial energy use;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;industrial steam production;NA,CH4;other industrial energy use;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;elec_biomass (IGCC);NA,CH4;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;elec_biomass (conv);NA,CH4;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;elec_coal (IGCC);NA,CH4;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;elec_coal (conv pul);NA,CH4;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;elec_gas (CC);NA,CH4;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;elec_gas (steam/CT);NA,CH4;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;elec_refined liquids (CC);NA,CH4;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;elec_refined liquids (steam/CT);NA,CH4;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;autoproducer electricity;NA,N2O;other industrial energy use;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;industrial steam production;biomass,N2O;other industrial energy use;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;industrial steam production;NA,N2O;other industrial energy use;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;elec_biomass (IGCC);NA,N2O;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;elec_biomass (conv);NA,N2O;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;elec_coal (IGCC);NA,N2O;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;elec_coal (conv pul);NA,N2O;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;elec_gas (CC);NA,N2O;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;elec_gas (steam/CT);NA,N2O;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;elec_refined liquids (CC);NA,N2O;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;elec_refined liquids (steam/CT);NA,N2O;electricity;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,BC;district heat production;biomass,BC;district heat;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,BC;district heat production;NA,BC;district heat;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;district heat production;biomass,CH4;district heat;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;district heat production;NA,CH4;district heat;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CO;district heat production;biomass,CO;district heat;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,CO;district heat production;NA,CO;district heat;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;district heat production;biomass,N2O;district heat;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;district heat production;NA,N2O;district heat;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,NH3;district heat production;biomass,NH3;district heat;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,NH3;district heat production;NA,NH3;district heat;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,NMVOC;district heat production;biomass,NMVOC;district heat;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,NMVOC;district heat production;NA,NMVOC;district heat;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,NOx;district heat production;biomass,NOx;district heat;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,NOx;district heat production;NA,NOx;district heat;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,OC;district heat production;biomass,OC;district heat;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,OC;district heat production;NA,OC;district heat;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,SO2_2;district heat production;biomass,SO2_2;district heat;biomass,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,SO2_2;district heat production;NA,SO2_2;district heat;NA,,,,
+water_map,sector;subsector,regional coal;Africa_Eastern coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Africa_Eastern crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Africa_Northern coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Africa_Northern crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Africa_Southern coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Africa_Southern crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Africa_Western coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Africa_Western crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Argentina coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Argentina crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Australia_NZ coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Australia_NZ crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Brazil coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Brazil crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Canada coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Canada crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Central America and Caribbean coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Central America and Caribbean crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Central Asia coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Central Asia crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;China coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;China crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Colombia coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Colombia crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;EU-12 coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;EU-12 crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;EU-15 coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;EU-15 crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Europe_Non_EU coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Europe_Non_EU crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;European Free Trade Association coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;European Free Trade Association crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;India coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;India crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Indonesia coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Indonesia crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Japan coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Japan crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Mexico coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Mexico crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Middle East coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Middle East crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Pakistan coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Pakistan crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Russia coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Russia crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;South Africa coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;South Africa crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;South America_Northern coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;South America_Northern crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;South America_Southern coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;South America_Southern crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;South Asia coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;South Asia crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;South Korea coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;South Korea crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Southeast Asia coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Southeast Asia crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Taiwan coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Taiwan crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;USA coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;USA crude oil,regional oil;imported crude oil,,,,
+water_map,sector;subsector,regional coal;Ukraine coal,regional coal;imported coal,,,,
+water_map,sector;subsector,regional oil;Ukraine crude oil,regional oil;imported crude oil,,,,
+energy_price_map,market,H2 central supply,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,H2 industrial pipeline,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,autoproducer electricity,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,cracker furnace,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,district heat production,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,elect_td_indDemand_int,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,industrial steam,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,industrial steam production,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,other chemicals,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,process heat cement ccs,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,refined liquids bunker,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,refined liquids export,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,refining fossil,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,refining fossilDemand_int,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,GBFSlag,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,HVC aromatics,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,HVC olefins,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,aromatic co-products,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,bunker carbon exemption,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,bunker oil carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,cement waste fuel carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,clinker,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,collected scrap,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,derivative process carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,flyash,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,gas carbon adjustment,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,industry fuel carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,industry fuel carbon credit,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,lime process carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,obsolete scrap,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,olefin co-products,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,plastic carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,plastic scrap,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,plastic waste treatment,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,power fuel carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,power fuel carbon credit,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,regional HVC aromatics,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,regional HVC olefins,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,regional cement,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,regional clinker,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,road fuel carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,road fuel carbon credit,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,scrap,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,steel process carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,waste fuel carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,ammoniaDemand_int,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,autoproducer electricity-fixed-output,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,other chemicals-tfe,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,regional cement-tfe,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,globalclay,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,globalflyash calibration,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,globalGBFSlag calibration,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,globalgypsum,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,globalsilicate rock,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+res_extraction_map,resource,GBFSlag,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,GBFSlag calibration,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,aromatic co-products,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,bunker carbon exemption,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,bunker oil carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,cement waste fuel carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,clay,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,derivative process carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,flyash,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,flyash calibration,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,gas carbon adjustment,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,gypsum,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,industry fuel carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,industry fuel carbon credit,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,lime process carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,obsolete scrap,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,olefin co-products,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,plastic carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,plastic scrap,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,power fuel carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,power fuel carbon credit,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,road fuel carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,road fuel carbon credit,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,silicate rock,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,steel process carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,waste fuel carbon,,NoReported,,,material or carbon carrier not an energy resource
+co2_tech_map,sector;subsector;technology,HVC olefins;steam cracking;ethane steam cracking,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8 (other regions)
+co2_tech_map,sector;subsector;technology,HVC olefins;coal to olefins;coal to olefins,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8 (other regions)
+co2_tech_map,sector;subsector;technology,regional coal;South Korea coal;South Korea coal,,Emissions|CO2|Energy|Supply|Solids,yes,3.666667,importers of Korean coal: its carbon content differs from the importer's coefficient (below 0.01 Mt)
+co2_tech_map,sector;subsector;technology,traded LNG;South Korea traded LNG;South Korea traded LNG,,Emissions|CO2|Energy|Supply|Gases,yes,3.666667,Korean gas has its own carbon coefficient (below 0.01 Mt)
+co2_tech_map,sector;subsector;technology,traded PAC pipeline gas;South Korea traded PAC pipeline gas;South Korea traded PAC pipeline gas,,Emissions|CO2|Energy|Supply|Gases,yes,3.666667,Korean gas has its own carbon coefficient (below 0.02 Mt)
+carbon_seq_tech_map,sector;technology,cement;cement SCMlime,,NoReported,,3.666667,less clinker in the cement booked as carbon not emitted; not capture
+carbon_seq_tech_map,sector;technology,clinker;calciner capture,cement;cement CCS,,,,capture at the kiln
+carbon_seq_tech_map,sector;technology,HVC olefins;ethane steam cracking,,NoReported,,3.666667,feedstock carbon kept in products; not reported as capture or removal
+carbon_seq_tech_map,sector;technology,HVC olefins;coal to olefins,,NoReported,,3.666667,feedstock carbon kept in products; not reported as capture or removal
+carbon_seq_tech_map,sector;technology,HVC olefins;propane dehydrogenation,,NoReported,,3.666667,feedstock carbon kept in products; not reported as capture or removal
+energy_price_map,market,H2 central supplyDemand_int,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;regional coal;NA,,Emissions|Kyoto Gases|Energy|Supply|Solids,yes,1,as in co2_tech_map
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;traded LNG;NA,,Emissions|Kyoto Gases|Energy|Supply|Gases,yes,1,as in co2_tech_map
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;traded PAC pipeline gas;NA,,Emissions|Kyoto Gases|Energy|Supply|Gases,yes,1,as in co2_tech_map

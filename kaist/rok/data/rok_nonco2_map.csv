@@ -1,0 +1,7 @@
+# GCAM-ROK sectors whose CH4 and N2O belong to another node than the package's map gives them.
+# node: the part of the variable after "Emissions|<gas>|". The emissions of these sectors come from the fuel they burn,
+# which the inventory reports with manufacturing (1.A.2); the package books them as industrial processes.
+sector,inventory_code,node
+iron and steel,1.A.2.a,Energy|Demand|Industry
+ammonia,1.A.2.c,Energy|Demand|Industry
+waste biomass for paper,1.A.2.d,Energy|Demand|Industry

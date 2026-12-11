@@ -1,0 +1,108 @@
+# Inventory category (Republic of Korea, 2006 IPCC Guidelines) linked to the IAMC variables of the report, by gas.
+# gas: CO2, CH4, N2O, HFCs, PFCs, SF6, NF3, or GHG (all gases, the Kyoto rows). weight: the variable is added with this weight;
+#   for the other gases it also converts to Mt CO2-eq (AR5: CH4 28 per Mt, N2O 0.265 per kt, HFC 1.3, PFC 6.63, SF6 23.5, NF3 16.1 per kt).
+# group = the level at which the model and the inventory can be compared today; a category marked "planned" has no carrier of its own in the model yet.
+gas,inventory_code,inventory_name,group,iamc_variable,weight,status,note
+CO2,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|CO2|Energy|Supply|Electricity,1,ready,utility power plants and fuel cells
+CO2,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|CO2|Energy|Supply|Heat,1,ready,utility CHP and heat-only plants
+CO2,1.A.1.b,Petroleum refining,1.A.1.b+c,Emissions|CO2|Energy|Supply|Liquids,1,ready,refinery fuel and refinery-owned plants
+CO2,1.A.1.c,Manufacture of solid fuels and other energy industries,1.A.1.b+c,Emissions|CO2|Energy|Supply|Other,1,planned,booked with the refinery in the model
+CO2,1.A.2.a,Iron and steel,1.A.2.a,Emissions|CO2|Energy|Demand|Industry|Iron and Steel,1,ready,coke ovens and fuel use; the steelworks' gas power plants from 2000
+CO2,1.A.2.b,Non-ferrous metals,1.A.2.b+d+e+g,Emissions|CO2|Energy|Demand|Industry|Non-Ferrous Metals,1,planned,inside other industry in the model
+CO2,1.A.2.c,Chemicals,1.A.2.c,Emissions|CO2|Energy|Demand|Industry|Chemicals,1,ready,fuel of the chemical industry and of the plants it owns
+CO2,1.A.2.d,"Pulp, paper and print",1.A.2.b+d+e+g,Emissions|CO2|Energy|Demand|Industry|Other Sector,1,ready,own sector in the model; no IAMC variable of its own
+CO2,1.A.2.e,"Food processing, beverages and tobacco",1.A.2.b+d+e+g,Emissions|CO2|Energy|Demand|Industry|Other Sector,1,ready,own sector in the model; no IAMC variable of its own
+CO2,1.A.2.f,Non-metallic minerals,1.A.2.f,Emissions|CO2|Energy|Demand|Industry|Non-Metallic Minerals,1,ready,kiln and furnace fuel
+CO2,1.A.2.g,Other manufacturing and construction,1.A.2.b+d+e+g,Emissions|CO2|Energy|Demand|Industry|Other Sector,1,ready,
+CO2,1.A.3.a,Domestic aviation,1.A.3.a,Emissions|CO2|Energy|Demand|Transportation|Domestic Aviation,1,ready,
+CO2,1.A.3.b,Road transportation,1.A.3.b,Emissions|CO2|Energy|Demand|Transportation|Bus,1,ready,
+CO2,1.A.3.b,Road transportation,1.A.3.b,Emissions|CO2|Energy|Demand|Transportation|Light-Duty Vehicle,1,ready,
+CO2,1.A.3.b,Road transportation,1.A.3.b,Emissions|CO2|Energy|Demand|Transportation|Truck,1,ready,
+CO2,1.A.3.c,Railways,1.A.3.c,Emissions|CO2|Energy|Demand|Transportation|Rail,1,ready,
+CO2,1.A.3.d,Domestic navigation,1.A.3.d,Emissions|CO2|Energy|Demand|Transportation|Domestic Shipping,1,ready,
+CO2,1.A.3.e,Other transportation,1.A.3.e,,1,planned,not in the model (0.1 to 0.6 Mt)
+CO2,1.A.4.a,Commercial and institutional,1.A.4.a+1.A.5,Emissions|CO2|Energy|Demand|Commercial,1,ready,holds military fuel in the model
+CO2,1.A.4.b,Residential,1.A.4.b,Emissions|CO2|Energy|Demand|Residential,1,ready,
+CO2,1.A.4.c,"Agriculture, forestry and fishing",1.A.4.c,Emissions|CO2|Energy|Demand|AFOFI,1,ready,
+CO2,1.A.5,Other (not specified elsewhere),1.A.4.a+1.A.5,Emissions|CO2|Energy|Demand|Other Sector,1,planned,military fuel; in commercial in the model
+CO2,1.B,Fugitive emissions from fuels,1.B,Emissions|CO2|Energy|Supply|Fugitive,1,ready,
+CO2,2.A.1,Cement production,2.A,Emissions|CO2|Industrial Processes|Cement,1,ready,
+CO2,2.A.2-4,"Lime, glass and other carbonate use",2.A,Emissions|CO2|Industrial Processes|Non-Metallic Minerals,1,ready,carried by blast furnace steel in the model
+CO2,2.B,Chemical industry,2.B,Emissions|CO2|Industrial Processes|Chemicals,1,ready,
+CO2,2.C.1,Iron and steel production,2.C.1,Emissions|CO2|Industrial Processes|Iron and Steel,1,ready,blast furnace carbon balance and carbonates and electrodes
+CO2,5.C,Incineration of waste,5.C,Emissions|CO2|Waste,1,ready,
+CH4,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|CH4|Energy|Supply|Electricity,28,ready,factors of the inventory on the plants' fuel
+CH4,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|CH4|Energy|Supply|Heat,28,ready,
+CH4,1.A.1.b,Petroleum refining,1.A.1.b+c+1.A.2,Emissions|CH4|Energy|Demand|Industry,28,ready,one group in the model: refineries have no carrier of their own for this gas
+CH4,1.A.1.c,Manufacture of solid fuels and other energy industries,1.A.1.b+c+1.A.2,Emissions|CH4|Energy|Demand|Industry,28,ready,one group in the model: refineries have no carrier of their own for this gas
+CH4,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|CH4|Energy|Demand|Industry,28,ready,one group in the model: refineries have no carrier of their own for this gas
+CH4,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|CH4|Energy|Supply|Liquids,28,ready,
+CH4,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|CH4|Energy|Supply|Solids,28,ready,
+CH4,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|CH4|Energy|Supply|Gases,28,ready,
+CH4,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|CH4|Energy|Supply|Other,28,ready,
+CH4,1.A.3.b,Road transportation,1.A.3.b,Emissions|CH4|Energy|Demand|Transportation|Bus,28,ready,
+CH4,1.A.3.b,Road transportation,1.A.3.b,Emissions|CH4|Energy|Demand|Transportation|Light-Duty Vehicle,28,ready,
+CH4,1.A.3.b,Road transportation,1.A.3.b,Emissions|CH4|Energy|Demand|Transportation|Truck,28,ready,
+CH4,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|CH4|Energy|Demand|Transportation|Domestic Aviation,28,ready,
+CH4,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|CH4|Energy|Demand|Transportation|Rail,28,ready,
+CH4,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|CH4|Energy|Demand|Transportation|Domestic Shipping,28,ready,
+CH4,1.A.4.a,Commercial and institutional,1.A.4.a+1.A.5,Emissions|CH4|Energy|Demand|Commercial,28,ready,
+CH4,1.A.5,Non-specified,1.A.4.a+1.A.5,,28,planned,military fuel is in commercial in the model
+CH4,1.A.4.b,Residential,1.A.4.b,Emissions|CH4|Energy|Demand|Residential,28,ready,
+CH4,1.A.4.c,"Agriculture, forestry and fishing",1.A.4.c,Emissions|CH4|Energy|Demand|AFOFI,28,ready,
+CH4,1.B,Fugitive emissions from fuels,1.B,Emissions|CH4|Energy|Supply|Fugitive,28,ready,
+CH4,2,Industrial processes and product use,2,Emissions|CH4|Industrial Processes,28,ready,
+CH4,2,Industrial processes and product use,2,Emissions|CH4|Product Use,28,ready,
+CH4,3.F,Field burning of agricultural residues,3.F,Emissions|CH4|AFOLU|Agricultural Waste Burning,28,ready,
+CH4,5,Waste,5,Emissions|CH4|Waste,28,ready,
+CH4,1.D,International bunkers (memo item),1.D memo,Emissions|CH4|Energy|Demand|Bunkers,28,ready,not in the national total
+N2O,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|N2O|Energy|Supply|Electricity,0.265,ready,factors of the inventory on the plants' fuel
+N2O,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|N2O|Energy|Supply|Heat,0.265,ready,
+N2O,1.A.1.b,Petroleum refining,1.A.1.b+c+1.A.2,Emissions|N2O|Energy|Demand|Industry,0.265,ready,one group in the model: refineries have no carrier of their own for this gas
+N2O,1.A.1.c,Manufacture of solid fuels and other energy industries,1.A.1.b+c+1.A.2,Emissions|N2O|Energy|Demand|Industry,0.265,ready,one group in the model: refineries have no carrier of their own for this gas
+N2O,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|N2O|Energy|Demand|Industry,0.265,ready,one group in the model: refineries have no carrier of their own for this gas
+N2O,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|N2O|Energy|Supply|Liquids,0.265,ready,
+N2O,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|N2O|Energy|Supply|Solids,0.265,ready,
+N2O,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|N2O|Energy|Supply|Gases,0.265,ready,
+N2O,1.A.2,Manufacturing industries and construction,1.A.1.b+c+1.A.2,Emissions|N2O|Energy|Supply|Other,0.265,ready,
+N2O,1.A.3.b,Road transportation,1.A.3.b,Emissions|N2O|Energy|Demand|Transportation|Bus,0.265,ready,
+N2O,1.A.3.b,Road transportation,1.A.3.b,Emissions|N2O|Energy|Demand|Transportation|Light-Duty Vehicle,0.265,ready,
+N2O,1.A.3.b,Road transportation,1.A.3.b,Emissions|N2O|Energy|Demand|Transportation|Truck,0.265,ready,
+N2O,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|N2O|Energy|Demand|Transportation|Domestic Aviation,0.265,ready,
+N2O,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|N2O|Energy|Demand|Transportation|Rail,0.265,ready,
+N2O,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|N2O|Energy|Demand|Transportation|Domestic Shipping,0.265,ready,
+N2O,1.A.4.a,Commercial and institutional,1.A.4.a+1.A.5,Emissions|N2O|Energy|Demand|Commercial,0.265,ready,
+N2O,1.A.5,Non-specified,1.A.4.a+1.A.5,,0.265,planned,military fuel is in commercial in the model
+N2O,1.A.4.b,Residential,1.A.4.b,Emissions|N2O|Energy|Demand|Residential,0.265,ready,
+N2O,1.A.4.c,"Agriculture, forestry and fishing",1.A.4.c,Emissions|N2O|Energy|Demand|AFOFI,0.265,ready,
+N2O,1.B,Fugitive emissions from fuels,1.B,Emissions|N2O|Energy|Supply|Fugitive,0.265,ready,
+N2O,2,Industrial processes and product use,2,Emissions|N2O|Industrial Processes,0.265,ready,
+N2O,2,Industrial processes and product use,2,Emissions|N2O|Product Use,0.265,ready,
+N2O,3.F,Field burning of agricultural residues,3.F,Emissions|N2O|AFOLU|Agricultural Waste Burning,0.265,ready,
+N2O,5,Waste,5,Emissions|N2O|Waste,0.265,ready,
+N2O,1.D,International bunkers (memo item),1.D memo,Emissions|N2O|Energy|Demand|Bunkers,0.265,ready,not in the national total
+CH4,3.A,Enteric fermentation,3.A+3.B,Emissions|CH4|AFOLU|Agriculture|Livestock,28,ready,one input per animal product in the model
+CH4,3.B,Manure management,3.A+3.B,,28,planned,with enteric fermentation in the model
+CH4,3.C,Rice cultivation,3.C,Emissions|CH4|AFOLU|Agriculture|Rice,28,ready,
+N2O,3.B,Manure management,3.B,Emissions|N2O|AFOLU|Agriculture|Livestock,0.265,ready,
+N2O,3.D,Agricultural soils,3.D,Emissions|N2O|AFOLU|Agriculture|Managed Soils,0.265,ready,
+N2O,3.D,Agricultural soils,3.D,Emissions|N2O|AFOLU|Agriculture|Rice,0.265,ready,soils of rice fields
+HFCs,2,"HFCs (2.B.9, 2.E, 2.F)",2,Emissions|HFC,1.3,ready,kt HFC134a-equivalent
+PFCs,2,"PFCs (2.C.3, 2.E, 2.F)",2,Emissions|PFC,6.63,ready,kt CF4-equivalent
+SF6,2,"SF6 (2.C.4, 2.E, 2.G)",2,Emissions|SF6,23.5,ready,
+NF3,2,"NF3 (2.B.9, 2.E)",2,Emissions|NF3,16.1,ready,not a variable of the template; inside the Kyoto rows
+GHG,1,Energy,1,Emissions|Kyoto Gases|Energy,1,ready,
+GHG,1,Energy,1,Emissions|Kyoto Gases|Energy|Demand|Bunkers,-1,ready,international bunkers are a memo item
+GHG,2,Industrial processes and product use,2,Emissions|Kyoto Gases|Industrial Processes,1,ready,
+GHG,2,Industrial processes and product use,2,Emissions|Kyoto Gases|Product Use,1,ready,
+GHG,3,Agriculture,3,Emissions|Kyoto Gases|AFOLU|Agriculture,1,ready,
+GHG,3,Agriculture,3,Emissions|Kyoto Gases|AFOLU|Agricultural Waste Burning,1,ready,
+GHG,5,Waste,5,Emissions|Kyoto Gases|Waste,1,ready,
+GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|Energy,1,ready,
+GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|Energy|Demand|Bunkers,-1,ready,
+GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|Industrial Processes,1,ready,
+GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|Product Use,1,ready,
+GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|AFOLU|Agriculture,1,ready,
+GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|AFOLU|Agricultural Waste Burning,1,ready,
+GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|Waste,1,ready,
+GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|Other,1,ready,

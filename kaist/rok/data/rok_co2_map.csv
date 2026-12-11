@@ -1,0 +1,23 @@
+# GCAM-ROK technologies and the IAMC variable of the inventory category they belong to (CO2). Read after the package's GCAM 9.1 map; a row here replaces it.
+# subsector and technology: * = every subsector or technology of the sector (the category is the same for all of them).
+# rule: map = the technology's CO2 goes to the variable; owner = split by the owner table (kor_plant_owners_by_code.csv) by the technology's fuel;
+#       carrier = the technology's process carbon inputs (rok_carbon_carriers.csv) go to their own variables, the rest to the variable named here.
+# first_year, iamc_variable_before: the variable named here applies from first_year; earlier years go to iamc_variable_before (the inventory books these plants with iron and steel from 2000).
+sector,subsector,technology,rule,inventory_code,iamc_variable,first_year,iamc_variable_before
+district heat production,*,*,map,1.A.1.a,Emissions|CO2|Energy|Supply|Heat,,
+autoproducer electricity,fuel cell,*,map,1.A.1.a,Emissions|CO2|Energy|Supply|Electricity,,
+autoproducer electricity,industry,gas,map,1.A.2.a,Emissions|CO2|Energy|Demand|Industry|Iron and Steel,2000,Emissions|CO2|Energy|Demand|Industry|Other Sector
+autoproducer electricity,industry,gas CHP,map,1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector,,
+autoproducer electricity,industry,*,owner,1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector,,
+industrial steam production,*,*,owner,1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector,,
+refining fossil,*,*,map,1.A.1.b,Emissions|CO2|Energy|Supply|Liquids,,
+iron and steel,*,*,carrier,1.A.2.a,Emissions|CO2|Energy|Demand|Industry|Iron and Steel,,
+process heat cement,*,*,map,1.A.2.f,Emissions|CO2|Energy|Demand|Industry|Non-Metallic Minerals,,
+clinker,*,*,map,2.A.1,Emissions|CO2|Industrial Processes|Cement,,
+cracker furnace,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,,
+HVC olefins,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,,
+HVC aromatics,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,,
+chemical feedstocks,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|Other Sector,,
+other industrial feedstocks,*,*,map,2.D,Emissions|CO2|Product Use|Non-Energy Use,,
+construction feedstocks,*,*,map,2.D,Emissions|CO2|Product Use|Non-Energy Use,,
+plastic waste treatment,*,*,map,5.C,Emissions|CO2|Waste,,

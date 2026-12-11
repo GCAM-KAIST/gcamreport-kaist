@@ -28,6 +28,7 @@ gcamreport-kaist/
 │   │   ├── functions.R        # K-TRACES data overrides (patch_project_data, applied by the core step1 hook)
 │   │   ├── build_ktraces_workbook.R  # Merged step1 report -> K-TRACES workbook (South Korea, USD_2025)
 │   │   └── data/              # USD deflator csv (FRED A191RD3A086NBEA)
+│   ├── rok/                   # GCAM-ROK databases: map rows for its names, emissions by inventory category (rok/README.md)
 │   └── kmip/                  # KMIP submissions only
 │       ├── config/                # Run settings, one file per run (kaist9_low26.R, kaist9_hlm.R, nmsf2_k9l.R)
 │       ├── step2_adjust.R         # Korea adjustments, one module per rule (modules/)
