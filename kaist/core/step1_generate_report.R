@@ -126,6 +126,13 @@ if (multi) {
 }
 ########################################################################
 
+########## Checksum: every total against the sum of its parts ##########
+# kaist/core/checksum.R: other = total - sum(parts) for every variable with parts, and what other is.
+source(file.path(getwd(), "kaist/core/checksum.R"))
+run_checksum(file.path(output_dir, paste0(run_name, ".xlsx")), file.path(output_dir, run_name),
+             version = paste0("v", version_number))
+########################################################################
+
 cat("\n=== Step 1 Complete ===\n")
 for (lb in names(job_results)) {
   cat(sprintf("  %-12s report:  %s\n  %-12s project: %s\n",
