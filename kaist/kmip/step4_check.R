@@ -35,6 +35,9 @@ for (f in list.files(file.path(getwd(), "kaist/kmip/modules/validate"), pattern 
                      full.names = TRUE)) {
   source(f)
 }
+# Project hook: a settings file may define project_check_exceptions (rows of the shape of check_exceptions) for the
+# step2 changes of one project (e.g. kaist/rok/functions.R).
+if (exists("project_check_exceptions")) check_exceptions <- dplyr::bind_rows(project_check_exceptions, check_exceptions)
 ##################################
 
 ########## CLI arguments ##########
@@ -136,7 +139,7 @@ if ("B" %in% checkpoints) {
       add(checkpoint_b2(pre, korea, check_exceptions, check_tol_rel_b))
       add(identity_b3(korea, check_tol_rel_b))
       add(identity_b5(pre, korea, check_b5_pairs, check_tol_rel_b))
-      add(identity_b6(pre, korea, check_tol_rel_b))
+      if (!"b6" %in% get0("step2_skip", ifnotfound = character(0))) add(identity_b6(pre, korea, check_tol_rel_b))
     })
   } else skip("B", "B2 needs step2 csv and korea csv")
 }

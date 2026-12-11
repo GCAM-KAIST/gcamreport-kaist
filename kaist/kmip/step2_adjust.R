@@ -39,6 +39,11 @@ devtools::load_all(".", reset = TRUE)
 # KAIST data overrides, in memory only (kaist/core/functions.R::patch_gcam_data).
 # Must run after load_all.
 patch_gcam_data(paste0("v", version_number))
+# Project hook, as in step1: data overrides that belong to one project.
+if (exists("patch_project_data", mode = "function")) {
+  patch_project_data(paste0("v", version_number))
+  inject_kaist_data()
+}
 library(dplyr)
 library(tidyr)
 library(readxl)
@@ -110,8 +115,13 @@ data <- recalc_vintage_capacity(data, prj, cf_rgn, cf_gcam)
 # (gcamreport double-counting bug fix; must run after a2/a4)
 data <- enforce_capacity_consistency(data)
 
-# a6: relabel High-Value Chemicals unit Mt/yr -> EJ/yr (gcamreport bug fix)
-data <- fix_hvc_units(data)
+# a6: relabel High-Value Chemicals unit Mt/yr -> EJ/yr (gcamreport bug fix).
+# Settings: step2_skip names modules to leave out, e.g. "a6" for a model whose chemical routes are in Mt.
+if (!"a6" %in% get0("step2_skip", ifnotfound = character(0))) data <- fix_hvc_units(data)
+
+# Project hook: a settings file may define project_step2(data, prj) for adjustments of one project that run on all
+# regions before Part B (e.g. kaist/rok/functions.R: emission rows by inventory category).
+if (exists("project_step2", mode = "function")) data <- project_step2(data, prj)
 
 ########## Save All Regions Data ##########
 csv_file <- file.path(output_dir, paste0(run_name, ".csv"))
@@ -157,8 +167,9 @@ data_korea <- add_vehicle_capacity(data_korea, ref_scenario)
 # by (1 - share) so the biomass part is moved, not double-counted
 data_korea <- split_biomass_liquids(data_korea)
 
-# b6: split steel process emissions out of the steel CO2 row (needs b3)
-data_korea <- add_steel_process_emissions(data_korea)
+# b6: split steel process emissions out of the steel CO2 row (needs b3).
+# Settings: step2_skip names modules to leave out, e.g. "b6" for a model that carries steel process CO2 itself.
+if (!"b6" %in% get0("step2_skip", ifnotfound = character(0))) data_korea <- add_steel_process_emissions(data_korea)
 
 # b8: CCS by demand sector without feedstock carbon (geological storage only)
 data_korea <- add_geological_ccs(data_korea, prj)
@@ -170,6 +181,9 @@ data_korea <- add_lulucf_adjustment(data_korea, prj)
 # b10: hydrogen import and grid electricity into electrolysis (central and
 # onsite) from the inputs by tech query; independent of b2
 data_korea <- add_hydrogen_rows(data_korea, prj)
+
+# Project hook: project_step2_korea(data_korea, prj) for rows of one project in the Korea data.
+if (exists("project_step2_korea", mode = "function")) data_korea <- project_step2_korea(data_korea, prj)
 
 ########## Save Korea Data ##########
 korea_output <- file.path(output_dir, paste0(run_name, "_korea.csv"))
