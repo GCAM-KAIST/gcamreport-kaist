@@ -79,16 +79,4 @@ o <- rok_kyoto_add_left_out(rep2, rs, sub[0, ], smap, 28, 265, skip = "R1", temp
 stopifnot(all.equal(get(o, "World2", "Emissions|Kyoto Gases"), c(10, 20 + 11)), all.equal(get(o, "World", "Emissions|Kyoto Gases"), c(110, 120 + 11)),
           all.equal(get(o, "World2", "Emissions|Kyoto Gases|Energy|Supply|Fugitive"), c(0, 11)), all.equal(attr(o, "added")$resource[["2021"]], 11))
 
-# Production of high-value chemicals (functions.R): Mt of the routes for every region; Production|Chemicals and World move by the change
-source(file.path(getwd(), "kaist/rok/functions.R"))
-mt <- "Mt/yr"
-rp <- rbind(row("R1", "Production|Chemicals", mt, 0.9, 1.0), row("R1", "Production|Chemicals|High-Value Chemicals", mt, 0.5, 0.6),
-            row("R1", "Production|Chemicals|Ammonia", mt, 0.4, 0.4), row("R2", "Production|Chemicals|Ammonia", mt, 1, 1),
-            row("World", "Production|Chemicals", mt, 1.9, 2.0), row("World", "Production|Chemicals|High-Value Chemicals", mt, 0.5, 0.6))
-q <- data.frame(scenario = "S", region = c("R1", "R1", "R1", "R2", "R2"), technology = "t", year = c(2005, 2021, 2021, 2005, 2021),
-                value = c(30, 25, 15, 10, 20), stringsAsFactors = FALSE)
-h <- rok_hvc_production(rp, list(S = list("high-value chemicals production by tech" = q)))
-stopifnot(all.equal(get(h, "R1", "Production|Chemicals|High-Value Chemicals"), c(30, 40)), all.equal(get(h, "R1", "Production|Chemicals"), c(30.4, 40.4)),
-          all.equal(get(h, "R2", "Production|Chemicals|High-Value Chemicals"), c(10, 20)), all.equal(get(h, "R2", "Production|Chemicals"), c(11, 21)),
-          all.equal(get(h, "World", "Production|Chemicals|High-Value Chemicals"), c(40, 60)), all.equal(get(h, "World", "Production|Chemicals"), c(41.4, 61.4)))
 cat("test passed\n")

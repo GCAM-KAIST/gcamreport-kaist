@@ -15,6 +15,8 @@ iron and steel,*,*,carrier,1.A.2.a,Emissions|CO2|Energy|Demand|Industry|Iron and
 process heat cement,*,*,map,1.A.2.f,Emissions|CO2|Energy|Demand|Industry|Non-Metallic Minerals,,
 clinker,*,*,map,2.A.1,Emissions|CO2|Industrial Processes|Cement,,
 cracker furnace,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,,
+cracker fuel gas,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,,
+ammonia,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|Ammonia,,
 HVC olefins,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,,
 HVC aromatics,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,,
 chemical feedstocks,*,*,map,2.B,Emissions|CO2|Industrial Processes|Chemicals|Other Sector,,

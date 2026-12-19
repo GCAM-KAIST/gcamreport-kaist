@@ -30,6 +30,7 @@ CO2,2.A.1,Cement production,2.A,Emissions|CO2|Industrial Processes|Cement,1,read
 CO2,2.A.2-4,"Lime, glass and other carbonate use",2.A,Emissions|CO2|Industrial Processes|Non-Metallic Minerals,1,ready,carried by blast furnace steel in the model
 CO2,2.B,Chemical industry,2.B,Emissions|CO2|Industrial Processes|Chemicals,1,ready,
 CO2,2.C.1,Iron and steel production,2.C.1,Emissions|CO2|Industrial Processes|Iron and Steel,1,ready,blast furnace carbon balance and carbonates and electrodes
+CO2,2.D,Non-energy products from fuels and solvent use,2.D,Emissions|CO2|Product Use|Non-Energy Use,1,ready,lubricant and paraffin wax use: other industrial feedstocks
 CO2,5.C,Incineration of waste,5.C,Emissions|CO2|Waste,1,ready,
 CH4,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|CH4|Energy|Supply|Electricity,28,ready,factors of the inventory on the plants' fuel
 CH4,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|CH4|Energy|Supply|Heat,28,ready,

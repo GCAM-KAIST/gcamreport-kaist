@@ -38,7 +38,7 @@ The package joins every query strictly to its maps, and GCAM-ROK has names that 
 - `tools/list_mapping_gaps.R` lists every missing name of a project in one pass (the package stops at the first).
   A new technology in the model means a new line in the table.
 - `data/rok_queries.xml` adds three queries to the project: NF3, the LULUCF inventory adjustment (for the KMIP module
-  b9) and the output of the chemical routes.
+  b9) and the output of the chemical routes by technology.
 - One query of the package is changed for databases built before run r26a ("ag import vs. domestic supply"): the
   carbon carrier inputs were labelled Mt, and one of them sits on `regional natural gas`, whose nested subsectors
   stop ModelInterface in that query. From r26a the carriers are labelled GtC and the query runs as it is.
@@ -48,6 +48,16 @@ The package joins every query strictly to its maps, and GCAM-ROK has names that 
   and furnaces to `Final Energy|Industry|Chemicals`; their inputs of `chemical energy use` and `cracker furnace` are not
   reported (the fuels of those sectors are). On run r26a this adds 2.3 EJ to South Korea's final energy in 2021 (non-energy
   use 0.18 to 2.22 EJ; KEEI 2.44 EJ gross) and 20.6 EJ to the world's (non-energy use 18.5 to 38.5 EJ).
+  Since R35 the furnaces burn the crackers' own fuel gas (`cracker fuel gas`, a Korean good): it is inside the crackers'
+  naphtha and LPG, as in KEEI, and is not reported again as gas.
+- The production query ("industry primary output by sector") reads the chemical routes (`HVC olefins` and
+  `HVC aromatics`, Mt) for `Production|Chemicals|High-Value Chemicals` and leaves out `chemical energy use` and
+  `chemical feedstocks`: the package renames every sector with "chemical" in its name to `chemical` and reports that
+  output, in EJ, as high-value chemicals. On run r32a South Korea's production is 39.3 Mt in 2021 (KCIA: olefins
+  21.7, aromatics 17.6) and 35.9 Mt in 2025 (KCIA 35.8), before 0.53 (EJ).
+- Capacity additions ("elec gen by gen tech and cooling tech and vintage") leave out the heat of district heat CHP:
+  since R33 the plants give it as a secondary output named `district heat production`, and the package reads every
+  output name of the plants as a technology.
 - The generation query ("elec gen by gen tech") also reads electricity made outside the electricity sector: industrial
   cogeneration (the query names `industrial energy use`, a sector GCAM 9.1 no longer has, so this power was missing in
   every region), the CHP of `district heat production` and `industrial steam production`, and steelworks and refinery
@@ -73,6 +83,9 @@ following the package's own paths, with these rules:
    balance's final consumption; shares only). Years after the last table year take its shares.
 3. **Map at the level where the category is one.** `data/rok_co2_map.csv` gives the variable by sector, subsector or
    technology (`*` = all).
+   Since R35 South Korea's ammonia is the inventory's (2.B.1, naphtha and butane, plants closed in 2011) and goes to
+   `Emissions|CO2|Industrial Processes|Chemicals|Ammonia`; since R36 its other industrial feedstocks carry 2.D (lubricant
+   and paraffin wax use) to `Emissions|CO2|Product Use|Non-Energy Use`.
 4. **Biogenic carbon stays with biomass technologies.** A sector's difference between the two CO2 queries is not
    spread over its coal, gas and oil technologies.
 
@@ -144,9 +157,7 @@ booked in residential).
 
 - `step2_adjust.R`: `patch_project_data()` as in step 1; `project_step2(data, prj)` on all regions before Part B;
   `project_step2_korea()` on the Korea data; `step2_skip` names modules to leave out.
-  - `project_step2` runs the inventory step and sets `Production|Chemicals|High-Value Chemicals` in Mt from the model's
-    routes (sectors `HVC olefins` and `HVC aromatics`) for every region; the package puts the output of the sector
-    `chemical` there, which is in EJ. `Production|Chemicals` moves by the same change.
+  - `project_step2` runs the inventory step.
   - GCAM-ROK leaves out a6 (relabels that row as EJ) and b6 (steel process CO2 by a fixed factor: the model carries
     2.C.1, and `project_step2_korea` fills the row the KMIP mapping reads from it).
 - `step3_template.R`: in the submission workbook a value whose unit cannot be converted carries its own unit (it was

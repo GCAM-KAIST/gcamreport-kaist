@@ -44,7 +44,19 @@ rok_query_fixes <- list(
                       "@name='refining' or @name='refining fossil')]")),
   list(title = "elec gen by gen tech",
        from  = "*[@type='output' and (@name='electricity' or @name='elect_td_bld')]",
-       to    = "*[@type='output' and (@name='electricity' or @name='elect_td_bld' or @name='elect_td_ind')]")
+       to    = "*[@type='output' and (@name='electricity' or @name='elect_td_bld' or @name='elect_td_ind')]"),
+  # Since R33 the gas, oil and biomass plants of district heat CHP give their heat as a secondary output named
+  # "district heat production"; capacity additions read every output name of the plants as a technology.
+  list(title = "elec gen by gen tech and cooling tech and vintage",
+       from  = "*[@type='output']/physical-output/node()",
+       to    = "*[@type='output' and not(@name='district heat production')]/physical-output/node()"),
+  # Production of high-value chemicals is the output of the routes (sectors HVC olefins and HVC aromatics, Mt). The
+  # package renames every sector with "chemical" in its name to "chemical" and reports that output (EJ of chemical
+  # energy use and feedstocks) as high-value chemicals.
+  list(title = "industry primary output by sector",
+       from  = "(@name='industry' or (exists(child::keyword[@final-energy='industry'])))]",
+       to    = paste0("(((@name='industry' or (exists(child::keyword[@final-energy='industry']))) and ",
+                      "not(@name='chemical energy use' or @name='chemical feedstocks')) or @name='HVC olefins' or @name='HVC aromatics')]"))
 )
 
 # A variable and its parents: "A|B|C|D" -> A|B, A|B|C, A|B|C|D, plus
@@ -251,48 +263,10 @@ rok_inventory_step <- function(report, prj, region = target_region, version = pa
 # Hooks of kaist/kmip/step2_adjust.R. The inventory step runs on the report of all regions before the Korea modules;
 # a6 and b6 are left out (settings: step2_skip): the chemical routes are in Mt, and the model carries 2.C.1 itself.
 
-# Production of high-value chemicals from the model's routes (sectors HVC olefins and HVC aromatics; query of
-# data/rok_queries.xml), Mt, for every region of the report. The package fills this row with the output of the sector
-# "chemical", which is in EJ; Production|Chemicals, the sum of the rows below it, moves by the same change. World
-# moves by the sum of the changes.
-rok_hvc_production <- function(report, prj, world = "World") {
-  qn <- "high-value chemicals production by tech"
-  if (!qn %in% rgcam::listQueries(prj)) { cat("  [GCAM-ROK] no query '", qn, "' in the project: production of high-value chemicals not set\n", sep = ""); return(report) }
-  d <- as.data.frame(rgcam::getQuery(prj, qn), stringsAsFactors = FALSE)
-  yrs <- rok_year_cols(report); v <- "Production|Chemicals|High-Value Chemicals"; p <- "Production|Chemicals"
-  add_row <- function(report, like, var, vals) {
-    row <- report[like, , drop = FALSE]; row$Variable <- var; row$Unit <- "Mt/yr"; row[1, yrs] <- as.list(vals)
-    rbind(report, row)
-  }
-  for (scen in unique(report$Scenario)) {
-    total <- rep(0, length(yrs))
-    for (r in setdiff(unique(report$Region[report$Scenario == scen]), world)) {
-      x <- d[d$scenario == scen & d$region == r & as.character(d$year) %in% yrs, ]
-      new <- stats::setNames(rep(0, length(yrs)), yrs); t <- tapply(x$value, as.character(x$year), sum); new[names(t)] <- t
-      sel <- report$Region == r & report$Scenario == scen
-      i <- which(sel & report$Variable == v)
-      old <- if (length(i) == 1) as.numeric(report[i, yrs]) else rep(0, length(yrs))
-      if (length(i) == 1) { report[i, yrs] <- as.list(new); report$Unit[i] <- "Mt/yr" } else if (any(new != 0)) report <- add_row(report, which(sel)[1], v, new)
-      sel <- report$Region == r & report$Scenario == scen
-      j <- which(sel & report$Variable == p)
-      if (length(j) == 1) report[j, yrs] <- as.list(as.numeric(report[j, yrs]) + new - old) else if (any(new != 0)) {
-        kids <- which(sel & grepl("^Production\\|Chemicals\\|[^|]+$", report$Variable))
-        report <- add_row(report, which(sel)[1], p, colSums(as.matrix(report[kids, yrs, drop = FALSE])))
-      }
-      total <- total + new - old
-    }
-    for (var in c(v, p)) {
-      w <- which(report$Region == world & report$Scenario == scen & report$Variable == var)
-      if (length(w) == 1) { report[w, yrs] <- as.list(as.numeric(report[w, yrs]) + total); if (var == v) report$Unit[w] <- "Mt/yr" }
-    }
-  }
-  report
-}
-
 project_step2 <- function(data, prj) {
   r <- rok_inventory_step(as.data.frame(data, stringsAsFactors = FALSE, check.names = FALSE), prj)
   cat(paste0("  [GCAM-ROK] ", r$notes), sep = "\n")
-  tibble::as_tibble(rok_hvc_production(r$report, prj))
+  tibble::as_tibble(r$report)
 }
 
 # The KMIP mapping reads steel process emissions from the row that module b6 makes. Here it is the model's own
@@ -309,6 +283,5 @@ project_step2_korea <- function(data_korea, prj) {
 # Rows of the step2 report that the inventory step changes (step4 checkpoint B; shape of check_exceptions).
 project_check_exceptions <- tibble::tribble(
   ~pattern,                                                      ~scope,  ~type,      ~module, ~verify, ~note,
-  "^Emissions\\|(CO2|CH4|N2O|Kyoto Gases)(\\||$)",                "all",   "replaced", "rok",   "none",  "rebuilt by inventory category (kaist/rok)",
-  "^Production\\|Chemicals(\\|High-Value Chemicals)?$",           "all",   "replaced", "rok",   "none",  "from the chemical routes of the model, Mt"
+  "^Emissions\\|(CO2|CH4|N2O|Kyoto Gases)(\\||$)",                "all",   "replaced", "rok",   "none",  "rebuilt by inventory category (kaist/rok)"
 )

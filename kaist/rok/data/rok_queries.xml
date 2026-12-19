@@ -16,7 +16,7 @@
         <xPath buildList="true" dataName="emissions" group="false" sumAll="false">*[@type = 'sector' (:collapse:)]//*[@type = 'GHG' and @name = 'CO2_LULUCF_adj']/emissions/node()</xPath>
         <comments>Inventory-coverage adjustment (South Korea only), MtC.</comments>
     </emissionsQueryBuilder>
-    <!-- Output of the chemical routes (olefins and aromatics), Mt. The package's production query does not have these sectors. -->
+    <!-- Output of the chemical routes (olefins and aromatics) by technology, Mt, for checks by route. -->
     <supplyDemandQuery title="high-value chemicals production by tech">
         <axis1 name="technology">technology</axis1>
         <axis2 name="Year">physical-output[@vintage]</axis2>
