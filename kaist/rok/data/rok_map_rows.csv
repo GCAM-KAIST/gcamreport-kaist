@@ -135,6 +135,7 @@ transport_final_en_map,sector;input;mode,trn_shipping_intl;refined liquids bunke
 primary_energy_map,fuel,waste fuel carbon,,NoReported,,1,carbon carrier input no energy
 primary_energy_map,fuel,lime process carbon,,NoReported,,1,carbon carrier input no energy
 primary_energy_map,fuel,steel process carbon,,NoReported,,1,carbon carrier input no energy
+primary_energy_map,fuel,refinery catalyst carbon,,NoReported,,1,carbon carrier input no energy
 primary_energy_map,fuel,gas carbon adjustment,,NoReported,,1,carbon carrier input no energy
 primary_energy_map,fuel,bunker oil carbon,,NoReported,,1,carbon carrier input no energy
 primary_energy_map,fuel,road fuel carbon,,NoReported,,1,carbon carrier input no energy
@@ -336,6 +337,7 @@ energy_price_map,market,road fuel carbon,,NoReported,,1,market of a material a c
 energy_price_map,market,road fuel carbon credit,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
 energy_price_map,market,scrap,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
 energy_price_map,market,steel process carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,refinery catalyst carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
 energy_price_map,market,waste fuel carbon,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
 energy_price_map,market,ammoniaDemand_int,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
 energy_price_map,market,autoproducer electricity-fixed-output,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
@@ -371,6 +373,7 @@ res_extraction_map,resource,road fuel carbon,,NoReported,,,material or carbon ca
 res_extraction_map,resource,road fuel carbon credit,,NoReported,,,material or carbon carrier not an energy resource
 res_extraction_map,resource,silicate rock,,NoReported,,,material or carbon carrier not an energy resource
 res_extraction_map,resource,steel process carbon,,NoReported,,,material or carbon carrier not an energy resource
+res_extraction_map,resource,refinery catalyst carbon,,NoReported,,,material or carbon carrier not an energy resource
 res_extraction_map,resource,waste fuel carbon,,NoReported,,,material or carbon carrier not an energy resource
 co2_tech_map,sector;subsector;technology,HVC olefins;steam cracking;ethane steam cracking,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8 (other regions)
 co2_tech_map,sector;subsector;technology,HVC olefins;coal to olefins;coal to olefins,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8 (other regions)

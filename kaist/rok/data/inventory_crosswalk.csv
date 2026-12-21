@@ -5,8 +5,8 @@
 gas,inventory_code,inventory_name,group,iamc_variable,weight,status,note
 CO2,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|CO2|Energy|Supply|Electricity,1,ready,utility power plants and fuel cells
 CO2,1.A.1.a,Public electricity and heat production,1.A.1.a,Emissions|CO2|Energy|Supply|Heat,1,ready,utility CHP and heat-only plants
-CO2,1.A.1.b,Petroleum refining,1.A.1.b+c,Emissions|CO2|Energy|Supply|Liquids,1,ready,refinery fuel and refinery-owned plants
-CO2,1.A.1.c,Manufacture of solid fuels and other energy industries,1.A.1.b+c,Emissions|CO2|Energy|Supply|Other,1,planned,booked with the refinery in the model
+CO2,1.A.1.b,Petroleum refining,1.A.1.b,Emissions|CO2|Energy|Supply|Liquids,1,ready,refinery fuel and catalyst regeneration; refinery-owned plants by the owner table
+CO2,1.A.1.c,Manufacture of solid fuels and other energy industries,1.A.1.c,Emissions|CO2|Energy|Supply|Gases,1,ready,own use of the gas supply: gas pipeline
 CO2,1.A.2.a,Iron and steel,1.A.2.a,Emissions|CO2|Energy|Demand|Industry|Iron and Steel,1,ready,coke ovens and fuel use; the steelworks' gas power plants from 2000
 CO2,1.A.2.b,Non-ferrous metals,1.A.2.b+d+e+g,Emissions|CO2|Energy|Demand|Industry|Non-Ferrous Metals,1,planned,inside other industry in the model
 CO2,1.A.2.c,Chemicals,1.A.2.c,Emissions|CO2|Energy|Demand|Industry|Chemicals,1,ready,fuel of the chemical industry and of the plants it owns

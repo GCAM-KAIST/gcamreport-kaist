@@ -11,6 +11,7 @@ autoproducer electricity,industry,gas CHP,map,1.A.2.g,Emissions|CO2|Energy|Deman
 autoproducer electricity,industry,*,owner,1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector,,
 industrial steam production,*,*,owner,1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector,,
 refining fossil,*,*,map,1.A.1.b,Emissions|CO2|Energy|Supply|Liquids,,
+gas pipeline,*,*,map,1.A.1.c,Emissions|CO2|Energy|Supply|Gases,,
 iron and steel,*,*,carrier,1.A.2.a,Emissions|CO2|Energy|Demand|Industry|Iron and Steel,,
 process heat cement,*,*,map,1.A.2.f,Emissions|CO2|Energy|Demand|Industry|Non-Metallic Minerals,,
 clinker,*,*,map,2.A.1,Emissions|CO2|Industrial Processes|Cement,,
