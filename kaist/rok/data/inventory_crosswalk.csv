@@ -21,10 +21,10 @@ CO2,1.A.3.b,Road transportation,1.A.3.b,Emissions|CO2|Energy|Demand|Transportati
 CO2,1.A.3.c,Railways,1.A.3.c,Emissions|CO2|Energy|Demand|Transportation|Rail,1,ready,
 CO2,1.A.3.d,Domestic navigation,1.A.3.d,Emissions|CO2|Energy|Demand|Transportation|Domestic Shipping,1,ready,
 CO2,1.A.3.e,Other transportation,1.A.3.e,,1,planned,not in the model (0.1 to 0.6 Mt)
-CO2,1.A.4.a,Commercial and institutional,1.A.4.a+1.A.5,Emissions|CO2|Energy|Demand|Commercial,1,ready,holds military fuel in the model
+CO2,1.A.4.a,Commercial and institutional,1.A.4.a,Emissions|CO2|Energy|Demand|Commercial,1,ready,
 CO2,1.A.4.b,Residential,1.A.4.b,Emissions|CO2|Energy|Demand|Residential,1,ready,
 CO2,1.A.4.c,"Agriculture, forestry and fishing",1.A.4.c,Emissions|CO2|Energy|Demand|AFOFI,1,ready,
-CO2,1.A.5,Other (not specified elsewhere),1.A.4.a+1.A.5,Emissions|CO2|Energy|Demand|Other Sector,1,planned,military fuel; in commercial in the model
+CO2,1.A.5,Other (not specified elsewhere),1.A.5,Emissions|CO2|Energy|Demand|Other Sector,1,ready,military fuel: military energy use
 CO2,1.B,Fugitive emissions from fuels,1.B,Emissions|CO2|Energy|Supply|Fugitive,1,ready,
 CO2,2.A.1,Cement production,2.A,Emissions|CO2|Industrial Processes|Cement,1,ready,
 CO2,2.A.2-4,"Lime, glass and other carbonate use",2.A,Emissions|CO2|Industrial Processes|Non-Metallic Minerals,1,ready,carried by blast furnace steel in the model
@@ -47,8 +47,8 @@ CH4,1.A.3.b,Road transportation,1.A.3.b,Emissions|CH4|Energy|Demand|Transportati
 CH4,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|CH4|Energy|Demand|Transportation|Domestic Aviation,28,ready,
 CH4,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|CH4|Energy|Demand|Transportation|Rail,28,ready,
 CH4,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|CH4|Energy|Demand|Transportation|Domestic Shipping,28,ready,
-CH4,1.A.4.a,Commercial and institutional,1.A.4.a+1.A.5,Emissions|CH4|Energy|Demand|Commercial,28,ready,
-CH4,1.A.5,Non-specified,1.A.4.a+1.A.5,,28,planned,military fuel is in commercial in the model
+CH4,1.A.4.a,Commercial and institutional,1.A.4.a,Emissions|CH4|Energy|Demand|Commercial,28,ready,
+CH4,1.A.5,Non-specified,1.A.5,Emissions|CH4|Energy|Demand|Other Sector,28,ready,military fuel: military energy use
 CH4,1.A.4.b,Residential,1.A.4.b,Emissions|CH4|Energy|Demand|Residential,28,ready,
 CH4,1.A.4.c,"Agriculture, forestry and fishing",1.A.4.c,Emissions|CH4|Energy|Demand|AFOFI,28,ready,
 CH4,1.B,Fugitive emissions from fuels,1.B,Emissions|CH4|Energy|Supply|Fugitive,28,ready,
@@ -72,8 +72,8 @@ N2O,1.A.3.b,Road transportation,1.A.3.b,Emissions|N2O|Energy|Demand|Transportati
 N2O,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|N2O|Energy|Demand|Transportation|Domestic Aviation,0.265,ready,
 N2O,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|N2O|Energy|Demand|Transportation|Rail,0.265,ready,
 N2O,1.A.3.a+c+d+e,"Domestic aviation, railways, navigation, other transport",1.A.3.a+c+d+e,Emissions|N2O|Energy|Demand|Transportation|Domestic Shipping,0.265,ready,
-N2O,1.A.4.a,Commercial and institutional,1.A.4.a+1.A.5,Emissions|N2O|Energy|Demand|Commercial,0.265,ready,
-N2O,1.A.5,Non-specified,1.A.4.a+1.A.5,,0.265,planned,military fuel is in commercial in the model
+N2O,1.A.4.a,Commercial and institutional,1.A.4.a,Emissions|N2O|Energy|Demand|Commercial,0.265,ready,
+N2O,1.A.5,Non-specified,1.A.5,Emissions|N2O|Energy|Demand|Other Sector,0.265,ready,military fuel: military energy use
 N2O,1.A.4.b,Residential,1.A.4.b,Emissions|N2O|Energy|Demand|Residential,0.265,ready,
 N2O,1.A.4.c,"Agriculture, forestry and fishing",1.A.4.c,Emissions|N2O|Energy|Demand|AFOFI,0.265,ready,
 N2O,1.B,Fugitive emissions from fuels,1.B,Emissions|N2O|Energy|Supply|Fugitive,0.265,ready,

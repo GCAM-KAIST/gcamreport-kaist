@@ -15,6 +15,7 @@ ag_price_map,sector,regional cement,,NoReported,,,not an agricultural commodity
 ag_price_map,sector,regional clinker,,NoReported,,,not an agricultural commodity
 ag_price_map,sector,scrap,,NoReported,,,not an agricultural commodity
 co2_tech_map,sector;subsector;technology,HVC aromatics;aromatics plant;aromatics plant,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8
+co2_tech_map,sector;subsector;technology,military energy use;refined liquids;refined liquids,,Emissions|CO2|Energy|Demand|Other Sector,yes,3.666667,military fuel (inventory 1.A.5)
 co2_tech_map,sector;subsector;technology,HVC olefins;propane dehydrogenation;propane dehydrogenation,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8
 co2_tech_map,sector;subsector;technology,HVC olefins;steam cracking;LPG steam cracking,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8
 co2_tech_map,sector;subsector;technology,HVC olefins;steam cracking;naphtha steam cracking,,Emissions|CO2|Industrial Processes|Chemicals|High-Value Chemicals,yes,3.666667,inventory 2.B.8
@@ -409,3 +410,11 @@ secondary_energy_map,output;subsector;technology,electricity;refined liquids;ref
 secondary_energy_map,output;subsector;technology,electricity;BLASTFUR;BLASTFUR,electricity;coal;coal (conv pul),,,,power from steelworks gases (coal-derived)
 secondary_energy_map,output;subsector;technology,electricity;BLASTFUR;BLASTFUR with hydrogen,electricity;coal;coal (conv pul),,,,power from steelworks gases (coal-derived)
 secondary_energy_map,output;subsector;technology,electricity;oil refining;oil refining,electricity;refined liquids;refined liquids (steam/CT),,,,power from refinery gas
+final_energy_map,sector;input,military energy use;refined liquids,,Final Energy;Final Energy (w/o bunkers);Final Energy|Liquids;Final Energy|Other Sector;Final Energy|Other Sector|Liquids,,1,military fuel (inventory 1.A.5): diesel and jet fuel of KEEI public services
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;military energy use;NA,,Emissions|Kyoto Gases|Energy|Demand|Other Sector,yes,1,military fuel (inventory 1.A.5)
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;military energy use;NA,,Emissions|Kyoto Gases|Energy|Demand|Other Sector,yes,1,military fuel (inventory 1.A.5)
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;military energy use;NA,,Emissions|Kyoto Gases|Energy|Demand|Other Sector,yes,1,military fuel (inventory 1.A.5)
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;military energy use;NA,,Emissions|CH4|Energy|Demand|Other Sector,yes,1,military fuel (inventory 1.A.5)
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;military energy use;NA,,Emissions|N2O|Energy|Demand|Other Sector,yes,1000,military fuel (inventory 1.A.5)
+energy_price_map,market,military energy use,,NoReported,,1,market of a final demand; no IAMC price
+energy_price_map,market,military energy use-tfe,,NoReported,,1,market of a final demand; no IAMC price
