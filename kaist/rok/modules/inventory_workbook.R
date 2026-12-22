@@ -43,7 +43,9 @@ rok_inventory_table <- function(xlsx, rows) {
     s <- rows$sheet[n]; what <- paste(rows$gas[n], rows$inventory_code[n])
     if (is.null(sheets[[s]])) sheets[[s]] <- rok_inventory_sheet(xlsx, s)
     v <- rok_inventory_row(sheets[[s]], rows$path[n], what)
-    if (!is.na(rows$minus_path[n]) && nzchar(rows$minus_path[n])) v <- v - rok_inventory_row(sheets[[s]], rows$minus_path[n], what)
+    if (!is.na(rows$minus_path[n]) && nzchar(rows$minus_path[n])) {
+      for (mp in trimws(strsplit(rows$minus_path[n], ";", fixed = TRUE)[[1]])) v <- v - rok_inventory_row(sheets[[s]], mp, what)
+    }
     out[[n]] <- data.frame(gas = rows$gas[n], inventory_code = rows$inventory_code[n], year = sheets[[s]]$years, value = v, stringsAsFactors = FALSE)
   }
   do.call(rbind, out)

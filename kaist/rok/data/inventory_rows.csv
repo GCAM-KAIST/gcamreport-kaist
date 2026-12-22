@@ -1,7 +1,7 @@
 # Rows of the GIR summary workbook (2006 IPCC Guidelines) for the inventory categories of inventory_crosswalk.csv, by gas.
 # gas: CO2, CH4, N2O, HFCs, PFCs, SF6, NF3, or GHG (all gases, sheet 온실가스). sheet: the sheet of the workbook.
 # path: labels from the top of the sheet, separated by " > " (compared without spaces; a row matches a label that starts with it).
-# minus_path: a row to subtract (2.A.2-4 = mineral industry without cement). Values are read in kt CO2-eq (AR5) and used in Mt.
+# minus_path: a row to subtract (2.A.2-4 = mineral industry without cement); several rows are separated by ";". Values are read in kt CO2-eq (AR5) and used in Mt.
 gas,inventory_code,sheet,path,minus_path
 CO2,1.A.1.a,CO2,1. 에너지 > A. 연료연소 > 1. 에너지산업 > a. 공공전기,
 CO2,1.A.1.b,CO2,1. 에너지 > A. 연료연소 > 1. 에너지산업 > b. 석유정제,
@@ -35,7 +35,8 @@ CH4,1.A.1.c,CH4,1. 에너지 > A. 연료연소 > 1. 에너지산업 > c. 고체�
 CH4,1.A.2,CH4,1. 에너지 > A. 연료연소 > 2. 제조업 및 건설업,
 CH4,1.A.3,CH4,1. 에너지 > A. 연료연소 > 3. 수송,
 CH4,1.A.3.b,CH4,1. 에너지 > A. 연료연소 > 3. 수송 > b. 도로수송,
-CH4,1.A.3.a+c+d+e,CH4,1. 에너지 > A. 연료연소 > 3. 수송,1. 에너지 > A. 연료연소 > 3. 수송 > b. 도로수송
+CH4,1.A.3.e,CH4,1. 에너지 > A. 연료연소 > 3. 수송 > e. 기타수송,
+CH4,1.A.3.a+c+d,CH4,1. 에너지 > A. 연료연소 > 3. 수송,1. 에너지 > A. 연료연소 > 3. 수송 > b. 도로수송; 1. 에너지 > A. 연료연소 > 3. 수송 > e. 기타수송
 CH4,1.A.4.a,CH4,1. 에너지 > A. 연료연소 > 4. 기타 > a. 상업/공공,
 CH4,1.A.4.b,CH4,1. 에너지 > A. 연료연소 > 4. 기타 > b. 가정,
 CH4,1.A.4.c,CH4,1. 에너지 > A. 연료연소 > 4. 기타 > c. 농업/임업/어업,
@@ -52,7 +53,8 @@ N2O,1.A.1.c,N2O,1. 에너지 > A. 연료연소 > 1. 에너지산업 > c. 고체�
 N2O,1.A.2,N2O,1. 에너지 > A. 연료연소 > 2. 제조업 및 건설업,
 N2O,1.A.3,N2O,1. 에너지 > A. 연료연소 > 3. 수송,
 N2O,1.A.3.b,N2O,1. 에너지 > A. 연료연소 > 3. 수송 > b. 도로수송,
-N2O,1.A.3.a+c+d+e,N2O,1. 에너지 > A. 연료연소 > 3. 수송,1. 에너지 > A. 연료연소 > 3. 수송 > b. 도로수송
+N2O,1.A.3.e,N2O,1. 에너지 > A. 연료연소 > 3. 수송 > e. 기타수송,
+N2O,1.A.3.a+c+d,N2O,1. 에너지 > A. 연료연소 > 3. 수송,1. 에너지 > A. 연료연소 > 3. 수송 > b. 도로수송; 1. 에너지 > A. 연료연소 > 3. 수송 > e. 기타수송
 N2O,1.A.4.a,N2O,1. 에너지 > A. 연료연소 > 4. 기타 > a. 상업/공공,
 N2O,1.A.4.b,N2O,1. 에너지 > A. 연료연소 > 4. 기타 > b. 가정,
 N2O,1.A.4.c,N2O,1. 에너지 > A. 연료연소 > 4. 기타 > c. 농업/임업/어업,
