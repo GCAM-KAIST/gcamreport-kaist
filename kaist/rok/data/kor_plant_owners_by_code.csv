@@ -1,6 +1,7 @@
 # Owners of Korea's autoproducer plant fuel by inventory category (code; 1.A.1.b = refineries): share of the pooled plants' fuel by fuel and year.
 # Derived: activity of the category in Korea's common reporting tables (2024 submission, 1990-2022) minus the final consumption of that industry in the
-# national energy balance, divided by the pooled plants' fuel. Shares only. Years after 2022 take the 2022 shares.
+# national energy balance, divided by the pooled plants' fuel. 2023 and 2024: coal and gas with the simple energy balance's branch rows in place of the
+# common reporting tables' activity (the two give the same shares in 2021 and 2022), oil with the 2022 shares. Shares only. Later years take the 2024 shares.
 year,fuel,code,share
 1990,coal,1.A.2.b,0.0
 1990,coal,1.A.2.c,0.17069
@@ -728,3 +729,47 @@ year,fuel,code,share
 2022,gas,1.A.2.f,0.0
 2022,gas,1.A.2.g,0.06884
 2022,gas,1.A.1.b,0.20712
+2023,coal,1.A.2.b,0.01955
+2023,coal,1.A.2.c,0.75092
+2023,coal,1.A.2.d,0.0
+2023,coal,1.A.2.e,0.00093
+2023,coal,1.A.2.f,0.02253
+2023,coal,1.A.2.g,0.20607
+2023,coal,1.A.1.b,0.0
+2023,gas,1.A.2.b,0.13792
+2023,gas,1.A.2.c,0.02279
+2023,gas,1.A.2.d,0.37567
+2023,gas,1.A.2.e,0.00342
+2023,gas,1.A.2.f,0.0
+2023,gas,1.A.2.g,0.28175
+2023,gas,1.A.1.b,0.17846
+2023,oil,1.A.2.a,0.0
+2023,oil,1.A.2.b,0.0
+2023,oil,1.A.2.c,0.93584
+2023,oil,1.A.2.d,0.0
+2023,oil,1.A.2.e,0.0
+2023,oil,1.A.2.f,0.00611
+2023,oil,1.A.2.g,0.05804
+2023,oil,1.A.1.b,0.0
+2024,coal,1.A.2.b,0.02465
+2024,coal,1.A.2.c,0.82439
+2024,coal,1.A.2.d,0.0
+2024,coal,1.A.2.e,0.00069
+2024,coal,1.A.2.f,0.02292
+2024,coal,1.A.2.g,0.12735
+2024,coal,1.A.1.b,0.0
+2024,gas,1.A.2.b,0.14376
+2024,gas,1.A.2.c,0.04717
+2024,gas,1.A.2.d,0.20021
+2024,gas,1.A.2.e,0.00172
+2024,gas,1.A.2.f,0.0
+2024,gas,1.A.2.g,0.46914
+2024,gas,1.A.1.b,0.13801
+2024,oil,1.A.2.a,0.0
+2024,oil,1.A.2.b,0.0
+2024,oil,1.A.2.c,0.93584
+2024,oil,1.A.2.d,0.0
+2024,oil,1.A.2.e,0.0
+2024,oil,1.A.2.f,0.00611
+2024,oil,1.A.2.g,0.05804
+2024,oil,1.A.1.b,0.0

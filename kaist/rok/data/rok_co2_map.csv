@@ -7,7 +7,7 @@ sector,subsector,technology,rule,inventory_code,iamc_variable,first_year,iamc_va
 district heat production,*,*,map,1.A.1.a,Emissions|CO2|Energy|Supply|Heat,,
 autoproducer electricity,fuel cell,*,map,1.A.1.a,Emissions|CO2|Energy|Supply|Electricity,,
 autoproducer electricity,industry,gas,map,1.A.2.a,Emissions|CO2|Energy|Demand|Industry|Iron and Steel,2000,Emissions|CO2|Energy|Demand|Industry|Other Sector
-autoproducer electricity,industry,gas CHP,map,1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector,,
+autoproducer electricity,industry,gas CHP,owner,1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector,,
 autoproducer electricity,industry,*,owner,1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector,,
 industrial steam production,*,*,owner,1.A.2.g,Emissions|CO2|Energy|Demand|Industry|Other Sector,,
 refining fossil,*,*,map,1.A.1.b,Emissions|CO2|Energy|Supply|Liquids,,
