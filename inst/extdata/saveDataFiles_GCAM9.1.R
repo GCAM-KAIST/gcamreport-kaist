@@ -159,7 +159,6 @@ use_data(production_map_v9.1, overwrite = T)
 secondary_energy_map_v9.1 <- readr::read_csv(file.path(rawDataFolder, "inst/extdata/mappings/GCAM9.1", "capacity_map.csv"),
                                       comment = "#"
 ) %>%
-  dplyr::filter(!grepl("cogen", technology)) %>%
   gather_map()
 use_data(secondary_energy_map_v9.1, overwrite = T)
 
