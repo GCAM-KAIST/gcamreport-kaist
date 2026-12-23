@@ -1,6 +1,6 @@
 # IAMC benchmark for the historical validation (step 6)
 
-The IAMC SWG National Scenarios Study 2 call (`IAMC SWG National Study 2_D4_10102026 (1).docx`, table "Historical" on page 6) lists ten historical metrics that a national submission should reproduce within a tolerance. This folder holds the reference values for South Korea; `kaist/kmip/step6_validation.R` compares a report with them.
+The IAMC SWG National Scenarios Study 2 protocol (version D4 of 10 Oct 2026, table "Historical" on page 6) lists ten historical metrics that a national submission should reproduce within a tolerance. The document is not kept in this repository: it is attached to PR #13, and the files of the study are in Zenodo record 24100965. This folder holds the reference values for South Korea; `kaist/kmip/step6_validation.R` compares a report with them.
 
 | File | Content |
 |------|---------|

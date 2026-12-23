@@ -3,7 +3,7 @@
 # kaist/kmip/step6_validation.R compares a report with.
 #
 # Metrics, years and tolerances come from the "Historical" table on page 6 of
-# the IAMC SWG National Scenarios Study 2 call (the docx in this folder).
+# the IAMC SWG National Scenarios Study 2 call (see README.md).
 # Every value is taken from the first source that has it:
 #   1. IAMC git: the reference data of IAMconsortium/scenario-evaluation-criteria
 #   2. the source named in the document (UN WPP, World Bank, PRIMAP-hist, IEA)
