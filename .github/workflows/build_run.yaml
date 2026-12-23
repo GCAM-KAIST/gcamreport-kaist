@@ -11,7 +11,7 @@ jobs:
   R-CMD:
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    name: ubuntu-latest (4.1)
+    name: ubuntu-latest (4.5)
 
     env:
       R_REMOTES_NO_ERRORS_FROM_WARNINGS: true
@@ -41,7 +41,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r@v2
         with:
-          r-version: '4.1'
+          r-version: '4.5'
           use-public-rspm: true
 
       - uses: r-lib/actions/setup-pandoc@v2
@@ -54,8 +54,6 @@ jobs:
       - name: Install dependencies
         run: |
           install.packages("pak")
-          # readxl 1.6.0 (October 2026) needs R >= 4.2, while this job tests on R 4.1: keep the last version that supports it
-          pak::pkg_install("readxl@1.5.0.1")
           # Install everything needed for the package and its tests
           pak::local_install_dev_deps()
           # Install specific extra tools and GitHub packages
