@@ -93,7 +93,7 @@ following the package's own paths, with these rules:
 
 5. The package's path (emissions by subsector, its map, resource production), except that the fuel combustion of
    iron and steel, ammonia and the paper industry's biomass counts with manufacturing (1.A.2), not with industrial
-   processes (`data/rok_nonco2_map.csv`). With the table empty the function reproduces the package's rows exactly.
+   processes, and the N2O of fodder crops with agricultural soils (3.D), not with land (`data/rok_nonco2_map.csv`). With the table empty the function reproduces the package's rows exactly.
 
 **F-gases and the Kyoto rows**
 
