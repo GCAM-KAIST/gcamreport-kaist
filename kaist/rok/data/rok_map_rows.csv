@@ -421,3 +421,4 @@ nonco2_emis_sector_map,ghg;sector;subsector,CH4;military energy use;NA,,Emission
 nonco2_emis_sector_map,ghg;sector;subsector,N2O;military energy use;NA,,Emissions|N2O|Energy|Demand|Other Sector,yes,1000,military fuel (inventory 1.A.5)
 energy_price_map,market,military energy use,,NoReported,,1,market of a final demand; no IAMC price
 energy_price_map,market,military energy use-tfe,,NoReported,,1,market of a final demand; no IAMC price
+energy_price_map,market,refined liquids export-tfe,,NoReported,,1,market of a final demand; no IAMC price
