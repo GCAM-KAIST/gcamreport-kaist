@@ -90,6 +90,7 @@ for (i in seq_len(nrow(jobs))) {
     prj_name          = prj_name,
     final_year        = final_year,
     GCAM_version      = paste0("v", version_number),
+    GWP_version       = get0("GWP_version", ifnotfound = "AR5"),
     desired_variables = desired_variables,
     desired_regions   = desired_regions,
     ignore            = get0("ignore_markets", ifnotfound = NULL),
@@ -128,9 +129,12 @@ if (multi) {
 
 ########## Checksum: every total against the sum of its parts ##########
 # kaist/core/checksum.R: other = total - sum(parts) for every variable with parts, and what other is.
-source(file.path(getwd(), "kaist/core/checksum.R"))
-run_checksum(file.path(output_dir, paste0(run_name, ".xlsx")), file.path(output_dir, run_name),
-             version = paste0("v", version_number))
+# A failure here does not stop step1: the report is already written.
+tryCatch({
+  source(file.path(getwd(), "kaist/core/checksum.R"))
+  run_checksum(file.path(output_dir, paste0(run_name, ".xlsx")), file.path(output_dir, run_name),
+               version = paste0("v", version_number))
+}, error = function(e) warning("checksum failed: ", conditionMessage(e), call. = FALSE))
 ########################################################################
 
 cat("\n=== Step 1 Complete ===\n")
