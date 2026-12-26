@@ -21,6 +21,7 @@ gcamreport-kaist/
 │   │   ├── config.R           # Loader: reads the config file named by KAIST_CONFIG, sets derived paths
 │   │   ├── functions.R        # KAIST helpers + data overrides (patch_gcam_data, kaist_overrides)
 │   │   ├── step1_generate_report.R
+│   │   ├── checksum.R         # Every total against the sum of its parts, run at the end of step1 (data/checksum_groups.csv)
 │   │   ├── rgcam_patch.R      # BaseX 9.5+ compatibility fix
 │   │   └── tools/             # step1_parallel.R (+ worker/merge), merge_basex_dbs.R (scenarios of several DBs -> one DB), compare_outputs.R
 │   ├── ktraces/               # K-TRACES tables only (not IAMC-standard variables)
@@ -58,7 +59,7 @@ Paths are under `kaist/`. Run every script from the repo root.
 
 | Step | Script | What it does |
 |------|--------|--------------|
-| 1 | `core/step1_generate_report.R`, or `core/tools/step1_parallel.R` with one worker per scenario | Query the GCAM database with gcamreport: `{run_name}.xlsx` (all regions) plus the rgcam project `.dat` |
+| 1 | `core/step1_generate_report.R`, or `core/tools/step1_parallel.R` with one worker per scenario | Query the GCAM database with gcamreport: `{run_name}.xlsx` (all regions) plus the rgcam project `.dat`; then the checksum (below): `{run_name}_checksum_summary.csv` |
 | 2 | `kmip/step2_adjust.R` | Korea adjustments (CO2 prices, battery storage, bunkers, steel, ...): `{run_name}.csv` and `{run_name}_korea.csv` |
 | 3 | `kmip/step3_template.R` | Mapping and unit conversion: `variables_after_unit_conversion.csv` and `{run_name}_KMIP_submission.xlsx` in the submitted KMIP layout (openxlsx, cell styles copied from the template) |
 | 4 | `kmip/step4_check.R` | Validation across all stages (see below): `check_summary.csv`, `check_mismatches.csv`, `check_unmapped.csv` |
@@ -66,6 +67,53 @@ Paths are under `kaist/`. Run every script from the repo root.
 | 6 | `kmip/step6_validation.R` | Historical years (2005-2020) of the Korea report against `iamc/IAMC_benchmark.csv`: sheet `validation` in `{run_name}.xlsx` and `{run_name}_validation.csv`, with the margin of error, the threshold and `validation_pass` per scenario, metric and year (see below) |
 | - | `kmip/make_mapping.R` | Build the variable mapping template from a step2 output. Needed only when the KMIP template or the mapping changes; one manual review pass |
 | - | `core/tools/step1_worker.R` with `ktraces/config/ssp2_ndc.R`, then `ktraces/build_ktraces_workbook.R` | K-TRACES: step1 with the Construction / Mining / service-output extensions (`patch_project_data()` in `ktraces/functions.R`, picked up by the step1 project hook; one worker per scenario, then `core/tools/step1_merge.R`), then the K-TRACES workbook. Not for KMIP / IAMC submissions |
+
+### Checksum: every total against the sum of its parts
+
+`core/checksum.R` runs at the end of step1 on the merged report. For every variable that has parts in the report it
+computes `other = total - sum(parts)` by model, scenario, region and year. A failure of the checksum does not stop
+step1.
+
+- Parts by definition: where the template's `components` column names the parts of a variable (the totals of every
+  gas, AFOLU, Energy, Energy and Industrial Processes, Carbon Capture), those are the parts. Parts that the definition
+  names and the report lacks are listed.
+- Parts by name: otherwise the variables one level down. A total can be split in more than one way (`Final Energy` by
+  carrier and by sector), so `core/data/checksum_groups.csv` puts the child names in groups and each group is checked
+  on its own. A name that is a carrier under one parent and a source under another (`Other`, `Electricity`,
+  `Hydrogen`, `Solar`) takes its group from its siblings. A child that is the sum of some siblings (`Fossil` = Coal +
+  Gas + Oil) is checked against them and left out of the group. Names without a row form the group `parts`; prices and
+  other non-additive families are not checked; a child in another unit than its parent (a share in %, an HFC species)
+  is left out.
+- `Emissions|Kyoto Gases` is also checked against its gases at every node:
+  `CO2 + GWP_CH4 x CH4 + GWP_N2O x N2O` (+ `F-Gases` at the top). The GWPs are the package's for the report's version
+  (setting `GWP_version`, AR5 by default; step1 makes the report with the same setting). The gas rows must be in a
+  mass of their own gas (Mt, kt or Gt): a row in another unit, for instance one already converted to CO2-equivalents
+  as after step3, gives the status `units differ`.
+- What other is: for every check whose other exceeds the tolerance, the mapping tables (with the KAIST and project
+  rows) give the keys that count in the total and in no part (other > 0), in more than one part, or in a part but
+  not in the total (other < 0). For the Kyoto checks, the sectors and resources that each gas's own tables put at the
+  node and the Kyoto table does not, and the other way round.
+
+Outputs:
+- `{run_name}_checksum_summary.csv`: one row per check with its status, the largest other with its region, year and
+  scenario, the parts, and what other is. Statuses: `ok`, `other > 0`, `other < 0`, `other, both signs`,
+  `total missing` (parts without a total), `parts missing` (a total and none of its parts), `units differ`. A group
+  with one part, or marked `partial` in the groups file, usually leaves the rest unreported: such checks are listed
+  after the complete groups.
+- `{run_name}_checksum.csv`: every model, scenario, region and year that is not in order.
+- `{run_name}_checksum_groups.csv`: every parent and child with its group and where the group comes from (definition,
+  the line of the groups file, its siblings). The column `flag` marks a child that sits alone in a group next to a
+  group of two or more, or whose siblings do not share one group: give it a row in the groups file.
+
+Any report of the package can be checked on its own, e.g. a step2 output:
+
+```
+KAIST_CONFIG=<settings file> Rscript kaist/core/checksum.R [<report .xlsx or .csv>] [<output prefix>]
+```
+
+Settings (optional): `checksum_tol_abs` and `checksum_tol_rel` (both 1e-6), `GWP_version` (`"AR5"`), `checksum_gwp`
+(`c(CH4 = , N2O = )` in place of the package's values). Tests: `Rscript kaist/core/tests/test_checksum.R` (made-up
+reports, the groups file against the v9.1 template, and the groups of the report of the package's v9.1 test project).
 
 ### Step 4: check
 

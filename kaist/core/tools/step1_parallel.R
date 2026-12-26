@@ -26,6 +26,7 @@ cat("  scenarios:", paste(scenarios, collapse = ", "), "\n")
 if (dry_run) {
   for (s in scenarios) cat("  would run: Rscript kaist/core/tools/step1_worker.R", shQuote(s), "\n")
   cat("  then: Rscript kaist/core/tools/step1_merge.R\n")
+  cat("  then: Rscript kaist/core/checksum.R\n")
   quit(status = 0)
 }
 
@@ -71,4 +72,7 @@ if (length(failed) > 0) {
 cat("merging ...\n")
 st <- system2(rscript_bin, "kaist/core/tools/step1_merge.R")
 if (st != 0) stop("step1_merge.R failed (exit ", st, ")")
+cat("checksum ...\n")
+st <- system2(rscript_bin, "kaist/core/checksum.R")
+if (st != 0) warning("checksum.R failed (exit ", st, ")")
 cat("\n=== step1_parallel complete ===\nNext: Rscript kaist/kmip/step2_adjust.R\n")
