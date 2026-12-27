@@ -49,6 +49,7 @@ generate_report(
   prj_name          = prj_name,
   final_year        = final_year,
   GCAM_version      = paste0("v", version_number),
+  GWP_version       = get0("GWP_version", ifnotfound = "AR5"),
   desired_variables = desired_variables,
   desired_regions   = desired_regions,
   ignore            = get0("ignore_markets", ifnotfound = NULL),
