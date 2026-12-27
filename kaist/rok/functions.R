@@ -167,7 +167,7 @@ for (f in c("inventory_co2.R", "inventory_gases.R", "inventory_workbook.R")) sou
 # sources the package leaves out of the Kyoto rows. Needs the loaded package with the overrides applied.
 # Settings (optional): rok_gwp_version ("AR5"), rok_gwp_extra (c(NF3 = 16.1), Mt CO2-eq per kt).
 # Returns a list: report, variables (every model year, the units of the report), changes, fgas, notes.
-rok_inventory_step <- function(report, prj, region = target_region, version = paste0("v", version_number)) {
+rok_inventory_step <- function(report, prj, region = target_region, version = paste0("v", version_number), lulucf = TRUE) {
   ns <- asNamespace("gcamreport")
   g <- function(name) as.data.frame(get(paste0(name, "_", version), envir = ns), stringsAsFactors = FALSE)
   q <- function(name) as.data.frame(rgcam::getQuery(prj, name), stringsAsFactors = FALSE)
@@ -202,7 +202,7 @@ rok_inventory_step <- function(report, prj, region = target_region, version = pa
   fg <- rok_fgas(nonco2_sub, extra, gwp_f, tables$fgas_nodes, region)
 
   kyoto <- rok_kyoto_variables(vars, ch4, n2o, fg$kyoto, gwp_ch4, gwp_n2o)
-  variables <- rbind(vars[, c("scenario", "var", "year", "value")], nc[, c("scenario", "var", "year", "value")], fg$totals, kyoto)
+  variables <- rbind(vars[, c("scenario", "var", "year", "value")], nc[, c("scenario", "var", "year", "value")], fg$totals, fg$sum_co2e, kyoto)
 
   before <- report
   changes <- list()
@@ -215,6 +215,9 @@ rok_inventory_step <- function(report, prj, region = target_region, version = pa
   report <- keep(rok_replace_co2(report, vars, region, template_vars), "CO2")
   report <- keep(rok_replace_gas(report, ch4, region, "Emissions|CH4", "Mt CH4/yr", template_vars), "CH4")
   report <- keep(rok_replace_gas(report, n2o, region, "Emissions|N2O", "kt N2O/yr", template_vars), "N2O")
+  report <- keep(rok_replace_gas(report, fg$sum_co2e, region, "Emissions|F-Gases", "Mt CO2-equiv/yr", template_vars), "F-Gases")
+  land <- rok_afolu_land(report, region, template_vars)
+  if (!is.null(land)) report <- keep(rok_replace_gas(report, land, region, "Emissions|CO2|AFOLU|Land", "Mt CO2/yr", template_vars), "Land")
   report <- keep(rok_rebuild_kyoto(report, fg$kyoto, region, template_vars, gwp_ch4, gwp_n2o), "Kyoto")
   report <- rok_kyoto_add_left_out(report, co2_res, nonco2_sub, g("nonco2_emis_sector_map"), gwp_ch4, gwp_n2o, skip = region, template_vars = template_vars)
   added <- attr(report, "added")
@@ -229,15 +232,31 @@ rok_inventory_step <- function(report, prj, region = target_region, version = pa
     if (nrow(d) > 0) { t <- tapply(d$value * f, as.character(d$year), sum); x[names(t)] <- t }
     x
   }
+  lul_reg <- 0
+  # Land use by the inventory's coverage: the model's land-use change and the adjustment gas (KAIST LULUCF). In the
+  # KMIP pipeline module b9 adds the adjustment (lulucf = FALSE here) and project_step2_korea moves it into Land.
+  have <- rgcam::listQueries(prj)
+  lul <- if ("LUC emissions by region" %in% have)
+    rok_lulucf(q("LUC emissions by region"), if ("LULUCF inventory adjustment by region" %in% have) q("LULUCF inventory adjustment by region") else NULL, region)
+  if (!is.null(lul)) {
+    variables <- rbind(variables, data.frame(scenario = lul$scenario, var = "Emissions|CO2|AFOLU|Land", year = lul$year, value = lul$luc + lul$adjustment,
+                                             stringsAsFactors = FALSE))
+    if (lulucf && any(lul$adjustment != 0)) {
+      report <- rok_lulucf_into_land(rok_lulucf_adjust(report, lul, region), region, template_vars)
+      lul_reg <- by_year(data.frame(year = lul$year, value = lul$adjustment))
+      note("Land use of %s by the inventory's coverage: adjustment of %.2f Mt CO2 in %s added to the land-use rows", region,
+           lul$adjustment[lul$year == 2021][1], "2021")
+    }
+  }
   res_reg <- by_year(co2_res[co2_res$region == region, ], 44 / 12)
   left_out <- fg$by_node[fg$by_node$family %in% names(extra_gwp), ]
   extra_reg <- by_year(data.frame(year = left_out$year, value = left_out$co2e))
   awb <- nonco2_sub[nonco2_sub$region == region & nonco2_sub$ghg %in% c("CH4_AWB", "N2O_AWB"), ]
   awb_reg <- by_year(data.frame(year = awb$year, value = awb$value * ifelse(awb$ghg == "CH4_AWB", gwp_ch4, gwp_n2o)))
-  moved <- c(CO2 = max(abs(row_of(report, "Emissions|CO2") - row_of(before, "Emissions|CO2"))),
+  moved <- c(CO2 = max(abs(row_of(report, "Emissions|CO2") - row_of(before, "Emissions|CO2") - lul_reg)),
              CH4 = max(abs(row_of(report, "Emissions|CH4") - row_of(before, "Emissions|CH4"))),
              N2O = max(abs(row_of(report, "Emissions|N2O") - row_of(before, "Emissions|N2O"))),
-             Kyoto = max(abs(row_of(report, "Emissions|Kyoto Gases") - row_of(before, "Emissions|Kyoto Gases") - res_reg - awb_reg - extra_reg)))
+             Kyoto = max(abs(row_of(report, "Emissions|Kyoto Gases") - row_of(before, "Emissions|Kyoto Gases") - res_reg - awb_reg - extra_reg - lul_reg)))
   note("Totals of %s: largest change %.4f Mt CO2, %.6f Mt CH4, %.6f kt N2O", region, moved[["CO2"]], moved[["CH4"]], moved[["N2O"]])
   note("Kyoto total of %s: + CO2 of resource production (%.3f Mt at most) + agricultural waste burning (%.3f) + %s (%.2f), otherwise %.4f Mt",
        region, max(res_reg), max(awb_reg), paste(names(extra_gwp), collapse = ", "), max(extra_reg), moved[["Kyoto"]])
@@ -264,14 +283,17 @@ rok_inventory_step <- function(report, prj, region = target_region, version = pa
 # a6 and b6 are left out (settings: step2_skip): the chemical routes are in Mt, and the model carries 2.C.1 itself.
 
 project_step2 <- function(data, prj) {
-  r <- rok_inventory_step(as.data.frame(data, stringsAsFactors = FALSE, check.names = FALSE), prj)
+  r <- rok_inventory_step(as.data.frame(data, stringsAsFactors = FALSE, check.names = FALSE), prj, lulucf = FALSE)
   cat(paste0("  [GCAM-ROK] ", r$notes), sep = "\n")
   tibble::as_tibble(r$report)
 }
 
-# The KMIP mapping reads steel process emissions from the row that module b6 makes. Here it is the model's own
-# process carbon (inventory 2.C.1).
+# After module b9 has added the LULUCF inventory adjustment: the adjustment belongs to the land rows too. The KMIP
+# mapping reads steel process emissions from the row that module b6 makes; here it is the model's own process carbon
+# (inventory 2.C.1).
 project_step2_korea <- function(data_korea, prj) {
+  tv <- unique(as.data.frame(get(paste0("template_v", version_number), envir = asNamespace("gcamreport")))[["Variable"]])
+  data_korea <- tibble::as_tibble(rok_lulucf_into_land(as.data.frame(data_korea, stringsAsFactors = FALSE, check.names = FALSE), target_region, tv))
   src <- "Emissions|CO2|Industrial Processes|Iron and Steel"; dst <- "Emissions|GHGs|Non-Energy|Industrial Process|Iron and Steel"
   r <- data_korea[data_korea$Variable == src, , drop = FALSE]
   if (nrow(r) == 0 || any(data_korea$Variable == dst)) return(data_korea)
@@ -283,5 +305,7 @@ project_step2_korea <- function(data_korea, prj) {
 # Rows of the step2 report that the inventory step changes (step4 checkpoint B; shape of check_exceptions).
 project_check_exceptions <- tibble::tribble(
   ~pattern,                                                      ~scope,  ~type,      ~module, ~verify, ~note,
-  "^Emissions\\|(CO2|CH4|N2O|Kyoto Gases)(\\||$)",                "all",   "replaced", "rok",   "none",  "rebuilt by inventory category (kaist/rok)"
+  "^Emissions\\|(CO2|CH4|N2O|Kyoto Gases)(\\||$)",                "all",   "replaced", "rok",   "none",  "rebuilt by inventory category (kaist/rok)",
+  "^Emissions\\|F-Gases$",                                        "all",   "replaced", "rok",   "none",  "sum of the F-gases with NF3 (kaist/rok)",
+  "^Emissions\\|(CO2|Kyoto Gases)\\|AFOLU\\|Land(\\|Land Use and Land-Use Change)?$", "korea", "scaled", "rok", "none", "+ CO2_LULUCF_adj, after b9"
 )

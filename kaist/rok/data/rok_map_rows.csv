@@ -422,3 +422,7 @@ nonco2_emis_sector_map,ghg;sector;subsector,N2O;military energy use;NA,,Emission
 energy_price_map,market,military energy use,,NoReported,,1,market of a final demand; no IAMC price
 energy_price_map,market,military energy use-tfe,,NoReported,,1,market of a final demand; no IAMC price
 energy_price_map,market,refined liquids export-tfe,,NoReported,,1,market of a final demand; no IAMC price
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,C2F6;NA;comm cooling;NA,HFC134a;NA;comm cooling;NA,,,,refrigerant blends with PFCs (inventory 2.F.1)
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;trn_aviation_intl;International Aviation,N2O;NA;trn_aviation_intl;International Aviation,,,,memo item of the inventory (1.D.1.a)
+nonco2_emis_sector_map,ghg;sector;subsector,C2F6;comm cooling;NA,C2F6;urban processes;NA,,,,refrigerant blends with PFCs (inventory 2.F.1)
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;trn_aviation_intl;International Aviation,,Emissions|CH4|Energy|Demand|Bunkers|International Aviation,yes,1,memo item of the inventory (1.D.1.a)

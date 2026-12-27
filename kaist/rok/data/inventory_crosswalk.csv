@@ -109,3 +109,17 @@ GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|AFOLU|Agriculture,1,r
 GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|AFOLU|Agricultural Waste Burning,1,ready,
 GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|Waste,1,ready,
 GHG,total,Total without LULUCF,total,Emissions|Kyoto Gases|Other,1,ready,
+GHG,4,"Land use, land-use change and forestry",4,Emissions|CO2|AFOLU|Land,1,ready,land-use change of the model and the inventory adjustment (KAIST LULUCF)
+GHG,4,"Land use, land-use change and forestry",4,Emissions|CH4|AFOLU|Land,28,ready,fires on unmanaged land
+GHG,4,"Land use, land-use change and forestry",4,Emissions|N2O|AFOLU|Land,0.265,ready,fires on unmanaged land
+GHG,net,Total with LULUCF,net,Emissions|Kyoto Gases|Energy,1,ready,
+GHG,net,Total with LULUCF,net,Emissions|Kyoto Gases|Energy|Demand|Bunkers,-1,ready,
+GHG,net,Total with LULUCF,net,Emissions|Kyoto Gases|Industrial Processes,1,ready,
+GHG,net,Total with LULUCF,net,Emissions|Kyoto Gases|Product Use,1,ready,
+GHG,net,Total with LULUCF,net,Emissions|Kyoto Gases|AFOLU|Agriculture,1,ready,
+GHG,net,Total with LULUCF,net,Emissions|Kyoto Gases|AFOLU|Agricultural Waste Burning,1,ready,
+GHG,net,Total with LULUCF,net,Emissions|Kyoto Gases|Waste,1,ready,
+GHG,net,Total with LULUCF,net,Emissions|Kyoto Gases|Other,1,ready,
+GHG,net,Total with LULUCF,net,Emissions|CO2|AFOLU|Land,1,ready,
+GHG,net,Total with LULUCF,net,Emissions|CH4|AFOLU|Land,28,ready,
+GHG,net,Total with LULUCF,net,Emissions|N2O|AFOLU|Land,0.265,ready,

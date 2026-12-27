@@ -44,7 +44,7 @@ rmap <- data.frame(ghg = character(0), resource = character(0), unit_conv = nume
 res0 <- data.frame(scenario = character(0), region = character(0), resource = character(0), ghg = character(0), year = numeric(0), value = numeric(0))
 same <- rok_nonco2_variables(sub, res0, smap, rmap, rules = NULL, template_vars = template, region = "R1", gases = "CH4")
 stopifnot(setequal(same$var, c("Emissions|CH4", "Emissions|CH4|Industrial Processes")))
-rules <- data.frame(sector = "iron and steel", inventory_code = "1.A.2.a", node = "Energy|Demand|Industry", stringsAsFactors = FALSE)
+rules <- data.frame(sector = "iron and steel", subsector = "*", gas = "*", inventory_code = "1.A.2.a", node = "Energy|Demand|Industry", stringsAsFactors = FALSE)
 ch4 <- rok_nonco2_variables(sub, res0, smap, rmap, rules = rules, template_vars = template, region = "R1", gases = "CH4")
 stopifnot(setequal(ch4$var, c("Emissions|CH4", "Emissions|CH4|Energy", "Emissions|CH4|Energy|Demand", "Emissions|CH4|Energy|Demand|Industry",
                               "Emissions|CH4|Energy and Industrial Processes")))
@@ -59,6 +59,7 @@ stopifnot(all.equal(get(r, "R1", "Emissions|CH4|Industrial Processes"), c(0, 0))
 nodes <- data.frame(sector = "cooling", subsector = "*", family = "*", inventory_code = "2.F.1", node = "Product Use|ODS Substitutes", stringsAsFactors = FALSE)
 fg <- rok_fgas(sub, NULL, data.frame(gas = "HFC134a", GWP = 1.3), nodes, "R1")
 stopifnot(all.equal(fg$totals$value[fg$totals$var == "Emissions|HFC"], c(10, 20)),
+          all.equal(fg$sum_co2e$value, c(13, 26)), identical(unique(fg$sum_co2e$var), "Emissions|F-Gases"),
           all.equal(sort(unique(fg$kyoto$var)), sort(c("Emissions|Kyoto Gases", "Emissions|Kyoto Gases|Product Use", "Emissions|Kyoto Gases|Product Use|ODS Substitutes"))))
 k <- rok_rebuild_kyoto(r, fg$kyoto, "R1", template, gwp_ch4 = 28, gwp_n2o = 265)
 stopifnot(all.equal(get(k, "R1", "Emissions|Kyoto Gases|Energy"), c(80 + 28, 90 + 56)),
@@ -78,5 +79,40 @@ tv <- c("Emissions|Kyoto Gases", "Emissions|Kyoto Gases|Energy", "Emissions|Kyot
 o <- rok_kyoto_add_left_out(rep2, rs, sub[0, ], smap, 28, 265, skip = "R1", template_vars = tv)
 stopifnot(all.equal(get(o, "World2", "Emissions|Kyoto Gases"), c(10, 20 + 11)), all.equal(get(o, "World", "Emissions|Kyoto Gases"), c(110, 120 + 11)),
           all.equal(get(o, "World2", "Emissions|Kyoto Gases|Energy|Supply|Fugitive"), c(0, 11)), all.equal(attr(o, "added")$resource[["2021"]], 11))
+
+# a rule for one gas and a rule for one subsector: the named one before *
+sub2 <- data.frame(Units = "Tg", scenario = "S", region = "R1", sector = "industrial processes", subsector = c("nitric acid", "other", "solvents"),
+                   ghg = c("N2O", "CH4", "N2O"), year = 2021, value = c(1, 2, 4), stringsAsFactors = FALSE)
+smap2 <- data.frame(sector = "industrial processes", subsector = c(NA, NA, "solvents"), ghg = c("N2O", "CH4", "N2O"), unit_conv = 1,
+                    var = c("Emissions|N2O|Industrial Processes", "Emissions|CH4|Industrial Processes", "Emissions|N2O|Product Use|Solvents"), stringsAsFactors = FALSE)
+rules2 <- data.frame(sector = "industrial processes", subsector = c("solvents", "*", "*"), gas = c("*", "CH4", "N2O"), inventory_code = c("2.G.3", "2.B.8", "2.B"),
+                     node = c("Product Use|Solvents", "Industrial Processes|Chemicals|High-Value Chemicals", "Industrial Processes|Chemicals|Other Sector"),
+                     stringsAsFactors = FALSE)
+g2 <- rok_nonco2_variables(sub2, res0, smap2, rmap, rules = rules2, template_vars = template, region = "R1")
+val2 <- function(v) g2$value[g2$var == v]
+stopifnot(all.equal(val2("Emissions|N2O|Industrial Processes|Chemicals|Other Sector"), 1), all.equal(val2("Emissions|N2O|Product Use|Solvents"), 4),
+          all.equal(val2("Emissions|CH4|Industrial Processes|Chemicals|High-Value Chemicals"), 2), all.equal(val2("Emissions|N2O"), 5),
+          all.equal(val2("Emissions|N2O|Industrial Processes"), 1), all.equal(val2("Emissions|CH4|Industrial Processes|Chemicals"), 2))
+
+# land-use CO2 at its own nodes, and the inventory adjustment in every row that holds it
+tl <- c(template, ROK_LAND_ROWS, sub("CO2", "Kyoto Gases", ROK_LAND_ROWS), "Emissions|CO2|AFOLU [NGHGI]", "Gross Removals|CO2|AFOLU")
+rl <- rbind(report, row("R1", "Emissions|CO2|AFOLU [NGHGI]", co2, -3, -2), row("R1", "Gross Removals|CO2|AFOLU", co2, 3, 2),
+            row("R1", "Emissions|Kyoto Gases|AFOLU|Land", ky, 0.5, 0.5))
+land <- rok_afolu_land(rl, "R1", tl)
+stopifnot(setequal(land$var, ROK_LAND_ROWS), all.equal(land$value[land$var == ROK_LAND_ROWS[1]], c(-3, -2)))
+rl <- rok_replace_gas(rl, land, "R1", "Emissions|CO2|AFOLU|Land", co2, tl)
+q <- function(v) data.frame(scenario = "S", region = "R1", year = c(2005, 2021), value = v, stringsAsFactors = FALSE)
+lul <- rok_lulucf(q(c(-3, -2) * 12 / 44), q(c(-30, -20) * 12 / 44), "R1")
+stopifnot(all.equal(lul$luc, c(-3, -2)), all.equal(lul$adjustment, c(-30, -20)))
+ra <- rok_lulucf_into_land(rok_lulucf_adjust(rl, lul, "R1"), "R1", tl)
+stopifnot(all.equal(get(ra, "R1", "Emissions|CO2|AFOLU"), c(-33, -22)), all.equal(get(ra, "R1", "Emissions|CO2|AFOLU [NGHGI]"), c(-33, -22)),
+          all.equal(get(ra, "R1", "Emissions|CO2"), c(67, 98)), all.equal(get(ra, "R1", "Emissions|Kyoto Gases"), c(82, 111)),
+          all.equal(get(ra, "R1", ROK_LAND_ROWS[1]), c(-33, -22)), all.equal(get(ra, "R1", ROK_LAND_ROWS[2]), c(-33, -22)),
+          all.equal(get(ra, "R1", "Emissions|Kyoto Gases|AFOLU|Land"), c(-29.5, -19.5)),
+          all.equal(get(ra, "R1", "Gross Removals|CO2|AFOLU"), c(33, 22)),
+          all.equal(get(ra, "R1", "Emissions|CO2|AFOLU|LULUCF Inventory Adjustment"), c(-30, -20)),
+          all.equal(get(ra, "World", "Emissions|CO2"), c(167, 198)),
+          all.equal(get(rok_lulucf_into_land(ra, "R1", tl), "R1", ROK_LAND_ROWS[1]), c(-33, -22)),
+          !any(duplicated(ra[, c("Scenario", "Region", "Variable")])))
 
 cat("test passed\n")

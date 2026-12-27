@@ -8,8 +8,9 @@
 #             inventory category instead (fuel combustion of iron and steel is
 #             1.A.2, not an industrial process).
 #   F-gases   the gas totals (HFC, PFC, SF6) as the package reports them, NF3
-#             (not among the package's gases), and the node of the Kyoto tree
-#             each source belongs to (data/rok_fgas_nodes.csv).
+#             (not among the package's gases), the node of the Kyoto tree each
+#             source belongs to (data/rok_fgas_nodes.csv), and their sum in
+#             CO2-eq (Emissions|F-Gases, with NF3 as in the inventory).
 #   Kyoto     every node is the sum of the gases at that node:
 #             Kyoto|X = CO2|X + GWP x CH4|X + GWP x N2O|X + F-gases booked in X.
 # All functions are data in, data out. GWP: the package's table (AR5 by default).
@@ -35,7 +36,7 @@ rok_nonco2_rows <- function(nonco2_sub, map_subsectors, region, gases) {
 }
 
 # CH4 and N2O variables of one region, in the package's units (Mt CH4, kt N2O).
-# rules: data/rok_nonco2_map.csv (sector, node); NULL = the package's map alone.
+# rules: data/rok_nonco2_map.csv (sector, subsector or *, gas or *, node); NULL = the package's map alone.
 rok_nonco2_variables <- function(nonco2_sub, nonco2_resource, sector_map, resource_map, rules, template_vars,
                                  region = "South Korea", gases = c("CH4", "N2O")) {
   a <- rok_nonco2_rows(nonco2_sub, unique(sector_map$subsector), region, gases)
@@ -46,7 +47,10 @@ rok_nonco2_variables <- function(nonco2_sub, nonco2_resource, sector_map, resour
   out <- list(); miss <- character(0)
   for (n in seq_len(nrow(a))) {
     g <- a$ghg[n]; fam <- rok_gas_family(g)
-    r <- if (is.null(rules)) integer(0) else which(rules$sector == a$sector[n])
+    r <- if (is.null(rules)) integer(0) else
+      which(rules$sector == a$sector[n] & (rules$subsector == "*" | (!is.na(a$key_sub[n]) & rules$subsector == a$key_sub[n])) &
+              (rules$gas == "*" | rules$gas == fam))
+    r <- r[order(rules$subsector[r] == "*", rules$gas[r] == "*")]
     if (length(r) > 0) {
       top <- paste0("Emissions|", fam)
       leaf <- paste(top, rules$node[r[1]], sep = "|")
@@ -79,8 +83,9 @@ rok_nonco2_variables <- function(nonco2_sub, nonco2_resource, sector_map, resour
 
 # F-gases of one region. gwp: data frame (gas, GWP in Mt CO2-eq per kt) for every gas to count.
 # nodes: data/rok_fgas_nodes.csv (sector, subsector or *, family, inventory_code, node).
-# Returns a list: totals (scenario, var, year, value in the package's units; NF3 in kt) and
-# kyoto (scenario, var, year, value in Mt CO2-eq) with every source booked in its node and the parents.
+# Returns a list: totals (scenario, var, year, value in the package's units; NF3 in kt),
+# kyoto (scenario, var, year, value in Mt CO2-eq) with every source booked in its node and the parents,
+# and sum_co2e (Emissions|F-Gases, Mt CO2-eq, every gas of gwp).
 rok_fgas <- function(nonco2_sub, extra = NULL, gwp, nodes, region = "South Korea") {
   d <- nonco2_sub[nonco2_sub$region == region, c("scenario", "sector", "subsector", "ghg", "year", "value")]
   if (!is.null(extra) && nrow(extra) > 0) {
@@ -116,7 +121,9 @@ rok_fgas <- function(nonco2_sub, extra = NULL, gwp, nodes, region = "South Korea
   g <- function(gas) gwp$GWP[gwp$gas == gas]
   totals <- rbind(one("HFC", "Emissions|HFC", g("HFC134a")), one("PFC", "Emissions|PFC", g("CF4")), one("SF6", "Emissions|SF6", NA), one("NF3", "Emissions|NF3", NA))
   by_node <- stats::aggregate(co2e ~ scenario + node + family + year, data = d, FUN = sum)
-  list(totals = totals, kyoto = kyoto, by_node = by_node)
+  all_gases <- stats::aggregate(co2e ~ scenario + year, data = d, FUN = sum)
+  sum_co2e <- data.frame(scenario = all_gases$scenario, var = "Emissions|F-Gases", year = all_gases$year, value = all_gases$co2e, stringsAsFactors = FALSE)
+  list(totals = totals, kyoto = kyoto, by_node = by_node, sum_co2e = sum_co2e)
 }
 
 # Kyoto variables as the sum of the gases at each node, Mt CO2-eq. co2, ch4, n2o: data frames
@@ -263,5 +270,96 @@ rok_kyoto_add_left_out <- function(report, co2_resource, nonco2_sub, sector_map,
   }
   if (length(add) > 0) report <- rbind(report, do.call(rbind, add)[, names(report)])
   attr(report, "added") <- added
+  report
+}
+
+# CO2 of land use and land-use change at its own nodes. The package reports it at "Emissions|CO2|AFOLU" only; the
+# template has "Emissions|CO2|AFOLU|Land" and, below it, "Land Use and Land-Use Change" for it, and the Kyoto tree
+# needs the rows there. Land = AFOLU less the other CO2 rows of the template one level below AFOLU.
+# Returns (scenario, var, year, value) for both rows.
+ROK_LAND_ROWS <- c("Emissions|CO2|AFOLU|Land", "Emissions|CO2|AFOLU|Land|Land Use and Land-Use Change")
+rok_afolu_land <- function(report, region, template_vars) {
+  top <- "Emissions|CO2|AFOLU"; land <- ROK_LAND_ROWS[1]
+  yrs <- rok_year_cols(report)
+  out <- list()
+  for (scen in unique(report$Scenario[report$Region == region])) {
+    here <- report$Region == region & report$Scenario == scen
+    total <- report[here & report$Variable == top, yrs, drop = FALSE]
+    if (nrow(total) != 1) next
+    other <- here & grepl("^Emissions\\|CO2\\|AFOLU\\|[^|]+$", report$Variable) & report$Variable != land & report$Variable %in% template_vars
+    v <- as.numeric(total[1, ]) - colSums(as.matrix(report[other, yrs, drop = FALSE]))
+    for (lv in ROK_LAND_ROWS) out[[length(out) + 1]] <- data.frame(scenario = scen, var = lv, year = as.numeric(yrs), value = v, stringsAsFactors = FALSE)
+  }
+  do.call(rbind, out)
+}
+
+# Land-use CO2 of one region by the inventory's coverage, Mt CO2: the model's land-use change (query "LUC emissions
+# by region", MtC) and the adjustment gas of KAIST LULUCF (CO2_LULUCF_adj; query "LULUCF inventory adjustment by
+# region", MtC; NULL when the run has none). Returns (scenario, year, luc, adjustment).
+rok_lulucf <- function(luc, adjustment, region) {
+  one <- function(d, name) {
+    if (is.null(d) || nrow(d) == 0) return(NULL)
+    d <- d[d$region == region, ]
+    if (nrow(d) == 0) return(NULL)
+    a <- stats::aggregate(value ~ scenario + year, data = d, FUN = sum)
+    a[[name]] <- a$value * 44 / 12
+    a[, c("scenario", "year", name)]
+  }
+  l <- one(luc, "luc"); a <- one(adjustment, "adjustment")
+  if (is.null(l)) return(NULL)
+  if (is.null(a)) { l$adjustment <- 0; return(l) }
+  m <- merge(l, a, by = c("scenario", "year"), all.x = TRUE)
+  m$adjustment[is.na(m$adjustment)] <- 0
+  m
+}
+
+# Add `delta` (named by year) to one row of the region and to the same row of the world; the row is made when the
+# report does not have it.
+rok_add_to_row <- function(report, scenario, region, variable, unit, delta, world = "World") {
+  yrs <- rok_year_cols(report)
+  d <- stats::setNames(rep(0, length(yrs)), yrs); d[names(delta)[names(delta) %in% yrs]] <- delta[names(delta) %in% yrs]
+  for (rg in intersect(c(region, world), unique(report$Region))) {
+    i <- which(report$Region == rg & report$Scenario == scenario & report$Variable == variable)
+    if (length(i) == 1) report[i, yrs] <- as.list(as.numeric(report[i, yrs]) + d) else
+      report <- rbind(report, data.frame(Model = report$Model[report$Region == rg][1], Scenario = scenario, Region = rg, Variable = variable, Unit = unit,
+                                         as.list(d), check.names = FALSE, stringsAsFactors = FALSE)[, names(report)])
+  }
+  report
+}
+
+# The inventory adjustment in the rows that hold land-use CO2: the rows module b9 of kaist/kmip names and its own row,
+# the Kyoto row by the inventory's coverage, and the gross rows (a sink is a removal, a source an emission).
+rok_lulucf_adjust <- function(report, lulucf, region, world = "World") {
+  rows <- c("Emissions|CO2|AFOLU", "Emissions|CO2|AFOLU [NGHGI]", "Emissions|CO2", "Emissions|Kyoto Gases|AFOLU",
+            "Emissions|Kyoto Gases|AFOLU [NGHGI]", "Emissions|Kyoto Gases")
+  has <- function(scen, v) any(report$Region == region & report$Scenario == scen & report$Variable == v)
+  for (scen in unique(lulucf$scenario)) {
+    x <- lulucf[lulucf$scenario == scen, ]
+    d <- stats::setNames(x$adjustment, as.character(x$year))
+    for (v in rows) if (has(scen, v))
+      report <- rok_add_to_row(report, scen, region, v, if (grepl("Kyoto", v)) "Mt CO2-equiv/yr" else "Mt CO2/yr", d, world)
+    for (v in c("Gross Removals|CO2|AFOLU", "Gross Removals|CO2")) if (has(scen, v))
+      report <- rok_add_to_row(report, scen, region, v, "Mt CO2/yr", pmax(-d, 0), world)
+    for (v in c("Gross Emissions|CO2|AFOLU", "Gross Emissions|CO2")) if (has(scen, v))
+      report <- rok_add_to_row(report, scen, region, v, "Mt CO2/yr", pmax(d, 0), world)
+    report <- rok_add_to_row(report, scen, region, "Emissions|CO2|AFOLU|LULUCF Inventory Adjustment", "Mt CO2/yr", d, world)
+  }
+  report
+}
+
+# Land rows after the adjustment: CO2 of land as rok_afolu_land() gives it, and the same change in the Kyoto rows.
+rok_lulucf_into_land <- function(report, region, template_vars, world = "World") {
+  land <- rok_afolu_land(report, region, template_vars)
+  if (is.null(land)) return(report)
+  yrs <- rok_year_cols(report)
+  for (scen in unique(land$scenario)) for (lv in intersect(ROK_LAND_ROWS, template_vars)) {
+    x <- land[land$scenario == scen & land$var == lv, ]
+    i <- which(report$Region == region & report$Scenario == scen & report$Variable == lv)
+    old <- if (length(i) == 1) as.numeric(report[i, yrs]) else rep(0, length(yrs))
+    d <- stats::setNames(x$value[match(yrs, as.character(x$year))] - old, yrs)
+    if (max(abs(d)) < 1e-12) next
+    report <- rok_add_to_row(report, scen, region, lv, "Mt CO2/yr", d, world)
+    report <- rok_add_to_row(report, scen, region, sub("^Emissions\\|CO2", "Emissions|Kyoto Gases", lv), "Mt CO2-equiv/yr", d, world)
+  }
   report
 }

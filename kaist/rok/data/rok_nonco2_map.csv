@@ -1,11 +1,19 @@
 # GCAM-ROK sectors whose CH4 and N2O belong to another node than the package's map gives them.
-# node: the part of the variable after "Emissions|<gas>|". Iron and steel, ammonia and paper biomass: the emissions come
-# from the fuel they burn, which the inventory reports with manufacturing (1.A.2); the package books them as industrial
-# processes. Fodder crops: fertilized cropland, whose N2O the inventory reports with agricultural soils (3.D); the package
-# books it as land. Korea's fodder crops have no field burning.
-sector,inventory_code,node
-iron and steel,1.A.2.a,Energy|Demand|Industry
-ammonia,1.A.2.c,Energy|Demand|Industry
-waste biomass for paper,1.A.2.d,Energy|Demand|Industry
-FodderGrass,3.D,AFOLU|Agriculture|Managed Soils
-FodderHerb,3.D,AFOLU|Agriculture|Managed Soils
+# subsector: * = every subsector; a name = that subsector, where the package's map has a row of its own for it.
+# gas: CH4, N2O or * (both). The first row that fits wins, a named subsector or gas before *.
+# node: the part of the variable after "Emissions|<gas>|".
+# Iron and steel, ammonia and paper biomass: the emissions come from the fuel they burn, which the inventory reports
+# with manufacturing (1.A.2); the package books them as industrial processes. Fodder crops: fertilized cropland, whose
+# N2O the inventory reports with agricultural soils (3.D); the package books it as land. Korea's fodder crops have no
+# field burning. Industrial processes, which the package leaves without a branch: CH4 comes from petrochemicals and
+# carbon black (2.B.8), N2O from nitric acid and the other chemical processes (2.B); the solvents subsector holds the
+# N2O of product use (2.G.3).
+sector,subsector,gas,inventory_code,node
+iron and steel,*,*,1.A.2.a,Energy|Demand|Industry
+ammonia,*,*,1.A.2.c,Energy|Demand|Industry
+waste biomass for paper,*,*,1.A.2.d,Energy|Demand|Industry
+FodderGrass,*,*,3.D,AFOLU|Agriculture|Managed Soils
+FodderHerb,*,*,3.D,AFOLU|Agriculture|Managed Soils
+industrial processes,solvents,*,2.G.3,Product Use|Solvents
+industrial processes,*,CH4,2.B.8,Industrial Processes|Chemicals|High-Value Chemicals
+industrial processes,*,N2O,2.B,Industrial Processes|Chemicals|Other Sector
