@@ -35,16 +35,17 @@ rok_query_fixes <- list(
        to    = "(exists(child::keyword/@final-energy)) or @name='HVC olefins' or @name='HVC aromatics' or @name='cracker furnace')]"),
   # Electricity made outside the electricity sector: industrial cogeneration (the query names "industrial energy use",
   # which GCAM 9.1 no longer has), CHP of district heat and industrial steam plants, steelworks and refinery power;
-  # on-site power goes to elect_td_ind.
+  # on-site power goes to elect_td_ind. The power-only plants of industry are a sector of their own
+  # (autoproducer electricity), whose output carries the sector's name.
   list(title = "elec gen by gen tech",
        from  = "(@name='electricity' or @name='elect_td_bld' or @name='industrial energy use')]",
        to    = paste0("(@name='electricity' or @name='elect_td_bld' or @name='industrial energy use' or @name='other industrial energy use' or ",
                       "@name='process heat food processing' or @name='process heat paper' or @name='waste biomass for paper' or ",
                       "@name='district heat production' or @name='industrial steam production' or @name='iron and steel' or ",
-                      "@name='refining' or @name='refining fossil')]")),
+                      "@name='refining' or @name='refining fossil' or @name='autoproducer electricity')]")),
   list(title = "elec gen by gen tech",
        from  = "*[@type='output' and (@name='electricity' or @name='elect_td_bld')]",
-       to    = "*[@type='output' and (@name='electricity' or @name='elect_td_bld' or @name='elect_td_ind')]"),
+       to    = "*[@type='output' and (@name='electricity' or @name='elect_td_bld' or @name='elect_td_ind' or @name='autoproducer electricity')]"),
   # Since R33 the gas, oil and biomass plants of district heat CHP give their heat as a secondary output named
   # "district heat production"; capacity additions read every output name of the plants as a technology.
   list(title = "elec gen by gen tech and cooling tech and vintage",

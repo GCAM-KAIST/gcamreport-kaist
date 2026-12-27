@@ -35,7 +35,7 @@ step 2 (see "KMIP pipeline" below).
 
 The package joins every query strictly to its maps, and GCAM-ROK has names that GCAM 9.1 does not have.
 
-- `data/rok_map_rows.csv` holds the rows these names need: 397 names in 13 maps, one line each, either "reported
+- `data/rok_map_rows.csv` holds the rows these names need: 428 names in 13 maps, one line each, either "reported
   like an existing key" or with its variables (no commas inside a field). `patch_project_data()` adds them in memory
   after the KAIST overrides.
 - `tools/list_mapping_gaps.R` lists every missing name of a project in one pass (the package stops at the first).
@@ -49,24 +49,24 @@ The package joins every query strictly to its maps, and GCAM-ROK has names that 
   `HVC aromatics` and `cracker furnace`. They consume final energy but carry no final-energy keyword in the model, so
   the query did not see them. Their naphtha and LPG go to `Final Energy|Non-Energy Use|Chemicals`, the fuel of crackers
   and furnaces to `Final Energy|Industry|Chemicals`; their inputs of `chemical energy use` and `cracker furnace` are not
-  reported (the fuels of those sectors are). This adds 2.3 EJ to South Korea's final energy in 2021 (non-energy
-  use 0.18 to 2.26 EJ; KEEI 2.44 EJ gross) and about 20 EJ to the world's.
+  reported (the fuels of those sectors are). This adds 1.9 EJ to South Korea's final energy in 2021 (non-energy
+  use 0.32 to 2.26 EJ; KEEI 2.44 EJ in gross calorific value, 2.26 EJ net) and about 20 EJ to the world's.
   Since R35 the furnaces burn the crackers' own fuel gas (`cracker fuel gas`, a Korean good): it is inside the crackers'
   naphtha and LPG, as in KEEI, and is not reported again as gas.
 - The production query ("industry primary output by sector") reads the chemical routes (`HVC olefins` and
   `HVC aromatics`, Mt) for `Production|Chemicals|High-Value Chemicals` and leaves out `chemical energy use` and
   `chemical feedstocks`: the package renames every sector with "chemical" in its name to `chemical` and reports that
   output, in EJ, as high-value chemicals. South Korea's production is 39.3 Mt in 2021 (KCIA: olefins 21.7,
-  aromatics 17.6), before 0.53 (EJ).
+  aromatics 17.6), before 0.50 (EJ).
 - Capacity additions ("elec gen by gen tech and cooling tech and vintage") leave out the heat of district heat CHP:
   since R33 the plants give it as a secondary output named `district heat production`, and the package reads every
   output name of the plants as a technology.
 - The generation query ("elec gen by gen tech") also reads electricity made outside the electricity sector: industrial
   cogeneration (the query names `industrial energy use`, a sector GCAM 9.1 no longer has, so this power was missing in
-  every region), the CHP of `district heat production` and `industrial steam production`, and steelworks and refinery
-  power (on-site power goes to `elect_td_ind`). South Korea's generation in 2021 is 612.5 TWh against KEEI's
-  615.3 (before 519.5): coal with steelworks gases 226.5 (KEEI 226.6), gas 177.7 (175.5), oil 7.3 (7.3), bioenergy 11.5
-  (11.6), nuclear 158.0 (158.0).
+  every region), the CHP of `district heat production` and `industrial steam production`, steelworks and refinery
+  power (on-site power goes to `elect_td_ind`) and the power-only plants of industry (`autoproducer electricity`, whose
+  output carries the sector's name). South Korea's generation in 2021 is 615.3 TWh against KEEI's 615.1 with
+  self-generation (563.1 with the package's own query, which reads the electricity sector and rooftop solar).
 
 ## Step 2: emissions by inventory category
 

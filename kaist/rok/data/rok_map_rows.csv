@@ -413,6 +413,12 @@ secondary_energy_map,output;subsector;technology,electricity;refined liquids;ref
 secondary_energy_map,output;subsector;technology,electricity;BLASTFUR;BLASTFUR,electricity;coal;coal (conv pul),,,,power from steelworks gases (coal-derived)
 secondary_energy_map,output;subsector;technology,electricity;BLASTFUR;BLASTFUR with hydrogen,electricity;coal;coal (conv pul),,,,power from steelworks gases (coal-derived)
 secondary_energy_map,output;subsector;technology,electricity;oil refining;oil refining,electricity;refined liquids;refined liquids (steam/CT),,,,power from refinery gas
+secondary_energy_map,output;subsector;technology,electricity;industry;biomass,electricity;biomass;biomass (conv),,,,power-only plants of industry (autoproducer electricity)
+secondary_energy_map,output;subsector;technology,electricity;industry;coal,electricity;coal;coal (conv pul),,,,power-only plants of industry (autoproducer electricity)
+secondary_energy_map,output;subsector;technology,electricity;industry;gas,electricity;gas;gas (steam/CT),,,,power-only plants of industry (autoproducer electricity)
+secondary_energy_map,output;subsector;technology,electricity;industry;gas CHP,electricity;gas;gas (steam/CT),,,,power-only plants of industry (autoproducer electricity)
+secondary_energy_map,output;subsector;technology,electricity;industry;refined liquids,electricity;refined liquids;refined liquids (steam/CT),,,,power-only plants of industry (autoproducer electricity)
+secondary_energy_map,output;subsector;technology,electricity;fuel cell;fuel cell,electricity;gas;gas (steam/CT),,,,fuel cells on city gas (autoproducer electricity)
 final_energy_map,sector;input,military energy use;refined liquids,,Final Energy;Final Energy (w/o bunkers);Final Energy|Liquids;Final Energy|Other Sector;Final Energy|Other Sector|Liquids,,1,military fuel (inventory 1.A.5): diesel and jet fuel of KEEI public services
 kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;military energy use;NA,,Emissions|Kyoto Gases|Energy|Demand|Other Sector,yes,1,military fuel (inventory 1.A.5)
 kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;military energy use;NA,,Emissions|Kyoto Gases|Energy|Demand|Other Sector,yes,1,military fuel (inventory 1.A.5)
