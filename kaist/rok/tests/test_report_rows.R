@@ -115,4 +115,14 @@ stopifnot(all.equal(get(ra, "R1", "Emissions|CO2|AFOLU"), c(-33, -22)), all.equa
           all.equal(get(rok_lulucf_into_land(ra, "R1", tl), "R1", ROK_LAND_ROWS[1]), c(-33, -22)),
           !any(duplicated(ra[, c("Scenario", "Region", "Variable")])))
 
+# a row outside the tolerance that has a reason
+cw <- data.frame(gas = "CO2", group = c("a", "b"), inventory_code = c("a", "b"), iamc_variable = c("Emissions|CO2|Energy", "Emissions|CO2|Industrial Processes"),
+                 weight = 1, stringsAsFactors = FALSE)
+inv <- data.frame(gas = "CO2", inventory_code = c("a", "b", "a", "b"), year = c(2005, 2005, 2021, 2021), value = c(80, 25, 90, 30), stringsAsFactors = FALSE)
+ex <- data.frame(gas = "CO2", group = c("b", "a"), year = c(2005, 2021), reason = c("known", "old"), stringsAsFactors = FALSE)
+chk <- rok_inventory_check(vars, cw, inv, tol_abs = c(CO2 = 0.5, other = 0.05), tol_rel = 0.01, explained = ex)
+one <- function(g, y) chk[chk$group == g & chk$year == y, ]
+stopifnot(!one("b", 2005)$within, one("b", 2005)$explained, one("b", 2005)$note == "known",
+          one("a", 2021)$within, !one("a", 2021)$explained, grepl("now within", one("a", 2021)$note), sum(chk$explained) == 1)
+
 cat("test passed\n")

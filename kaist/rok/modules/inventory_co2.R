@@ -44,7 +44,7 @@ rok_read_tables <- function(dir = file.path(getwd(), "kaist/rok/data")) {
   list(rok_map = rd("rok_co2_map.csv"), carriers = rd("rok_carbon_carriers.csv"),
        owners = rd("kor_plant_owners_by_code.csv"), owner_vars = rd("owner_variables.csv"),
        crosswalk = rd("inventory_crosswalk.csv"), nonco2_rules = rd("rok_nonco2_map.csv"), fgas_nodes = rd("rok_fgas_nodes.csv"),
-       inventory_rows = rd("inventory_rows.csv"))
+       inventory_rows = rd("inventory_rows.csv"), explained = rd("inventory_explained.csv"))
 }
 
 # CO2 by technology without biogenic carbon, Mt CO2 (rule 2)
@@ -172,7 +172,7 @@ rok_co2_variables <- function(co2_tech, co2_sector_nobio, co2_resource, inputs_t
 # Sum the variables by the crosswalk and set them beside the inventory, by gas and group.
 # vars: data frame (scenario, var, year, value) in the units of the report; the crosswalk's weight converts to Mt CO2-eq.
 # inventory: data frame (gas, inventory_code, year, value in Mt CO2-eq). tol_abs: Mt, by gas ("other" = the rest).
-rok_inventory_check <- function(vars, crosswalk, inventory, tol_abs = c(CO2 = 0.5, GHG = 0.5, other = 0.05), tol_rel = 0.01) {
+rok_inventory_check <- function(vars, crosswalk, inventory, tol_abs = c(CO2 = 0.5, GHG = 0.5, other = 0.05), tol_rel = 0.01, explained = NULL) {
   out <- list()
   keys <- unique(crosswalk[, c("gas", "group")])
   val <- tapply(vars$value, paste(vars$scenario, vars$var, vars$year, sep = "\r"), sum)
@@ -194,6 +194,15 @@ rok_inventory_check <- function(vars, crosswalk, inventory, tol_abs = c(CO2 = 0.
   r$diff <- r$report - r$inventory
   ta <- ifelse(r$gas %in% names(tol_abs), tol_abs[r$gas], tol_abs[["other"]])
   r$within <- abs(r$diff) <= pmax(ta, tol_rel * abs(r$inventory))
+  r$explained <- FALSE
+  r$note <- ""
+  if (!is.null(explained) && nrow(explained) > 0) {
+    k <- match(paste(r$gas, r$group, r$year), paste(explained$gas, explained$group, explained$year))
+    listed <- !is.na(k)
+    r$explained[listed & !r$within] <- TRUE
+    r$note[listed & !r$within] <- explained$reason[k[listed & !r$within]]
+    r$note[listed & r$within] <- "listed as explained, now within the tolerance"
+  }
   r
 }
 

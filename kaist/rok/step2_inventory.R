@@ -20,7 +20,9 @@
 #   {run_name}_inventory.csv / .xlsx    the step1 report with the region's emission rows rebuilt
 #   {run_name}_inventory_variables.csv  the variables of the modules, every model year from 1990
 #   {run_name}_inventory_changes.csv    old and new value of every changed row
-#   {run_name}_inventory_check.csv      gas, inventory group and year: inventory, report, difference
+#   {run_name}_inventory_check.csv      gas, inventory group and year: inventory, report, difference, within the
+#                                       tolerance or explained (data/inventory_explained.csv)
+#   {run_name}_inventory_checksum*.csv  every total against the sum of its parts (kaist/core/checksum.R)
 #                                       (needs the workbook: environment variable ROK_INVENTORY)
 # SETTINGS (optional, in the settings file):
 #   rok_gwp_version ("AR5"), rok_gwp_extra (c(NF3 = 16.1), Mt CO2-eq per kt, for gases the package does not have),
@@ -63,7 +65,7 @@ if (inv_file == "") {
   inv <- rok_inventory_table(inv_file, res$tables$inventory_rows)
   chk <- rok_inventory_check(v, res$tables$crosswalk, inv,
                              tol_abs = get0("rok_check_tol_abs", ifnotfound = c(CO2 = 0.5, GHG = 0.5, other = 0.05)),
-                             tol_rel = get0("rok_check_tol_rel", ifnotfound = 0.01))
+                             tol_rel = get0("rok_check_tol_rel", ifnotfound = 0.01), explained = res$tables$explained)
   utils::write.csv(chk, file.path(output_dir, paste0(run_name, "_inventory_check.csv")), row.names = FALSE)
   for (scen in unique(chk$scenario)) for (gas in unique(chk$gas)) {
     x <- chk[chk$scenario == scen & chk$gas == gas, ]
@@ -72,8 +74,29 @@ if (inv_file == "") {
     w[-1] <- lapply(w[-1], function(col) formatC(col, format = "f", digits = if (gas %in% c("CO2", "GHG")) 2 else 3, flag = "+"))
     cat("\nReport minus inventory, ", gas, ", Mt CO2-eq (", scen, "):\n", sep = "")
     print(w, row.names = FALSE, right = TRUE)
-    ok <- tapply(x$within, x$year, sum); n <- tapply(x$within, x$year, length)
-    cat("Groups within the tolerance:", paste(sprintf("%s: %d of %d", names(ok), ok, n), collapse = "; "), "\n")
+    ok <- tapply(x$within, x$year, sum); n <- tapply(x$within, x$year, length); ex <- tapply(x$explained, x$year, sum)
+    cat("Groups within the tolerance:", paste(sprintf("%s: %d of %d%s", names(ok), ok, n, ifelse(ex > 0, sprintf(" (%d explained)", ex), "")), collapse = "; "), "\n")
   }
+  open <- chk[!chk$within & !chk$explained, ]
+  cat("\nInventory check: ", nrow(chk), " rows, ", sum(chk$within), " within the tolerance, ", sum(chk$explained), " explained, ", nrow(open), " open\n", sep = "")
+  if (nrow(open) > 0) print(open[, c("gas", "group", "year", "inventory", "report", "diff")], row.names = FALSE)
+  stale <- chk[chk$note == "listed as explained, now within the tolerance", ]
+  if (nrow(stale) > 0) cat("Listed in inventory_explained.csv but within the tolerance:", paste(stale$gas, stale$group, stale$year, collapse = "; "), "\n")
 }
+########## Sums ##########
+# Every total against the sum of its parts (kaist/core/checksum.R) on the report of this step. A complete group that
+# does not add up must be in data/checksum_known.csv with its reason.
+source(file.path(getwd(), "kaist/core/checksum.R"))
+cs <- run_checksum(file.path(output_dir, paste0(run_name, "_inventory.csv")), file.path(output_dir, paste0(run_name, "_inventory")), version = version)
+if (!is.null(cs)) {
+  known <- utils::read.csv(file.path(getwd(), "kaist/rok/data/checksum_known.csv"), comment.char = "#", stringsAsFactors = FALSE)
+  off <- cs[grepl("^other", cs$status) & (is.na(cs$partial) | cs$partial == ""), ]
+  is_known <- paste(off$total, off$group) %in% paste(known$total, known$group)
+  cat("\nSums: ", nrow(cs), " checks, ", sum(cs$status == "ok"), " add up; complete groups that do not: ", nrow(off), ", of which ", sum(is_known),
+      " with a reason in checksum_known.csv, ", sum(!is_known), " open\n", sep = "")
+  if (any(!is_known)) print(off[!is_known, c("total", "group", "max_other", "at")], row.names = FALSE)
+  gone <- known[!paste(known$total, known$group) %in% paste(off$total, off$group), ]
+  if (nrow(gone) > 0) cat("Listed in checksum_known.csv but adding up now:", paste0(gone$total, " [", gone$group, "]", collapse = "; "), "\n")
+}
+
 cat("\n=== GCAM-ROK step 2 complete ===\n")

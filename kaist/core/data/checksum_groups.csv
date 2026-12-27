@@ -131,6 +131,9 @@ family,name,when,group,members,partial,note
 ,Agricultural Waste Burning,,sector,,,
 ,Fires,,sector,,,
 ,Solvents,,sector,,,
+,ODS Substitutes,,sector,,,substitutes of ozone depleting substances (product use)
+,Land Use and Land-Use Change,,sector,,,
+,LULUCF Inventory Adjustment,,none,,,inside land use (the inventory adjustment of kaist/kmip module b9); shown beside it
 ,Cereals,,crop,,,
 ,Oil Crops,,crop,,,
 ,Other Crops,,crop,,,
