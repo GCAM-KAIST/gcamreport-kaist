@@ -139,8 +139,10 @@ following the package's own paths, with these rules:
 **Sums**
 
 12. `kaist/core/checksum.R` runs on the report of this step: every total against the sum of its parts. The greenhouse
-   gas rows that the step rebuilds add up. Groups that do not add up come from the package's maps or code for other
-   variables; each is in `data/checksum_known.csv` with its reason, and the step prints any other group.
+   gas rows that the step rebuilds add up. The template has F-gases only as a total, so the step gives the checksum the
+   F-gases it books at each Kyoto node (`{run}_inventory_fgas_nodes.csv`, for the check only, not in the report).
+   Groups that do not add up come from the package's maps or code for other variables; each is in
+   `data/checksum_known.csv` with its reason, and the step prints any other group.
 
 The same change is carried to the World rows. The totals of CO2, CH4 and N2O do not move.
 
@@ -187,8 +189,8 @@ one each for HFCs, PFCs, SF6 and NF3, and 7 sums over all gases. 308 rows are wi
 are the CO2 of domestic navigation and of agriculture, forestry and fishing in 1990: the inventory's 1990 activity
 data differ from the energy balance the model follows (`data/inventory_explained.csv`).
 
-The checksum of the step's report has 574 checks, 429 add up, and the 29 complete groups that do not are in
-`data/checksum_known.csv`.
+The checksum of the step's report has 578 checks, 438 add up (all 71 Kyoto nodes against their gases), and the 29
+complete groups that do not are in `data/checksum_known.csv`.
 
 ## KMIP pipeline
 

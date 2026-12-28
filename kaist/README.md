@@ -86,7 +86,9 @@ step1.
   other non-additive families are not checked; a child in another unit than its parent (a share in %, an HFC species)
   is left out.
 - `Emissions|Kyoto Gases` is also checked against its gases at every node:
-  `CO2 + GWP_CH4 x CH4 + GWP_N2O x N2O` (+ `F-Gases` at the top). The GWPs are the package's for the report's version
+  `CO2 + GWP_CH4 x CH4 + GWP_N2O x N2O` (+ `F-Gases` at the top). Below the top the template has no F-gas row, so a
+  node with F-gases differs by them (partial); a project that books F-gases by node can pass them to
+  `run_checksum(extra = )`, and they count only where every region of the node has them. The GWPs are the package's for the report's version
   (setting `GWP_version`, AR5 by default; step1 makes the report with the same setting). The gas rows must be in a
   mass of their own gas (Mt, kt or Gt): a row in another unit, for instance one already converted to CO2-equivalents
   as after step3, gives the status `units differ`.

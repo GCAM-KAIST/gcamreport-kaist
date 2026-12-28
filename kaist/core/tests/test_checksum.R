@@ -235,4 +235,27 @@ odd <- tr$audit[!tr$audit$flag %in% c("", "unit"), c("parent", "child", "group",
 if (nrow(odd) > 0) print(odd, row.names = FALSE)
 stopifnot(nrow(odd) == 0, sum(tr$meta$kind == "definition") > 0, sum(tr$audit$flag == "unit") == 10)
 
+########## 10. F-gases by node given by the caller (run_checksum(extra = )) ##########
+# Two regions with CO2 and HFCs at Product Use; the template has no F-gas row at the node, the caller gives one.
+rep8 <- rbind(
+  row("Emissions|Kyoto Gases|Product Use", ce, 31, 31, r = "R1"), row("Emissions|CO2|Product Use", co2, 1, 1, r = "R1"),
+  row("Emissions|Kyoto Gases|Product Use|ODS Substitutes", ce, 30, 30, r = "R1"),
+  row("Emissions|Kyoto Gases|Product Use", ce, 42, 42, r = "R2"), row("Emissions|CO2|Product Use", co2, 2, 2, r = "R2"),
+  row("Emissions|Kyoto Gases|Product Use|ODS Substitutes", ce, 40, 40, r = "R2"))
+f8 <- tempfile(fileext = ".csv"); utils::write.csv(rep8, f8, row.names = FALSE)
+ex8 <- function(regs) do.call(rbind, lapply(regs, function(r) {
+  g <- expand.grid(Variable = c("Emissions|F-Gases|Product Use", "Emissions|F-Gases|Product Use|ODS Substitutes"), year = c("2020", "2030"),
+                   stringsAsFactors = FALSE)
+  data.frame(Model = "M", Scenario = "S", Region = r, Variable = g$Variable, Unit = ce, year = g$year, value = if (r == "R1") 30 else 40,
+             stringsAsFactors = FALSE)
+}))
+pu <- "Emissions|Kyoto Gases|Product Use [gases]"; ods <- "Emissions|Kyoto Gases|Product Use|ODS Substitutes [gases]"
+s0 <- run_checksum(f8, tempfile())
+s1 <- run_checksum(f8, tempfile(), extra = ex8(c("R1", "R2")))
+s2 <- run_checksum(f8, tempfile(), extra = ex8("R1"))
+stopifnot(
+  s0$partial[s0$check == pu] == "f-gases", s0$status[s0$check == pu] != "ok", !ods %in% s0$check,      # as before: F-gases are the remainder
+  s1$partial[s1$check == pu] == "", s1$status[s1$check == pu] == "ok", s1$status[s1$check == ods] == "ok",   # given for every region: complete
+  s2$partial[s2$check == pu] == "f-gases", !ods %in% s2$check)                                        # given for one region only: as before
+
 cat("test passed\n")

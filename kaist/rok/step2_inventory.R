@@ -87,7 +87,21 @@ if (inv_file == "") {
 # Every total against the sum of its parts (kaist/core/checksum.R) on the report of this step. A complete group that
 # does not add up must be in data/checksum_known.csv with its reason.
 source(file.path(getwd(), "kaist/core/checksum.R"))
-cs <- run_checksum(file.path(output_dir, paste0(run_name, "_inventory.csv")), file.path(output_dir, paste0(run_name, "_inventory")), version = version)
+# F-gases by node for the Kyoto check: the amounts this step books in the Kyoto row of each node (the template has
+# F-gases only as a total, so a Kyoto node with F-gases would otherwise differ from its CO2, CH4 and N2O by them).
+# A report of this region alone has World rows equal to its own (the step carries its changes there too), so World
+# gets the same rows; in a report of more regions World keeps its F-gases without a row (partial, as before).
+fk <- res$fgas$kyoto[res$fgas$kyoto$var != "Emissions|Kyoto Gases", ]
+cs_extra <- NULL
+if (nrow(fk) > 0) {
+  regs <- if (setequal(unique(res$report$Region), c(target_region, "World"))) c(target_region, "World") else target_region
+  cs_extra <- do.call(rbind, lapply(regs, function(rg) data.frame(Model = unique(res$report$Model)[1], Scenario = fk$scenario, Region = rg,
+    Variable = sub("^Emissions\\|Kyoto Gases", "Emissions|F-Gases", fk$var), Unit = "Mt CO2-equiv/yr", year = as.character(fk$year),
+    value = fk$value, stringsAsFactors = FALSE)))
+}
+if (!is.null(cs_extra)) utils::write.csv(cs_extra, file.path(output_dir, paste0(run_name, "_inventory_fgas_nodes.csv")), row.names = FALSE)
+cs <- run_checksum(file.path(output_dir, paste0(run_name, "_inventory.csv")), file.path(output_dir, paste0(run_name, "_inventory")), version = version,
+                   extra = cs_extra)
 if (!is.null(cs)) {
   known <- utils::read.csv(file.path(getwd(), "kaist/rok/data/checksum_known.csv"), comment.char = "#", stringsAsFactors = FALSE)
   off <- cs[grepl("^other", cs$status) & (is.na(cs$partial) | cs$partial == ""), ]

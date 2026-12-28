@@ -11,7 +11,9 @@
 #      left out of the group sum. A child in another unit than its parent (a share in %, an HFC species) is no part;
 #   3. the Kyoto gases against the gases at every node:
 #      Emissions|Kyoto Gases|X = Emissions|CO2|X + GWP_CH4 x Emissions|CH4|X + GWP_N2O x Emissions|N2O|X
-#                                (+ Emissions|F-Gases at the top)
+#                                (+ Emissions|F-Gases at the top, and Emissions|F-Gases|X where the caller supplies it)
+#      The template has F-gases only as a total; a project that books F-gases by node can pass them as extra rows
+#      (run_checksum(extra = )), which count in this check only and are not written to the report.
 #      with the package's GWPs for GWP_version. The gas rows must be in a mass of their own gas (Mt, kt or Gt).
 # What other is: for every check whose other exceeds the tolerance, the keys of the mapping tables that count in the
 # total and in no part (other > 0), in more than one part, or in a part but not in the total (other < 0).
@@ -293,7 +295,7 @@ cs_kyoto_parts <- function(s, vars, unit_of, gwp) {
       add(paste0("Emissions|", g, cs_agr_node), gwp[[g]][["agr"]] - gwp[[g]][["other"]], g)
     }
   }
-  if (s == "") add("Emissions|F-Gases", 1, "CO2e")
+  add(paste0("Emissions|F-Gases", s), 1, "CO2e")   # at the top the report's total; at a node only when supplied
   data.frame(part = parts, weight = w, stringsAsFactors = FALSE)
 }
 
@@ -307,7 +309,7 @@ cs_kyoto_relations <- function(units, gwp = cs_gwp()) {
     if (nrow(x) == 0) next
     ft <- cs_mt(unit_of[[v]], "CO2e")
     id <- paste0(v, " [gases]")
-    meta[[id]] <- data.frame(check = id, kind = "gases", total = v, group = "gases", partial = if (s == "") "" else "f-gases",
+    meta[[id]] <- data.frame(check = id, kind = "gases", total = v, group = "gases", partial = if (s == "" || paste0("Emissions|F-Gases", s) %in% vars) "" else "f-gases",
                              absent = "", units_ok = !is.na(ft) && !any(is.na(x$weight)), stringsAsFactors = FALSE)
     rel[[id]] <- data.frame(check = id, part = x$part, weight = x$weight / ft, stringsAsFactors = FALSE)
   }
@@ -531,15 +533,42 @@ cs_summary <- function(vals, meta, rel, maps = NULL, long = NULL, gwp = cs_gwp()
 
 # Checksum of one report file; writes {prefix}_checksum.csv, {prefix}_checksum_summary.csv and
 # {prefix}_checksum_groups.csv and returns the summary (NULL for a report without a total that has parts).
+# extra (optional): rows in the long form of cs_long (Model, Scenario, Region, Variable, Unit, year, value) that the
+# report does not hold, used by the Kyoto check only (F-gases by node, Emissions|F-Gases|X in Mt CO2-equiv/yr).
 run_checksum <- function(report_path, prefix, version = NULL,
-                         rules_path = file.path(getwd(), "kaist/core/data/checksum_groups.csv")) {
+                         rules_path = file.path(getwd(), "kaist/core/data/checksum_groups.csv"), extra = NULL) {
   tol_abs <- get0("checksum_tol_abs", ifnotfound = 1e-6)
   tol_rel <- get0("checksum_tol_rel", ifnotfound = 1e-6)
   gwp <- cs_gwp(get0("GWP_version", ifnotfound = "AR5"), get0("checksum_gwp", ifnotfound = NULL))
   long <- cs_long(cs_read_report(report_path))
   units <- long %>% dplyr::distinct(Variable, Unit)
   tr <- cs_relations(units, cs_read_rules(rules_path), cs_read_definitions(version, unique(long$Variable)))
-  ky <- cs_kyoto_relations(units, gwp)
+  extra_vars <- character(0)
+  if (!is.null(extra) && nrow(extra) > 0) {
+    extra <- as.data.frame(extra, stringsAsFactors = FALSE)
+    extra$year <- as.character(extra$year); extra$value <- as.numeric(extra$value)
+    extra <- extra[extra$year %in% unique(long$year), c("Model", "Scenario", "Region", "Variable", "Unit", "year", "value")]
+    if (any(extra$Variable %in% units$Variable)) stop("checksum: extra rows repeat variables of the report", call. = FALSE)
+    extra_vars <- unique(extra$Variable)
+  }
+  long_k <- if (length(extra_vars) > 0) dplyr::bind_rows(long, extra) else long
+  ky <- cs_kyoto_relations(long_k %>% dplyr::distinct(Variable, Unit), gwp)
+  # An extra row completes a Kyoto node only where every model, scenario and region with the node has it. Otherwise
+  # the node stays partial (F-gases without a row, as without extra rows), and a node whose only part is an extra
+  # row is not checked.
+  if (length(extra_vars) > 0 && !is.null(ky$meta)) {
+    key <- function(d) unique(paste(d$Model, d$Scenario, d$Region))
+    drop <- character(0)
+    for (id in ky$meta$check) {
+      p <- ky$rel$part[ky$rel$check == id]; fv <- intersect(p, extra_vars)
+      if (length(fv) == 0) next
+      tot <- ky$meta$total[ky$meta$check == id]
+      if (all(key(long[long$Variable == tot & !is.na(long$value), ]) %in% key(extra[extra$Variable %in% fv, ]))) next
+      if (length(setdiff(p, fv)) == 0) drop <- c(drop, id) else ky$meta$partial[ky$meta$check == id] <- "f-gases"
+    }
+    ky$meta <- ky$meta[!ky$meta$check %in% drop, ]; ky$rel <- ky$rel[!ky$rel$check %in% drop, ]
+  }
+  long <- long_k
   meta <- rbind(tr$meta, ky$meta); rel <- rbind(tr$rel, ky$rel)
   if (is.null(meta) || nrow(meta) == 0) {
     cat("\n=== Checksum: no total with parts in this report ===\n")
