@@ -33,6 +33,16 @@ rok_query_fixes <- list(
   list(title = "final energy consumption by sector and fuel",
        from  = "(exists(child::keyword/@final-energy)))]",
        to    = "(exists(child::keyword/@final-energy)) or @name='HVC olefins' or @name='HVC aromatics' or @name='cracker furnace')]"),
+  # Primary energy is traced back from the inputs of the final-energy sectors, so the feedstock of the chemical routes
+  # (naphtha, LPG, ethane, coal) was left out: the routes become starting sectors too. Their purchases of chemical
+  # energy use and of furnace heat are traced from those sectors themselves; their refinery co-products are secondary
+  # outputs whose crude the query already gives to refined liquids. These inputs are not traced from the routes.
+  list(title = "primary energy consumption with CCS by region (direct equivalent)",
+       from  = "(@name='unconventional oil production' or exists(child::keyword/@final-energy))]",
+       to    = "(@name='unconventional oil production' or exists(child::keyword/@final-energy) or @name='HVC olefins' or @name='HVC aromatics')]"),
+  list(title = "primary energy consumption with CCS by region (direct equivalent)",
+       from  = "'unconventional oil', 'oil-credits', 'scrap'",
+       to    = "'unconventional oil', 'oil-credits', 'chemical energy use', 'cracker furnace', 'olefin co-products', 'aromatic co-products', 'scrap'"),
   # Electricity made outside the electricity sector: industrial cogeneration (the query names "industrial energy use",
   # which GCAM 9.1 no longer has), CHP of district heat and industrial steam plants, steelworks and refinery power;
   # on-site power goes to elect_td_ind. The power-only plants of industry are a sector of their own
