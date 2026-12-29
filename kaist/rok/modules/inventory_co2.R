@@ -14,7 +14,10 @@
 #              go to their own variables;
 #   4. owner   pooled autoproducer plants by owner and fuel
 #              (data/kor_plant_owners_by_code.csv, data/owner_variables.csv);
-#   5. years   a map row may name a first year and the variable before it.
+#   5. share   a part of a sector's CO2, by fuel and year, belongs to another category
+#              (data/kor_other_industry_minerals.csv: other industry's glass, ceramics,
+#              lime and other non-cement minerals, 1.A.2.f); the rest stays with the row;
+#   6. years   a map row may name a first year and the variable before it.
 # All functions are data in, data out. Query tables have the rgcam columns
 # (scenario, region, sector, subsector, technology, year, value; MtC).
 ################################################################################
@@ -43,6 +46,7 @@ rok_read_tables <- function(dir = file.path(getwd(), "kaist/rok/data")) {
   rd <- function(f) utils::read.csv(file.path(dir, f), comment.char = "#", stringsAsFactors = FALSE, check.names = FALSE)
   list(rok_map = rd("rok_co2_map.csv"), carriers = rd("rok_carbon_carriers.csv"),
        owners = rd("kor_plant_owners_by_code.csv"), owner_vars = rd("owner_variables.csv"),
+       shares = if (file.exists(file.path(dir, "kor_other_industry_minerals.csv"))) rd("kor_other_industry_minerals.csv") else NULL,
        crosswalk = rd("inventory_crosswalk.csv"), nonco2_rules = rd("rok_nonco2_map.csv"), fgas_nodes = rd("rok_fgas_nodes.csv"),
        inventory_rows = rd("inventory_rows.csv"), explained = rd("inventory_explained.csv"))
 }
@@ -93,6 +97,8 @@ rok_co2_variables <- function(co2_tech, co2_sector_nobio, co2_resource, inputs_t
   tb <- rok_nobio_by_tech(co2_tech, co2_sector_nobio, region)
   rok_map <- tables$rok_map; carriers <- tables$carriers
   owners <- tables$owners[!is.na(tables$owners$share), ]
+  shares <- if (is.null(tables$shares)) NULL else tables$shares[!is.na(tables$shares$share), ]
+  sy <- if (is.null(shares)) numeric(0) else sort(unique(shares$year))
   owner_var <- stats::setNames(tables$owner_vars$iamc_variable, tables$owner_vars$code)
   stock <- split(stock_map$var, paste(stock_map$sector, stock_map$subsector, stock_map$technology, sep = "\r"))
   cin <- inputs_tech[inputs_tech$region == region & inputs_tech$input %in% carriers$input, ]
@@ -140,6 +146,17 @@ rok_co2_variables <- function(co2_tech, co2_sector_nobio, co2_resource, inputs_t
       } else {
         for (j in seq_len(nrow(sh))) put(rok_var_chain(owner_var[[sh$code[j]]]), scen, y, v * sh$share[j] / sum(sh$share))
       }
+    } else if (rule$rule == "share") {
+      f <- rok_tech_fuel(t)
+      rest <- v
+      if (!is.na(f) && length(sy) > 0) {
+        sh <- shares[shares$fuel == f & shares$year == min(max(y, min(sy)), max(sy)), ]
+        for (j in seq_len(nrow(sh))) {
+          part <- v * sh$share[j]
+          put(rok_var_chain(owner_var[[sh$code[j]]]), scen, y, part); rest <- rest - part
+        }
+      }
+      put(rok_var_chain(rule$iamc_variable), scen, y, rest)
     } else if (rule$rule == "carrier") {
       cap <- sval[paste(scen, s, ss, t, y, sep = "\r")]
       cap <- if (length(cap) == 0 || is.na(cap)) 0 else cap
