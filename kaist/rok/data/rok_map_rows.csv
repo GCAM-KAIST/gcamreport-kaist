@@ -38,6 +38,7 @@ co2_tech_map,sector;subsector;technology,district heat production;refined liquid
 co2_tech_map,sector;subsector;technology,industrial steam production;biomass;biomass CHP,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
 co2_tech_map,sector;subsector;technology,industrial steam production;biomass;biomass boiler,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
 co2_tech_map,sector;subsector;technology,industrial steam production;coal;coal CHP,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
+co2_tech_map,sector;subsector;technology,industrial steam production;coal;coal boiler,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
 co2_tech_map,sector;subsector;technology,industrial steam production;gas;gas CHP,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
 co2_tech_map,sector;subsector;technology,industrial steam production;gas;gas boiler,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
 co2_tech_map,sector;subsector;technology,industrial steam production;refined liquids;refined liquids CHP,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,industry's own steam plants; by owner in the inventory module
@@ -128,6 +129,9 @@ final_energy_map,sector;input,iron and steel;H2 industrial pipeline,iron and ste
 final_energy_map,sector;input,clinker;electricity,cement;electricity,,,,kiln electricity
 final_energy_map,sector;input,chemical energy use;industrial steam,chemical energy use;district heat,,,,steam bought from industrial steam plants (KEEI heat)
 final_energy_map,sector;input,other industrial energy use;industrial steam,other industrial energy use;district heat,,,,steam bought from industrial steam plants (KEEI heat)
+final_energy_map,sector;input,other industrial energy use;geothermal heat,other industrial energy use;district heat,,,,heat of the industrial ground-source heat pumps (KEEI geothermal as produced)
+final_energy_map,sector;input,other industrial energy use;solar,other industrial energy use;district heat,,,,heat of the industrial solar water heaters (KEEI solar heat)
+final_energy_map,sector;input,agricultural energy use;geothermal heat,agricultural energy use;district heat,,,,heat of the farm ground-source heat pumps (KEEI geothermal as produced)
 final_energy_map,sector;input,process heat food processing;industrial steam,process heat food processing;district heat,,,,steam bought from industrial steam plants (KEEI heat)
 final_energy_map,sector;input,process heat paper;industrial steam,process heat paper;district heat,,,,steam bought from industrial steam plants (KEEI heat)
 transport_final_en_map,sector;input;mode,trn_aviation_intl;refined liquids bunker;International Aviation,trn_aviation_intl;refined liquids bunkers;International Aviation,,,,
