@@ -24,6 +24,14 @@ The settings file reads the reference scenario (`Reference_KOR` in `database_bas
 - step 1 is the core script (`kaist/core/step1_generate_report.R`) with the GCAM-ROK overrides of `functions.R`;
 - step 2 (`step2_inventory.R`) rebuilds South Korea's emission rows by inventory category, compares them with the
   inventory and checks every total against the sum of its parts. `--from 2` skips step 1.
+- step 2 also rebuilds South Korea's primary energy rows (`modules/primary_energy.R`) from what the region consumes: its
+  supply of the primary goods (regional oil, coal, natural gas, biomass) less the refined products it exports, the
+  electricity of nuclear, hydro, wind and solar plants and the hydrogen of dedicated plants (direct equivalent), and the
+  solar and geothermal heat of heat technologies; w/ CCS is the primary fuel of the technologies that capture CO2. The
+  package's query traces final energy back through average input coefficients and gave the power sector's fuel mix also to
+  the electricity made as a co-product by steam plants, steelworks and refineries (2021: nuclear and renewables +8.9%,
+  total +5%). International bunkers stay in, as the template's Final Energy holds them (`Final Energy (w/o bunkers)` is the
+  national total without them).
 
 The settings file queries South Korea only (step 1 takes about a minute); `ROK_REGIONS=All` asks for every region.
 Both have been run: South Korea's rows are the same, the World rows move by the changes of the regions.

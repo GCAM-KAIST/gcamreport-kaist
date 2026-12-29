@@ -171,7 +171,7 @@ patch_project_data <- function(version) {
 # The inventory step
 ################################################################################
 # Functions of the modules (data in, data out); sourcing defines them only.
-for (f in c("inventory_co2.R", "inventory_gases.R", "inventory_workbook.R")) source(file.path(getwd(), "kaist/rok/modules", f))
+for (f in c("inventory_co2.R", "inventory_gases.R", "inventory_workbook.R", "primary_energy.R")) source(file.path(getwd(), "kaist/rok/modules", f))
 
 # Rebuild one region's emission rows of a wide report by inventory category (kaist/rok/README.md): CO2, CH4 and N2O
 # from the project, the Kyoto gas rows as the sum of the gases at each node, and for the other regions the two
@@ -230,6 +230,11 @@ rok_inventory_step <- function(report, prj, region = target_region, version = pa
   land <- rok_afolu_land(report, region, template_vars)
   if (!is.null(land)) report <- keep(rok_replace_gas(report, land, region, "Emissions|CO2|AFOLU|Land", "Mt CO2/yr", template_vars), "Land")
   report <- keep(rok_rebuild_kyoto(report, fg$kyoto, region, template_vars, gwp_ch4, gwp_n2o), "Kyoto")
+  # Primary energy from what the region consumes (modules/primary_energy.R), not traced back from final energy
+  pe <- rok_primary_energy(q("inputs by tech"), q("elec gen by subsector"), q("hydrogen production by tech"), q("CO2 sequestration by tech"),
+                           g("carbon_seq_tech_map"), g("primary_energy_map"), region)
+  report <- keep(rok_replace_gas(report, pe, region, "Primary Energy", "EJ/yr", template_vars), "Primary Energy")
+  variables <- rbind(variables, pe[, c("scenario", "var", "year", "value")])
   report <- rok_kyoto_add_left_out(report, co2_res, nonco2_sub, g("nonco2_emis_sector_map"), gwp_ch4, gwp_n2o, skip = region, template_vars = template_vars)
   added <- attr(report, "added")
 
