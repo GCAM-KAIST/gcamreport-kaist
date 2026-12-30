@@ -1344,6 +1344,15 @@ A user can adjust the query to search for any of:
      </supplyDemandQuery>
    </aQuery>
    <aQuery>
+      <region name="USA" />
+      <supplyDemandQuery title="traded industrial_roundwood inputs">
+         <axis1 name="input">input</axis1>
+         <axis2 name="Year">demand-physical[@vintage]</axis2>
+         <xPath buildList="true" dataName="input" group="false" sumAll="false">*[@type='sector' and @name='traded industrial_roundwood']/*[@type='subsector']/*[@type='technology']/*[@type='input']/demand-physical/node()</xPath>
+         <comments>Exports of industrial roundwood by exporting region (one subsector per exporter). The traded sector sits in the USA region, so this query is read there whatever regions the report covers.</comments>
+     </supplyDemandQuery>
+   </aQuery>
+   <aQuery>
       <all-regions />
       <supplyDemandQuery title="transport service output by mode">
          <axis1 name="mode">subsector</axis1>

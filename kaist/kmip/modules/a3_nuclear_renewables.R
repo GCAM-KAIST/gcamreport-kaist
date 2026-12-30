@@ -71,6 +71,7 @@ scale_renewable_primary <- function(data, factor = 2.1) {
                     data$Region == reg)
 
     total_increase <- numeric(length(year_cols_data))
+    nbr_increase <- numeric(length(year_cols_data))  # Solar, Wind, Hydro and Geothermal are the non-biomass renewables
 
     for (source in renewable_sources) {
       # Find top-level variable row
@@ -98,6 +99,7 @@ scale_renewable_primary <- function(data, factor = 2.1) {
         if (length(top_row) > 0) {
           new_top <- as.numeric(data[top_row, year_cols_data])
           total_increase <- total_increase + (new_top - original_top)
+          if (source != "Nuclear") nbr_increase <- nbr_increase + (new_top - original_top)
         }
       }
     }
@@ -106,6 +108,12 @@ scale_renewable_primary <- function(data, factor = 2.1) {
     total_increase[is.na(total_increase)] <- 0
     if (length(pe_row) > 0 && sum(abs(total_increase), na.rm = TRUE) > 0) {
       data[pe_row, year_cols_data] <- as.numeric(data[pe_row, year_cols_data]) + total_increase
+    }
+    # and the increase of the renewables to their aggregate, so that it stays the sum of its parts
+    nbr_row <- which(data$Variable == "Primary Energy|Non-Biomass Renewables" & data$Scenario == scen & data$Region == reg)
+    nbr_increase[is.na(nbr_increase)] <- 0
+    if (length(nbr_row) > 0 && sum(abs(nbr_increase), na.rm = TRUE) > 0) {
+      data[nbr_row, year_cols_data] <- as.numeric(data[nbr_row, year_cols_data]) + nbr_increase
     }
   }
 
