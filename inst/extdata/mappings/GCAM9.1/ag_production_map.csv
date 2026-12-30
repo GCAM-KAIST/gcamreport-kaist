@@ -20,7 +20,7 @@ SugarCrop,Agricultural Production,Agricultural Production|Crops,Agricultural Pro
 Vegetables,Agricultural Production,Agricultural Production|Crops,Agricultural Production|Crops|Other Crops,,,Agricultural Production|Non-Energy,1
 Wheat,Agricultural Production,Agricultural Production|Crops,Agricultural Production|Crops|Cereals,,,Agricultural Production|Non-Energy,1
 Beef,Agricultural Production,Agricultural Production|Livestock,Agricultural Production|Livestock|Ruminant,Agricultural Production|Livestock|Ruminant|Meat,,Agricultural Production|Non-Energy,1
-Dairy,Agricultural Production,Agricultural Production|Livestock,Agricultural Production|Livestock|Dairy,Agricultural Production|Livestock|Ruminant|Dairy,,Agricultural Production|Non-Energy,1
+Dairy,Agricultural Production,Agricultural Production|Livestock,Agricultural Production|Livestock|Ruminant,Agricultural Production|Livestock|Ruminant|Dairy,,Agricultural Production|Non-Energy,1
 Pork,Agricultural Production,Agricultural Production|Livestock,Agricultural Production|Livestock|Non-Ruminant,Agricultural Production|Livestock|Non-Ruminant|Meat,Agricultural Production|Livestock|Non-Ruminant|Meat|Pig,Agricultural Production|Non-Energy,1
 Poultry,Agricultural Production,Agricultural Production|Livestock,Agricultural Production|Livestock|Non-Ruminant,Agricultural Production|Livestock|Non-Ruminant|Meat,Agricultural Production|Livestock|Non-Ruminant|Meat|Poultry,Agricultural Production|Non-Energy,1
 SheepGoat,Agricultural Production,Agricultural Production|Livestock,Agricultural Production|Livestock|Ruminant,Agricultural Production|Livestock|Ruminant|Meat,,Agricultural Production|Non-Energy,1

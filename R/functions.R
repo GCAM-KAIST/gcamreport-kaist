@@ -242,6 +242,47 @@ filter_data_regions <- function(data, GCAM_version = 'v8.2') {
   return(data)
 }
 
+#' world_queries
+#'
+#' Queries whose totals over every region some variables need: the capacity factors of the base year compare world
+#' generation with the IEA's world capacity, and the investment in extraction splits a world total by the regions'
+#' production. When the report covers only some regions, `create_project` reads these queries for all regions too and
+#' keeps them as "<title> [all regions]".
+#' @export
+world_queries <- c("elec gen by gen tech", "resource production by tech and vintage", "regional primary energy prices")
+
+#' world_query_name
+#'
+#' Name of the copy of a query that holds every region (see `world_queries`).
+#' @param title Title of the query.
+#' @return The name of the copy.
+#' @export
+world_query_name <- function(title) paste0(title, " [all regions]")
+
+#' get_query_all_regions
+#'
+#' Data of a query for every region: the copy that `create_project` reads for all regions when the report covers only
+#' some, otherwise the query itself (which then holds every region).
+#' @param title Title of the query.
+#' @return The query data.
+#' @export
+get_query_all_regions <- function(title) {
+  w <- world_query_name(title)
+  if (w %in% rgcam::listQueries(prj)) rgcam::getQuery(prj, w) else rgcam::getQuery(prj, title)
+}
+
+#' model_timestep
+#'
+#' Length of the model period that ends in each year, from the years of the project (2025 - 2021 = 4 in GCAM 9.1).
+#' @param year Vector of model years.
+#' @return Vector of period lengths in years (5 for the first year of the project).
+#' @export
+model_timestep <- function(year) {
+  yrs <- sort(unique(years_in_prj))
+  prev <- vapply(year, function(y) { p <- yrs[yrs < y]; if (length(p) == 0) NA_real_ else max(p) }, numeric(1))
+  ifelse(is.na(prev), 5, year - prev)
+}
+
 #' compute_reg_sec_weight
 #'
 #' An internal function designed to compute the regional weights of a set of variables. The World region
@@ -525,6 +566,7 @@ filter_desired_regions <- function(des_reg) {
   rmax <- length(rgcam::listQueries(prj))
   void_tmp = TRUE
   while (r <= rmax) {
+    if (endsWith(rgcam::listQueries(prj)[r], " [all regions]")) { r <- r + 1; next }  # copies of all regions
     tmp <- check_inf(rgcam::getQuery(prj, rgcam::listQueries(prj)[r]))
     if ("region" %in% colnames(tmp)) {
       des_reg <- unique(tmp$region)
@@ -2176,7 +2218,7 @@ get_forestry <- function(GCAM_version = 'v8.2') {
   value <- forestry_demand_clean <- forestry_production_clean <- NULL
 
   check_queries('forestry_demand_clean', GCAM_version)
-  check_queries('forestry_production_clean', GCAM_version)
+  check_queries('forestry_production_clean', GCAM_version, optional = "traded industrial_roundwood inputs")
 
   ## INDUSTRIAL ROUNDWOOD
   # demand = domestic + imports
@@ -2192,10 +2234,13 @@ get_forestry <- function(GCAM_version = 'v8.2') {
     dplyr::mutate(var = 'Forestry Demand|Roundwood|Industrial Roundwood') %>%
     dplyr::select(dplyr::all_of(gcamreport::long_columns))
 
-  # production = domestic + exports
+  # production = domestic + exports. The exports are the inputs of the traded sector, which sits in the USA region: the
+  # query "traded industrial_roundwood inputs" reads them there whatever regions the report covers (projects made
+  # before it existed fall back to "inputs by tech", which holds them only when the report covers the USA).
+  exports_query <- if ("traded industrial_roundwood inputs" %in% rgcam::listQueries(prj)) "traded industrial_roundwood inputs" else "inputs by tech"
   forestry_exports <-
-    check_inf(rgcam::getQuery(prj, "inputs by tech"),
-              dataset_name = "inputs by tech") %>%
+    check_inf(rgcam::getQuery(prj, exports_query),
+              dataset_name = exports_query) %>%
     dplyr::filter(stringr::str_detect(technology, stringr::regex("traded industrial_roundwood", ignore_case = TRUE))) %>%
     dplyr::select(-sector,-technology,-input) %>%
     dplyr::mutate(
@@ -3001,99 +3046,88 @@ get_fgas <- function(GCAM_version = 'v8.2', GWP_version = 'AR5') {
 #' @importFrom magrittr %>%
 #' @export
 get_kyoto_gases <- function(GCAM_version = 'v8.2', GWP_version = 'AR5') {
-  ghg <- resource <- subresource <- sector <- variable <- scenario <- tmp <-
-    region <- var <- year <- value <- queryItem1 <- queryItem2 <- queryItem3 <-
+  ghg <- sector <- variable <- scenario <- tmp <- gas <- ag <- root <- under <-
+    region <- var <- year <- value <- queryItem1 <-
     Units <- subsector <- kyoto_gases_clean <- unit_conv <- NULL
 
   check_queries("kyoto_gases_clean", GCAM_version)
 
   var_fun_map <- get(paste('var_fun_map',GCAM_version,sep='_'), envir = asNamespace("gcamreport"))
   queryItem1 <- var_fun_map[var_fun_map$name == "kyoto_gases_clean", "queries"][[1]][1]
-  queryItem2 <- var_fun_map[var_fun_map$name == "kyoto_gases_clean", "queries"][[1]][2]
-  queryItem3 <- var_fun_map[var_fun_map$name == "kyoto_gases_clean", "queries"][[1]][3]
 
   kyoto_sector_map <- get(paste('kyoto_sector_map',GCAM_version,sep='_'), envir = asNamespace("gcamreport"))
+  f_gases <- get(paste('F_GASES',GCAM_version,sep='_'), envir = asNamespace("gcamreport"))
 
-  kyoto_gases_1 <- check_inf(rgcam::getQuery(prj, queryItem1), dataset_name = queryItem1)
-
-  kyoto_gases_fires <- kyoto_gases_1 %>% # Land|Fires|Forest Burning
-    dplyr::filter(grepl('UnmanagedLand', sector) & grepl('ForestFire|GrasslandFires', subsector)) %>%
-    dplyr::mutate(subsector = dplyr::if_else(grepl('ForestFire',subsector),'ForestFire',
-                                             dplyr::if_else(grepl('GrasslandFires',subsector),'GrasslandFires',NA))) %>%
-    dplyr::group_by(Units, scenario, region, sector, sec_subsector = subsector, ghg, year) %>%
+  # F-gases by sector, from the Kyoto map
+  f_gas_kyoto <- check_inf(rgcam::getQuery(prj, queryItem1), dataset_name = queryItem1) %>%
+    dplyr::filter(ghg %in% f_gases) %>%
+    dplyr::mutate(sec_subsector = dplyr::if_else(subsector %in% unique(kyoto_sector_map$subsector), subsector, NA)) %>%
+    dplyr::group_by(Units, scenario, region, sector, sec_subsector, ghg, year) %>%
     dplyr::summarise(value = sum(value)) %>%
-    dplyr::ungroup()
-
-  kyoto_gases_waste <- kyoto_gases_1 %>% # Waste
-    dplyr::filter(grepl('urban processes', sector) & grepl('landfills|wastewater|waste_incineration', subsector)) %>%
-    dplyr::mutate(subsector = dplyr::if_else(grepl('landfills',subsector),'landfills',
-                                             dplyr::if_else(grepl('wastewater',subsector),'wastewater',
-                                                            dplyr::if_else(grepl('waste_incineration',subsector),'waste_incineration',NA)))) %>%
-    dplyr::group_by(Units, scenario, region, sector, sec_subsector = subsector, ghg, year) %>%
-    dplyr::summarise(value = sum(value)) %>%
-    dplyr::ungroup()
-
-  kyoto_gases_agg <- kyoto_gases_1 %>%
-    dplyr::filter(!(grepl('UnmanagedLand', sector) & grepl('ForestFire|GrasslandFires', subsector))) %>%
-    dplyr::filter(!(grepl('urban processes', sector) & grepl('landfills|wastewater|waste_incineration', subsector))) %>%
-    dplyr::mutate(sec_subsector  = dplyr::if_else(subsector %in% unique(kyoto_sector_map$subsector),subsector,NA)) %>%
-    dplyr::group_by(Units, scenario, region, sector, sec_subsector , ghg, year) %>%
-    dplyr::summarise(value = sum(value)) %>%
-    dplyr::ungroup()
-
-  kyoto_gases_2 <- dplyr::bind_rows(kyoto_gases_fires,
-                                    kyoto_gases_waste,
-                                    kyoto_gases_agg) %>%
-    dplyr::filter(!grepl("CO2", ghg)) %>%
-    dplyr::bind_rows(check_inf(rgcam::getQuery(prj, queryItem2),
-                               dataset_name = queryItem2) %>%
-                       dplyr::rename(sector = resource) %>%
-                       dplyr::select(-subresource) %>%
-                       dplyr::mutate(sec_subsector = NA)) %>%
-    dplyr::bind_rows(check_inf(rgcam::getQuery(prj, queryItem3),
-                               dataset_name = queryItem3) %>%
-                       dplyr::mutate(ghg = "CO2") %>%
-                       dplyr::mutate(sec_subsector  = dplyr::if_else(subsector %in% unique(kyoto_sector_map$subsector),subsector,NA)) %>%
-                       dplyr::group_by(Units, scenario, region, sector, sec_subsector , ghg, year) %>%
-                       dplyr::summarise(value = sum(value)) %>%
-                       dplyr::ungroup()) %>%
+    dplyr::ungroup() %>%
     dplyr::mutate(subsector = sector) %>%
     conv_ghg_co2e(GWP_version = GWP_version, GCAM_version = GCAM_version) %>%
-    dplyr::filter(variable %in% get(paste('GHG_gases',GCAM_version,sep='_'), envir = asNamespace("gcamreport"))) %>%
     dplyr::rename(ghg = variable,
                   ghg_sector = sector,
                   sector = subsector,
                   subsector = sec_subsector) %>%
     dplyr::mutate(ghg_sector = dplyr::if_else(is.na(ghg_sector), 'none', ghg_sector))
 
-  # gather deciles if necessary
   if(GCAM_version %in% get('deciles_GCAM_versions', envir = asNamespace("gcamreport"))) {
-    kyoto_gases_2 <- kyoto_gases_2 %>%
+    f_gas_kyoto <- f_gas_kyoto %>%
       tidyr::separate(sector, into = c("sector", "decile"), sep = "_d", extra = "merge", fill = "right") %>%
       dplyr::group_by(Units, scenario, region, ghg, ghg_sector, sector, subsector, year) %>%
       dplyr::summarise(value = sum(value)) %>%
       dplyr::ungroup()
   }
 
-  kyoto_gases_clean <- kyoto_gases_2 %>%
+  f_gas_kyoto <- f_gas_kyoto %>%
     left_join_strict(kyoto_sector_map %>%
                        dplyr::select(-unit_conv) %>%
                        dplyr::mutate(ghg_sector = dplyr::if_else(is.na(ghg_sector), 'none', ghg_sector)),
                      by = c("ghg", "ghg_sector", "sector", "subsector"),
                      mapping = paste('kyoto_sector_map',GCAM_version,sep='_'), multiple = "all", relationship = "many-to-many") %>%
     dplyr::filter(var != 'NoReported', !is.na(var)) %>%
+    dplyr::select(dplyr::all_of(gcamreport::long_columns))
+
+  # CO2, CH4 and N2O: the report's own rows of each gas, weighted by its GWP, node by node, so that every Kyoto row is
+  # the sum of its gases. (The map's path read the CO2 by technology without the biomass correction of the CO2 rows,
+  # left out the CO2 of resource production and dropped the CH4 and N2O of agricultural waste burning.) Agricultural
+  # methane takes its own GWP where the GWP table has one (AR6).
+  gwp <- get(paste('ghg_GWP',GWP_version,sep='_'), envir = asNamespace("gcamreport"))
+  ch4_other <- gwp$GWP[gwp$GHG_gases == "CH4" & is.na(gwp$sector)][1]
+  ch4_agr <- gwp$GWP[gwp$GHG_gases == "CH4" & gwp$sector %in% "AGR"][1]
+  n2o <- gwp$GWP[gwp$GHG_gases == "N2O" & is.na(gwp$sector)][1]
+  gases <- dplyr::bind_rows(co2_emissions_clean, nonco2_clean) %>%
+    dplyr::filter(grepl("^Emissions\\|(CO2|CH4|N2O)(\\||$)", var)) %>%
+    dplyr::mutate(gas = sub("^Emissions\\|([^|]+).*$", "\\1", var)) %>%
+    dplyr::group_by(scenario, region, var, gas, year) %>%
+    dplyr::summarise(value = sum(value, na.rm = TRUE)) %>%
+    dplyr::ungroup()
+  ag_roots <- c("Emissions|CH4|AFOLU|Agriculture", "Emissions|CH4|AFOLU|Agricultural Waste Burning")
+  ag_part <- gases %>%
+    dplyr::filter(gas == "CH4") %>%
+    dplyr::select(scenario, region, var, year) %>%
+    dplyr::inner_join(gases %>% dplyr::filter(var %in% ag_roots) %>% dplyr::select(scenario, region, year, root = var, ag = value),
+                      by = c("scenario", "region", "year"), relationship = "many-to-many") %>%
+    dplyr::mutate(under = var == root | startsWith(var, paste0(root, "|"))) %>%
+    dplyr::filter(under | startsWith(root, paste0(var, "|"))) %>%
+    dplyr::left_join(gases %>% dplyr::select(scenario, region, var, year, own = value), by = c("scenario", "region", "var", "year")) %>%
+    dplyr::mutate(ag = dplyr::if_else(under, own, ag)) %>%
+    dplyr::group_by(scenario, region, var, year) %>%
+    dplyr::summarise(ag = sum(ag, na.rm = TRUE)) %>%
+    dplyr::ungroup()
+  gas_kyoto <- gases %>%
+    dplyr::left_join(ag_part, by = c("scenario", "region", "var", "year")) %>%
+    dplyr::mutate(ag = dplyr::if_else(is.na(ag), 0, ag),
+                  value = dplyr::case_when(gas == "CO2" ~ value,
+                                           gas == "CH4" ~ ch4_other * (value - ag) + ch4_agr * ag,
+                                           gas == "N2O" ~ value * n2o / 1000),
+                  var = sub("^Emissions\\|[^|]+", "Emissions|Kyoto Gases", var)) %>%
+    dplyr::select(dplyr::all_of(gcamreport::long_columns))
+
+  kyoto_gases_clean <- dplyr::bind_rows(gas_kyoto, f_gas_kyoto) %>%
     filter_variables() %>%
-    dplyr::select(dplyr::all_of(gcamreport::long_columns)) %>%
-    dplyr::bind_rows(
-      LUC_emiss %>%
-        dplyr::filter(var == 'Emissions|CO2|AFOLU') %>%
-        dplyr::mutate(var = "Emissions|Kyoto Gases") %>%
-        filter_variables(),
-      LUC_emiss %>%
-        dplyr::filter(var == 'Emissions|CO2|AFOLU') %>%
-        dplyr::mutate(var = "Emissions|Kyoto Gases|AFOLU") %>%
-        filter_variables()
-    ) %>%
     dplyr::group_by(scenario, region, var, year) %>%
     dplyr::summarise(value = sum(value, na.rm = T)) %>%
     dplyr::ungroup()
@@ -5746,12 +5780,30 @@ get_cf_iea_tmp <- function(GCAM_version = 'v8.2') {
   iea_capacity <- get(paste('iea_capacity',GCAM_version,sep='_'), envir = asNamespace("gcamreport")) %>%
     interpolateGCAMdata(yearcol = 'period', year_to_appear = ya)
 
-  # check if the mapping files have a mismatch
-  tmp1 <- secondary_energy_clean %>%
-    dplyr::filter(year == base_year_p, scenario == unique(secondary_energy_clean$scenario)[1]) %>%
-    dplyr::group_by(var) %>%
-    dplyr::summarise(EJ = sum(value, na.rm = T)) %>%
-    dplyr::ungroup()
+  # The capacities of the IEA are the world's, so the generation they are compared with is the world's too. When the
+  # report covers only some regions, the generation comes from the copy of the query that holds every region
+  # (world_queries); otherwise from the report's own generation, which then holds every region.
+  scen1 <- unique(secondary_energy_clean$scenario)[1]
+  elec_world <- if (world_query_name("elec gen by gen tech") %in% rgcam::listQueries(prj)) {
+    check_inf(rgcam::getQuery(prj, world_query_name("elec gen by gen tech")), dataset_name = "elec gen by gen tech")
+  }
+  if (!is.null(elec_world) && !any(grepl("generation", unique(elec_world$subsector)))) {
+    tmp1 <- elec_world %>%
+      dplyr::filter(year == base_year_p, scenario == scen1) %>%
+      dplyr::mutate(output = "electricity") %>%
+      left_join_strict(get(paste('secondary_energy_map',GCAM_version,sep='_'), envir = asNamespace("gcamreport")),
+                       by = c("output", "subsector", "technology"), mapping = paste('secondary_energy_map',GCAM_version,sep='_'), multiple = "all") %>%
+      dplyr::filter(var != 'NoReported', !is.na(var)) %>%
+      dplyr::group_by(var) %>%
+      dplyr::summarise(EJ = sum(value * unit_conv, na.rm = T)) %>%
+      dplyr::ungroup()
+  } else {
+    tmp1 <- secondary_energy_clean %>%
+      dplyr::filter(year == base_year_p, scenario == scen1) %>%
+      dplyr::group_by(var) %>%
+      dplyr::summarise(EJ = sum(value, na.rm = T)) %>%
+      dplyr::ungroup()
+  }
 
   tmp2 <- iea_capacity %>%
     dplyr::filter(period == base_year_p, scenario == "Current Policies Scenario") %>%
@@ -5990,34 +6042,57 @@ get_elec_capacity_add_tmp <- function(GCAM_version = 'v8.2') {
                          dplyr::group_by(scenario, region, technology, vintage, year) %>%
                          dplyr::summarise(value = sum(value, na.rm = T)) %>%
                          dplyr::ungroup()) %>%
-      dplyr::filter(year == vintage, year > 2015) %>%
-      dplyr::group_by(scenario, region, technology, year) %>%
-      dplyr::summarise(value = sum(value, na.rm = T)) %>%
-      dplyr::ungroup() %>%
       # remove grid regions (GCAM-Europe issue)
       dplyr::filter(!region %in% grid_regions) %>%
-      # use GCAM cf for capacity additions
       dplyr::mutate(technology = stringr::str_remove(technology,',depth=1')) %>%
       dplyr::mutate(technology = stringr::str_remove(technology,'_base')) %>%
       dplyr::mutate(technology = stringr::str_remove(technology,'_int')) %>%
       dplyr::mutate(technology = stringr::str_remove(technology,'_peak')) %>%
       dplyr::mutate(technology = stringr::str_remove(technology,'_subpeak')) %>%
       dplyr::filter(technology != 'battery') %>%
-      dplyr::group_by(scenario,region,technology,year) %>%
-      dplyr::summarise(value = sum(value)) %>%
-      dplyr::ungroup() %>%
-      left_join_strict(elec_cf %>%
-                         dplyr::select(-'cf.rgn') %>%
-                         dplyr::rename(year = vintage),
-                       by = c("region", "technology", "year")) %>%
-      dplyr::distinct() %>%
-      # use average annual additions
-      dplyr::mutate(EJ = value / 5) %>%
-      conv_EJ_GW(GCAM_version = GCAM_version) %>%
-      dplyr::group_by(scenario, region, technology, year) %>% #
-      dplyr::summarise(GW = sum(gw, na.rm = T), EJ = sum(EJ, na.rm = T)) %>%
+      dplyr::group_by(scenario, region, technology, vintage, year) %>%
+      dplyr::summarise(value = sum(value, na.rm = T)) %>%
       dplyr::ungroup()
   )
+
+  # GCAM books all the output of a base year as that year's vintage, so the base years carry no additions: they start
+  # after the last base year. A technology whose output never comes from an older vintage after the base year has no
+  # vintages (hydro, rooftop PV) and books each period's output as new; its additions are the increase of its capacity.
+  later <- dplyr::filter(elec_capacity_add, year > base_year, value > 0)
+  no_vintages <- setdiff(unique(later$technology), unique(later$technology[later$vintage < later$year]))
+  cf_by_year <- elec_cf %>%
+    dplyr::select(-'cf.rgn') %>%
+    dplyr::rename(year = vintage)
+  # use GCAM cf for capacity additions; average annual additions over the model period that ends in the year
+  new_vintages <- elec_capacity_add %>%
+    dplyr::filter(year == vintage, year > base_year, !technology %in% no_vintages) %>%
+    dplyr::group_by(scenario, region, technology, year) %>%
+    dplyr::summarise(value = sum(value, na.rm = T)) %>%
+    dplyr::ungroup() %>%
+    left_join_strict(cf_by_year, by = c("region", "technology", "year")) %>%
+    dplyr::distinct() %>%
+    dplyr::mutate(EJ = value / model_timestep(year)) %>%
+    conv_EJ_GW(GCAM_version = GCAM_version)
+  stock_increase <- elec_capacity_add %>%
+    dplyr::filter(technology %in% no_vintages, year >= base_year) %>%
+    dplyr::group_by(scenario, region, technology, year) %>%
+    dplyr::summarise(value = sum(value, na.rm = T)) %>%
+    dplyr::ungroup() %>%
+    left_join_strict(cf_by_year, by = c("region", "technology", "year")) %>%
+    dplyr::distinct() %>%
+    dplyr::mutate(EJ = value) %>%
+    conv_EJ_GW(GCAM_version = GCAM_version) %>%
+    dplyr::group_by(scenario, region, technology) %>%
+    dplyr::arrange(year, .by_group = TRUE) %>%
+    dplyr::mutate(step = model_timestep(year),
+                  gw = pmax(gw - dplyr::lag(gw, default = 0), 0) / step,
+                  EJ = pmax(EJ - dplyr::lag(EJ, default = 0), 0) / step) %>%
+    dplyr::ungroup() %>%
+    dplyr::filter(year > base_year)
+  elec_capacity_add <- dplyr::bind_rows(new_vintages, stock_increase) %>%
+    dplyr::group_by(scenario, region, technology, year) %>%
+    dplyr::summarise(GW = sum(gw, na.rm = T), EJ = sum(EJ, na.rm = T)) %>%
+    dplyr::ungroup()
 
   elec_capacity_add <<- elec_capacity_add
 }
@@ -6364,154 +6439,57 @@ get_transmission_invest <- function(GCAM_version = 'v8.2') {
 #' @importFrom magrittr %>%
 #' @export
 get_resource_investment <- function(GCAM_version = 'v8.2') {
-  resource <- technology <- vintage <- year <- scenario <- region <- rate <-
-    value <- Region <- Variable <- fuel <- production <- share <- invest <- NULL
+  resource <- technology <- vintage <- year <- scenario <- region <- value <- Region <- Variable <- fuel <-
+    production <- price <- intensity <- NULL
 
   check_queries("resource_investment_clean", GCAM_version)
 
-  # Investment of resource production
-  resource_addition <- suppressWarnings(
-    check_inf(rgcam::getQuery(prj, "resource production by tech and vintage"),
+  # The world's investment in fossil fuel extraction (multi-model average of McCollum et al. 2018, the year nearest
+  # the last base year) is split by resource with the world's production value of the base year, and each resource's
+  # share by the regions' production. Shares of the world need every region, so production and prices come from the
+  # copies of all regions when the report covers only some (world_queries). Uranium is a global resource in GCAM (its
+  # production sits in one market region) and is no fossil fuel, so it is not part of this investment.
+  production <- suppressWarnings(
+    check_inf(get_query_all_regions("resource production by tech and vintage"),
               dataset_name = "resource production by tech and vintage") %>%
-      dplyr::filter(resource %in% c("coal", "natural gas", "crude oil", "unconventional oil", "uranium")) %>%
-      tidyr::separate(technology, into = c("technology", "vintage"), sep = ",") %>%
-      dplyr::mutate(vintage = as.integer(sub("year=", "", vintage))) %>%
-      dplyr::filter(year > 2010) %>%
-      dplyr::mutate(
-        resource = sub("crude oil", "oil", resource),
-        resource = sub("unconventional oil", "oil", resource)
-      ) %>%
-      dplyr::group_by(scenario, fuel = resource, region, year) %>%
+      dplyr::filter(resource %in% c("coal", "natural gas", "crude oil", "unconventional oil"), year > 2010) %>%
+      dplyr::mutate(fuel = dplyr::recode(resource, "crude oil" = "oil", "unconventional oil" = "oil")) %>%
+      dplyr::group_by(scenario, fuel, region, year) %>%
       dplyr::summarise(production = sum(value, na.rm = T)) %>%
-      dplyr::ungroup() %>%
-      # expand the uranium regions, since only USA was present (it is a global market)
-      tidyr::complete(tidyr::nesting(scenario, fuel, year), region = available_regions(print = F, GCAM_version)[available_regions(print = F, GCAM_version) != 'World'],
-                      fill = list(production = 0))
+      dplyr::ungroup()
   )
-  # fix Uranium regions
-  if ('uranium' %in% unique(resource_addition$fuel)) {
-    resource_addition <- resource_addition %>%
-      dplyr::group_by(scenario, fuel, year) %>%
-      dplyr::mutate(production = dplyr::if_else(fuel == 'uranium',
-                                                production[region == 'USA'],
-                                                production)) %>%
-      dplyr::ungroup() %>%
-      filter_data_regions(GCAM_version = GCAM_version)
-  } else {
-    resource_addition <- resource_addition %>%
-      filter_data_regions(GCAM_version = GCAM_version)
-  }
+  prices <- check_inf(get_query_all_regions("regional primary energy prices"),
+                      dataset_name = "regional primary energy prices") %>%
+    dplyr::mutate(fuel = sub("regional ", "", fuel)) %>%
+    dplyr::select(scenario, region, year, fuel, price = value)
 
-  # scale 2015 number - average of other model results from Mcollion et al. 2018
-  extraction2015 <-
-    get(paste('investment',GCAM_version,sep='_'), envir = asNamespace("gcamreport")) %>%
-    dplyr::filter(Region == "World", Variable == "Extraction and Conversion - Fossil Fuels", year == 2015) %>%
+  inv <- get(paste('investment',GCAM_version,sep='_'), envir = asNamespace("gcamreport")) %>%
+    dplyr::filter(Region == "World", Variable == "Extraction and Conversion - Fossil Fuels")
+  inv_year <- unique(inv$year)[which.min(abs(unique(inv$year) - base_year_p))]
+  extraction_base <- inv %>%
+    dplyr::filter(year == inv_year) %>%
     dplyr::mutate(value = value * get(paste('convert',GCAM_version,sep='_'), envir = asNamespace("gcamreport"))[['conv_15USD_10USD']]) %>%
     dplyr::summarise(value = mean(value, na.rm = T)) %>%
     unlist()
 
-  extraction2020 <-
-    get(paste('investment',GCAM_version,sep='_'), envir = asNamespace("gcamreport")) %>%
-    # Use the nearest year to the final GCAM base year from the investment dataset
-    dplyr::filter(Region == "World", Variable == "Extraction and Conversion - Fossil Fuels", year == unique(year)[which.min(abs(unique(year) - base_year_p))] ) %>%
-    dplyr::mutate(value = value * get(paste('convert',GCAM_version,sep='_'), envir = asNamespace("gcamreport"))[['conv_15USD_10USD']]) %>%
-    dplyr::summarise(value = mean(value, na.rm = T)) %>%
-    unlist()
-
-  resource_investment2015 <-
-    resource_addition %>%
-    dplyr::filter(year == 2015) %>%
-    left_join_strict(
-      check_inf(rgcam::getQuery(prj, "regional primary energy prices"),
-                dataset_name = "regional primary energy prices") %>%
-        dplyr::mutate(fuel = sub("regional ", "", fuel)) %>%
-        # add uranium (global market)
-        rbind(check_inf(rgcam::getQuery(prj, "prices of all markets"),
-                        dataset_name = "prices of all markets") %>%
-                dplyr::filter(grepl('uranium', market)) %>%
-                dplyr::mutate(fuel = 'uranium') %>%
-                dplyr::select(-market) %>%
-                # from 1975$/kg to 1975$/EJ; 1EJ = 0.08314kg
-                dplyr::mutate(value = value / 0.08314) %>%
-                tidyr::expand_grid(region = available_regions(print = F, GCAM_version)[available_regions(print = F, GCAM_version) != 'World'])) %>%
-        filter_data_regions(GCAM_version = GCAM_version),
-      by = c("scenario", "region", "year", "fuel")
-    ) %>%
-    dplyr::mutate(value = production * value) %>%
-    dplyr::group_by(scenario, resource = fuel, region) %>%
-    dplyr::summarise(value = sum(value, na.rm = T)) %>%
-    dplyr::ungroup() %>%
-    dplyr::group_by(scenario) %>%
-    dplyr::mutate(
-      share = value / sum(value, na.rm = T),
-      invest = share * extraction2015
-    ) %>%
-    dplyr::ungroup()
-
-  resource_investment2020 <-
-    resource_addition %>%
+  # investment per unit of production of each resource in the base year: the world investment times the resource's
+  # share of the world's production value, over the resource's world production
+  intensity_base <- production %>%
     dplyr::filter(year == base_year_p) %>%
-    left_join_strict(
-      check_inf(rgcam::getQuery(prj, "regional primary energy prices"),
-                dataset_name = "regional primary energy prices") %>%
-        dplyr::mutate(fuel = sub("regional ", "", fuel)) %>%
-        # add uranium (global market)
-        rbind(check_inf(rgcam::getQuery(prj, "prices of all markets"),
-                        dataset_name = "prices of all markets") %>%
-                dplyr::filter(grepl('uranium', market)) %>%
-                dplyr::mutate(fuel = 'uranium') %>%
-                dplyr::select(-market) %>%
-                # from 1975$/kg to 1975$/GJ; 1GJ = 83.14kg
-                dplyr::mutate(value = value / 83.14) %>%
-                tidyr::expand_grid(region = available_regions(print = F, GCAM_version)[available_regions(print = F, GCAM_version) != 'World'])) %>%
-        filter_data_regions(GCAM_version = GCAM_version),
-      by = c("scenario", "region", "year", "fuel")
-    ) %>%
-    dplyr::mutate(value = production * value) %>%
-    dplyr::group_by(scenario, resource = fuel, region) %>%
-    dplyr::summarise(value = sum(value, na.rm = T)) %>%
-    dplyr::ungroup() %>%
+    dplyr::left_join(prices, by = c("scenario", "region", "year", "fuel")) %>%
+    dplyr::group_by(scenario, fuel) %>%
+    dplyr::summarise(world_value = sum(production * price, na.rm = T), world_production = sum(production, na.rm = T)) %>%
     dplyr::group_by(scenario) %>%
-    dplyr::mutate(
-      share = value / sum(value, na.rm = T),
-      invest = share * extraction2020
-    ) %>%
-    dplyr::ungroup()
-
-  reg <- dplyr::if_else(desired_regions.global == "All" | "China" %in% desired_regions.global, "China", desired_regions.global[1])[1]
-
-  resource_investment <-
-    resource_addition %>%
-    dplyr::filter(year != base_year_p) %>%
-    dplyr::rename(resource = fuel) %>%
-    dplyr::group_by(scenario, resource) %>%
-    dplyr::mutate(rate = production / production[year == 2015 & region == reg]) %>%
+    dplyr::mutate(intensity = extraction_base * world_value / sum(world_value) / world_production) %>%
     dplyr::ungroup() %>%
-    left_join_strict(
-      resource_investment2015 %>%
-        dplyr::filter(region == reg) %>%
-        dplyr::select(scenario, resource, invest),
-      by = c("scenario", "resource")
-    ) %>%
-    dplyr::bind_rows(resource_addition %>%
-                       dplyr::filter(year == base_year_p) %>%
-                       dplyr::rename(resource = fuel) %>%
-                       dplyr::group_by(scenario, resource) %>%
-                       dplyr::mutate(rate = production / production[region == reg]) %>%
-                       dplyr::ungroup() %>%
-                       left_join_strict(
-                         resource_investment2020 %>%
-                           dplyr::filter(region == reg) %>%
-                           dplyr::select(scenario, resource, invest),
-                         by = c("scenario", "resource")
-                       )) %>%
+    dplyr::select(scenario, fuel, intensity)
+
+  resource_investment <- production %>%
+    filter_data_regions(GCAM_version = GCAM_version) %>%
+    left_join_strict(intensity_base, by = c("scenario", "fuel")) %>%
     dplyr::mutate(
-      value = invest * rate,
-      resource = sub("coal", "Coal", resource),
-      resource = sub("natural gas", "Gas", resource),
-      resource = sub("oil", "Oil", resource),
-      resource = sub("uranium", "Uranium", resource),
-      var = paste0("Investment|Energy Supply|Extraction|", resource)
+      value = intensity * production,
+      var = paste0("Investment|Energy Supply|Extraction|", dplyr::recode(fuel, "coal" = "Coal", "natural gas" = "Gas", "oil" = "Oil"))
     ) %>%
     dplyr::select(dplyr::all_of(gcamreport::long_columns))
 
@@ -6522,19 +6500,15 @@ get_resource_investment <- function(GCAM_version = 'v8.2') {
     dplyr::ungroup() %>%
     dplyr::mutate(var = "Investment|Energy Supply|Extraction|Fossil") %>%
     dplyr::select(dplyr::all_of(gcamreport::long_columns)) %>%
-    dplyr::bind_rows(resource_investment) # %>% dplyr::group_by(scenario, var, year) %>% dplyr::summarise(value = sum(value)) %>% tidyr::spread(year, value)
-
+    dplyr::bind_rows(resource_investment)
 
   # add parent category
   resource_investment_clean <- rbind(
     resource_investment_clean,
     resource_investment_clean %>%
-      dplyr::mutate(var = "Investment|Energy Supply") %>%
-      dplyr::group_by(scenario, region, var, year) %>%
-      dplyr::summarise(value = sum(value)) %>%
-      dplyr::ungroup()
+      dplyr::filter(var == "Investment|Energy Supply|Extraction|Fossil") %>%
+      dplyr::mutate(var = "Investment|Energy Supply")
   )
-
 
   resource_investment_clean <<- resource_investment_clean
 }

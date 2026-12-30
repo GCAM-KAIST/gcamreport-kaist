@@ -8,14 +8,14 @@ c coal,Primary Energy,Primary Energy|Fossil,Primary Energy|Fossil|w/o CCS,Primar
 c coal CCS,Primary Energy,Primary Energy|Fossil,Primary Energy|Fossil|w/ CCS,Primary Energy|Coal,Primary Energy|Coal|w/ CCS,,,,,,1
 d biomass,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/o CCS,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/o CCS,Primary Energy|Biomass|Energy Crops,,,,,1
 d biomass CCS,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/ CCS,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/ CCS,Primary Energy|Biomass|Energy Crops,,,,,1
-d biomassOil,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/o CCS,,,Primary Energy|Biomass|1st Generation,,,,,1
-d biomassOil CCS,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/ CCS,,,Primary Energy|Biomass|1st Generation,,,,,1
-d corn for ethanol,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/o CCS,,,Primary Energy|Biomass|1st Generation,,,,,1
-d corn for ethanol CCS,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/ CCS,,,Primary Energy|Biomass|1st Generation,,,,,1
-d sugar for ethanol,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/o CCS,,,Primary Energy|Biomass|1st Generation,,,,,1
-d sugar for ethanol CCS,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/ CCS,,,Primary Energy|Biomass|1st Generation,,,,,1
-first gen biomass,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/o CCS,Primary Energy|Biomass|1st Generation,,,,,,,1
-first gen biomass CCS,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/ CCS,Primary Energy|Biomass|1st Generation,,,,,,,1
+d biomassOil,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/o CCS,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/o CCS,Primary Energy|Biomass|1st Generation,,,,,1
+d biomassOil CCS,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/ CCS,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/ CCS,Primary Energy|Biomass|1st Generation,,,,,1
+d corn for ethanol,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/o CCS,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/o CCS,Primary Energy|Biomass|1st Generation,,,,,1
+d corn for ethanol CCS,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/ CCS,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/ CCS,Primary Energy|Biomass|1st Generation,,,,,1
+d sugar for ethanol,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/o CCS,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/o CCS,Primary Energy|Biomass|1st Generation,,,,,1
+d sugar for ethanol CCS,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/ CCS,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/ CCS,Primary Energy|Biomass|1st Generation,,,,,1
+first gen biomass,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/o CCS,Primary Energy|Biomass|1st Generation,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/o CCS,,,,,1
+first gen biomass CCS,Primary Energy,Primary Energy|Biomass,Primary Energy|Biomass|w/ CCS,Primary Energy|Biomass|1st Generation,Primary Energy|Biomass|Modern,Primary Energy|Biomass|Modern|w/ CCS,,,,,1
 e nuclear,Primary Energy,Primary Energy|Nuclear,,,,,,,,,1
 f hydro,Primary Energy,Primary Energy|Non-Biomass Renewables,Primary Energy|Hydro,,,,,,,,1
 g wind,Primary Energy,Primary Energy|Non-Biomass Renewables,Primary Energy|Wind,,,,,,,,1

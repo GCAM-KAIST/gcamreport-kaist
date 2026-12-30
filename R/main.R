@@ -246,7 +246,7 @@ create_project <- function(db_path, db_name, prj_name, scenarios = NULL,
       }
 
       # ensure that USA region is read in these queries, which are mapped only to USA
-      if (bq$title %in% c('ag export to the world center (USA) (Intl. Armington competition)')) {
+      if (bq$title %in% c('ag export to the world center (USA) (Intl. Armington competition)', 'traded industrial_roundwood inputs')) {
         table <- suppressMessages({
           rgcam::runQuery(conn, bq$query, sc, 'USA', warn.empty = FALSE)
         })
@@ -272,6 +272,32 @@ create_project <- function(db_path, db_name, prj_name, scenarios = NULL,
       }
     }
   }
+  # Totals over every region (see world_queries): when the report covers only some regions, these queries are read
+  # for all regions too and kept as "<title> [all regions]".
+  if (!(identical(desired_regions, "All"))) {
+    for (sc in scenarios) {
+      for (qn in intersect(world_queries, names(queries_touse_short))) {
+        rlang::inform(paste("Read", qn, "query for all regions"))
+        table <- suppressMessages({
+          rgcam::runQuery(conn, queries_touse_short[[qn]]$query, sc, NULL, warn.empty = FALSE)
+        })
+        if (nrow(table) > 0) {
+          prj_tmp <- rgcam::addQueryTable(
+            project = prj_name, qdata = table,
+            queryname = world_query_name(qn), clobber = FALSE,
+            saveProj = FALSE, show_col_types = FALSE
+          )
+          if (exists("prj")) {
+            prj <- rgcam::mergeProjects(prj_name, list(prj, prj_tmp), clobber = FALSE, saveProj = FALSE)
+          } else {
+            prj <- prj_tmp
+          }
+          rm(prj_tmp)
+        }
+      }
+    }
+  }
+
   if (!exists("prj")) {
     prj <- NULL
   }

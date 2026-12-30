@@ -61,7 +61,7 @@ district heat,biomass,biomass,Secondary Energy|Heat,Secondary Energy|Heat|Biomas
 district heat,coal,coal,Secondary Energy|Heat,Secondary Energy|Heat|Coal,Secondary Energy|Heat|Fossil,,,,Secondary Energy,1
 district heat,gas,gas,Secondary Energy|Heat,Secondary Energy|Heat|Gas,Secondary Energy|Heat|Fossil,,,,Secondary Energy,1
 district heat,refined liquids,refined liquids,Secondary Energy|Heat,Secondary Energy|Heat|Oil,,,,,Secondary Energy,1
-refining,biomass liquids,BTL with hydrogen,Secondary Energy|Liquids,Secondary Energy|Liquids|Hydrogen,Secondary Energy|Liquids|Biomass,,,,Secondary Energy,1
+refining,biomass liquids,BTL with hydrogen,Secondary Energy|Liquids,Secondary Energy|Liquids|Biomass,,,,,Secondary Energy,1
 refining,biomass liquids,FT biofuels,Secondary Energy|Liquids,Secondary Energy|Liquids|Biomass,,,,,Secondary Energy,1
 refining,biomass liquids,FT biofuels CCS level 1,Secondary Energy|Liquids,Secondary Energy|Liquids|Biomass,,,,,Secondary Energy,1
 refining,biomass liquids,FT biofuels CCS level 2,Secondary Energy|Liquids,Secondary Energy|Liquids|Biomass,,,,,Secondary Energy,1
@@ -74,5 +74,5 @@ refining,coal to liquids,coal to liquids,Secondary Energy|Liquids,Secondary Ener
 refining,coal to liquids,coal to liquids CCS level 1,Secondary Energy|Liquids,Secondary Energy|Liquids|Coal,Secondary Energy|Liquids|Fossil,,,,Secondary Energy,1
 refining,coal to liquids,coal to liquids CCS level 2,Secondary Energy|Liquids,Secondary Energy|Liquids|Coal,Secondary Energy|Liquids|Fossil,,,,Secondary Energy,1
 refining,gas to liquids,gas to liquids,Secondary Energy|Liquids,Secondary Energy|Liquids|Gas,Secondary Energy|Liquids|Fossil,,,,Secondary Energy,1
-refining,oil refining,oil refining,Secondary Energy|Liquids,Secondary Energy|Liquids|Oil,,,,,Secondary Energy,1
+refining,oil refining,oil refining,Secondary Energy|Liquids,Secondary Energy|Liquids|Oil,Secondary Energy|Liquids|Fossil,,,,Secondary Energy,1
 refining,biomass liquids,sugar cane ethanol,Secondary Energy|Liquids,Secondary Energy|Liquids|Biomass,,,,,Secondary Energy,1
