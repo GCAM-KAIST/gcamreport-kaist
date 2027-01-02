@@ -47,6 +47,9 @@ co2_tech_map,sector;subsector;technology,plastic waste treatment;chemical recycl
 co2_tech_map,sector;subsector;technology,plastic waste treatment;energy recovery;energy recovery,,Emissions|CO2|Energy|Demand|Industry|Other Sector,yes,3.666667,plastic burned as waste fuel in manufacturing (inventory 1.A.2); its users' rows take it by rule 7 of the inventory module
 co2_tech_map,sector;subsector;technology,plastic waste treatment;incineration;incineration,,Emissions|CO2|Waste,yes,3.666667,inventory 5.C
 co2_tech_map,sector;subsector;technology,refining fossil;oil refining;oil refining,refining;oil refining;oil refining,,,,crude-only refinery good; inventory 1.A.1.b
+co2_tech_map,sector;subsector;technology,trn_freight_rail;Freight Rail (non-electrified);Coal,trn_freight;Freight Rail;Coal,,,,freight rail in two groups: reported as the rail technology was
+co2_tech_map,sector;subsector;technology,trn_freight_rail;Freight Rail (non-electrified);Hybrid Liquids,trn_freight;Freight Rail;Hybrid Liquids,,,,freight rail in two groups: reported as the rail technology was
+co2_tech_map,sector;subsector;technology,trn_freight_rail;Freight Rail (non-electrified);Liquids,trn_freight;Freight Rail;Liquids,,,,freight rail in two groups: reported as the rail technology was
 carbon_seq_tech_map,sector;technology,HVC aromatics;aromatics plant,,NoReported,,3.666667,feedstock carbon kept in products; not reported as capture or removal
 carbon_seq_tech_map,sector;technology,HVC olefins;LPG steam cracking,,NoReported,,3.666667,feedstock carbon kept in products; not reported as capture or removal
 carbon_seq_tech_map,sector;technology,HVC olefins;naphtha steam cracking,,NoReported,,3.666667,feedstock carbon kept in products; not reported as capture or removal
@@ -136,6 +139,18 @@ final_energy_map,sector;input,process heat food processing;industrial steam,proc
 final_energy_map,sector;input,process heat paper;industrial steam,process heat paper;district heat,,,,steam bought from industrial steam plants (KEEI heat)
 transport_final_en_map,sector;input;mode,trn_aviation_intl;refined liquids bunker;International Aviation,trn_aviation_intl;refined liquids bunkers;International Aviation,,,,
 transport_final_en_map,sector;input;mode,trn_shipping_intl;refined liquids bunker;International Ship,trn_shipping_intl;refined liquids bunkers;International Ship,,,,
+transport_final_en_map,sector;input;mode,trn_freight_rail;elect_td_trn;Freight Rail (electrified),trn_freight;elect_td_trn;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+transport_final_en_map,sector;input;mode,trn_freight_rail;elect_td_trn;Freight Rail (non-electrified),trn_freight;elect_td_trn;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+transport_final_en_map,sector;input;mode,trn_freight_rail;refined liquids enduse;Freight Rail (non-electrified),trn_freight;refined liquids enduse;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+transport_final_en_map,sector;input;mode,trn_freight_rail;delivered coal;Freight Rail (non-electrified),trn_freight;delivered coal;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+transport_final_en_map,sector;input;mode,trn_freight_rail;H2 MHDV;Freight Rail (non-electrified),trn_freight;H2 MHDV;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+transport_en_service,sector;subsector;technology,trn_freight;Freight Rail;Freight Rail,,NoReported,,1,pass-through to the freight rail sector (as road)
+transport_en_service,sector;subsector;technology,trn_freight_rail;Freight Rail (electrified);Electric,trn_freight;Freight Rail;Electric,,,,freight rail in two groups: reported as the rail technology was
+transport_en_service,sector;subsector;technology,trn_freight_rail;Freight Rail (non-electrified);Liquids,trn_freight;Freight Rail;Liquids,,,,freight rail in two groups: reported as the rail technology was
+transport_en_service,sector;subsector;technology,trn_freight_rail;Freight Rail (non-electrified);Coal,trn_freight;Freight Rail;Coal,,,,freight rail in two groups: reported as the rail technology was
+transport_en_service,sector;subsector;technology,trn_freight_rail;Freight Rail (non-electrified);Hybrid Liquids,trn_freight;Freight Rail;Hybrid Liquids,,,,freight rail in two groups: reported as the rail technology was
+transport_en_service,sector;subsector;technology,trn_freight_rail;Freight Rail (non-electrified);BEV,trn_freight;Freight Rail;BEV,,,,freight rail in two groups: reported as the rail technology was
+transport_en_service,sector;subsector;technology,trn_freight_rail;Freight Rail (non-electrified);FCEV,trn_freight;Freight Rail;FCEV,,,,freight rail in two groups: reported as the rail technology was
 primary_energy_map,fuel,waste fuel carbon,,NoReported,,1,carbon carrier input no energy
 primary_energy_map,fuel,lime process carbon,,NoReported,,1,carbon carrier input no energy
 primary_energy_map,fuel,steel process carbon,,NoReported,,1,carbon carrier input no energy
@@ -193,6 +208,9 @@ kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;cracker fuel gas;NA,,Emi
 kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;clinker;NA,CO2;NA;cement;NA,,,,
 kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;plastic waste treatment;NA,,Emissions|Kyoto Gases|Waste,yes,1,
 kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;refining fossil;NA,CO2;NA;refining;NA,,,,
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CH4;NA;trn_freight_rail;NA,CH4;NA;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,CO2;NA;trn_freight_rail;NA,CO2;NA;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+kyoto_sector_map,ghg;ghg_sector;sector;subsector,N2O;NA;trn_freight_rail;NA,N2O;NA;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
 nonco2_emis_sector_map,ghg;sector;subsector,CH4;autoproducer electricity;NA,CH4;other industrial energy use;NA,,,,
 nonco2_emis_sector_map,ghg;sector;subsector,CH4;industrial steam production;biomass,CH4;other industrial energy use;biomass,,,,
 nonco2_emis_sector_map,ghg;sector;subsector,CH4;industrial steam production;NA,CH4;other industrial energy use;NA,,,,
@@ -233,6 +251,18 @@ nonco2_emis_sector_map,ghg;sector;subsector,OC;district heat production;biomass,
 nonco2_emis_sector_map,ghg;sector;subsector,OC;district heat production;NA,OC;district heat;NA,,,,
 nonco2_emis_sector_map,ghg;sector;subsector,SO2_2;district heat production;biomass,SO2_2;district heat;biomass,,,,
 nonco2_emis_sector_map,ghg;sector;subsector,SO2_2;district heat production;NA,SO2_2;district heat;NA,,,,
+nonco2_emis_sector_map,ghg;sector;subsector,BC;trn_freight_rail;NA,BC;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,CH4;trn_freight_rail;NA,CH4;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,CO;trn_freight_rail;NA,CO;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,N2O;trn_freight_rail;NA,N2O;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,NH3;trn_freight_rail;NA,NH3;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,NMVOC;trn_freight_rail;NA,NMVOC;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,NOx;trn_freight_rail;NA,NOx;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,OC;trn_freight_rail;NA,OC;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,SO2_1;trn_freight_rail;NA,SO2_1;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,SO2_2;trn_freight_rail;NA,SO2_2;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,SO2_3;trn_freight_rail;NA,SO2_3;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
+nonco2_emis_sector_map,ghg;sector;subsector,SO2_4;trn_freight_rail;NA,SO2_4;trn_freight;Freight Rail,,,,freight rail in two groups: reported as the rail technology was
 water_map,sector;subsector,regional coal;Africa_Eastern coal,regional coal;imported coal,,,,
 water_map,sector;subsector,regional oil;Africa_Eastern crude oil,regional oil;imported crude oil,,,,
 water_map,sector;subsector,regional coal;Africa_Northern coal,regional coal;imported coal,,,,
@@ -353,6 +383,7 @@ energy_price_map,market,globalflyash calibration,,NoReported,,1,market of a mate
 energy_price_map,market,globalGBFSlag calibration,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
 energy_price_map,market,globalgypsum,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
 energy_price_map,market,globalsilicate rock,,NoReported,,1,market of a material a carbon carrier or an intermediate good; no IAMC price
+energy_price_map,market,trn_freight_rail,,NoReported,,1,pass-through sector of freight rail; no IAMC price
 res_extraction_map,resource,GBFSlag,,NoReported,,,material or carbon carrier not an energy resource
 res_extraction_map,resource,GBFSlag calibration,,NoReported,,,material or carbon carrier not an energy resource
 res_extraction_map,resource,aromatic co-products,,NoReported,,,material or carbon carrier not an energy resource

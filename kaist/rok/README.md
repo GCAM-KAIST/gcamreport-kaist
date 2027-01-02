@@ -43,7 +43,7 @@ step 2 (see "KMIP pipeline" below).
 
 The package joins every query strictly to its maps, and GCAM-ROK has names that GCAM 9.1 does not have.
 
-- `data/rok_map_rows.csv` holds the rows these names need: 428 names in 13 maps, one line each, either "reported
+- `data/rok_map_rows.csv` holds the rows these names need: 495 names in 15 maps, one line each, either "reported
   like an existing key" or with its variables (no commas inside a field). `patch_project_data()` adds them in memory
   after the KAIST overrides.
 - `tools/list_mapping_gaps.R` lists every missing name of a project in one pass (the package stops at the first).
