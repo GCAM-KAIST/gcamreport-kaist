@@ -1,0 +1,215 @@
+# Carbon factor of Korea's waste fuel by user sector of the model and year (t C per TJ): the factor of the national inventory for the
+# waste it books as fossil fuel in manufacturing (non-renewable municipal waste 25.0; cement kilns with the fossil part of their industrial waste).
+# Derived from the common reporting tables (2024 submission, 1.A.2 other fossil fuels) and the national energy balance. Factors only.
+# The CO2 of the waste fuel's producers goes to the users in proportion to waste fuel x factor (rule 7 of modules/inventory_co2.R). Later years take the last year.
+year,sector,carbon_tC_per_TJ
+1990,process heat cement,39.000
+1990,industrial steam production,25.000
+1990,chemical energy use,25.000
+1990,process heat paper,25.000
+1990,process heat food processing,25.000
+1990,other industrial energy use,25.000
+1991,process heat cement,39.000
+1991,industrial steam production,25.000
+1991,chemical energy use,25.000
+1991,process heat paper,25.000
+1991,process heat food processing,25.000
+1991,other industrial energy use,25.000
+1992,process heat cement,39.000
+1992,industrial steam production,25.000
+1992,chemical energy use,25.000
+1992,process heat paper,25.000
+1992,process heat food processing,25.000
+1992,other industrial energy use,25.000
+1993,process heat cement,39.000
+1993,industrial steam production,25.000
+1993,chemical energy use,25.000
+1993,process heat paper,25.000
+1993,process heat food processing,25.000
+1993,other industrial energy use,25.000
+1994,process heat cement,39.000
+1994,industrial steam production,25.000
+1994,chemical energy use,25.000
+1994,process heat paper,25.000
+1994,process heat food processing,25.000
+1994,other industrial energy use,25.000
+1995,process heat cement,39.000
+1995,industrial steam production,25.000
+1995,chemical energy use,25.000
+1995,process heat paper,25.000
+1995,process heat food processing,25.000
+1995,other industrial energy use,25.000
+1996,process heat cement,39.000
+1996,industrial steam production,25.000
+1996,chemical energy use,25.000
+1996,process heat paper,25.000
+1996,process heat food processing,25.000
+1996,other industrial energy use,25.000
+1997,process heat cement,39.000
+1997,industrial steam production,25.000
+1997,chemical energy use,25.000
+1997,process heat paper,25.000
+1997,process heat food processing,25.000
+1997,other industrial energy use,25.000
+1998,process heat cement,39.000
+1998,industrial steam production,25.000
+1998,chemical energy use,25.000
+1998,process heat paper,25.000
+1998,process heat food processing,25.000
+1998,other industrial energy use,25.000
+1999,process heat cement,39.000
+1999,industrial steam production,25.000
+1999,chemical energy use,25.000
+1999,process heat paper,25.000
+1999,process heat food processing,25.000
+1999,other industrial energy use,25.000
+2000,process heat cement,39.000
+2000,industrial steam production,25.000
+2000,chemical energy use,25.000
+2000,process heat paper,25.000
+2000,process heat food processing,25.000
+2000,other industrial energy use,25.000
+2001,process heat cement,39.000
+2001,industrial steam production,25.000
+2001,chemical energy use,25.000
+2001,process heat paper,25.000
+2001,process heat food processing,25.000
+2001,other industrial energy use,25.000
+2002,process heat cement,39.000
+2002,industrial steam production,25.000
+2002,chemical energy use,25.000
+2002,process heat paper,25.000
+2002,process heat food processing,25.000
+2002,other industrial energy use,25.000
+2003,process heat cement,39.000
+2003,industrial steam production,25.000
+2003,chemical energy use,25.000
+2003,process heat paper,25.000
+2003,process heat food processing,25.000
+2003,other industrial energy use,25.000
+2004,process heat cement,39.000
+2004,industrial steam production,25.000
+2004,chemical energy use,25.000
+2004,process heat paper,25.000
+2004,process heat food processing,25.000
+2004,other industrial energy use,25.000
+2005,process heat cement,37.043
+2005,industrial steam production,25.000
+2005,chemical energy use,25.000
+2005,process heat paper,25.000
+2005,process heat food processing,25.000
+2005,other industrial energy use,25.000
+2006,process heat cement,37.210
+2006,industrial steam production,25.000
+2006,chemical energy use,25.000
+2006,process heat paper,25.000
+2006,process heat food processing,25.000
+2006,other industrial energy use,25.000
+2007,process heat cement,36.981
+2007,industrial steam production,25.000
+2007,chemical energy use,25.000
+2007,process heat paper,25.000
+2007,process heat food processing,25.000
+2007,other industrial energy use,25.000
+2008,process heat cement,37.100
+2008,industrial steam production,25.000
+2008,chemical energy use,25.000
+2008,process heat paper,25.000
+2008,process heat food processing,25.000
+2008,other industrial energy use,25.000
+2009,process heat cement,37.469
+2009,industrial steam production,25.001
+2009,chemical energy use,25.001
+2009,process heat paper,25.001
+2009,process heat food processing,25.001
+2009,other industrial energy use,25.001
+2010,process heat cement,36.581
+2010,industrial steam production,25.000
+2010,chemical energy use,25.000
+2010,process heat paper,25.000
+2010,process heat food processing,25.000
+2010,other industrial energy use,25.000
+2011,process heat cement,39.000
+2011,industrial steam production,25.000
+2011,chemical energy use,25.000
+2011,process heat paper,25.000
+2011,process heat food processing,25.000
+2011,other industrial energy use,25.000
+2012,process heat cement,39.000
+2012,industrial steam production,25.000
+2012,chemical energy use,25.000
+2012,process heat paper,25.000
+2012,process heat food processing,25.000
+2012,other industrial energy use,25.000
+2013,process heat cement,39.000
+2013,industrial steam production,25.000
+2013,chemical energy use,25.000
+2013,process heat paper,25.000
+2013,process heat food processing,25.000
+2013,other industrial energy use,25.000
+2014,process heat cement,39.000
+2014,industrial steam production,25.000
+2014,chemical energy use,25.000
+2014,process heat paper,25.000
+2014,process heat food processing,25.000
+2014,other industrial energy use,25.000
+2015,process heat cement,37.959
+2015,industrial steam production,25.000
+2015,chemical energy use,25.000
+2015,process heat paper,25.000
+2015,process heat food processing,25.000
+2015,other industrial energy use,25.000
+2016,process heat cement,38.842
+2016,industrial steam production,25.000
+2016,chemical energy use,25.000
+2016,process heat paper,25.000
+2016,process heat food processing,25.000
+2016,other industrial energy use,25.000
+2017,process heat cement,39.000
+2017,industrial steam production,25.000
+2017,chemical energy use,25.000
+2017,process heat paper,25.000
+2017,process heat food processing,25.000
+2017,other industrial energy use,25.000
+2018,process heat cement,39.000
+2018,industrial steam production,25.000
+2018,chemical energy use,25.000
+2018,process heat paper,25.000
+2018,process heat food processing,25.000
+2018,other industrial energy use,25.000
+2019,process heat cement,39.000
+2019,industrial steam production,25.000
+2019,chemical energy use,25.000
+2019,process heat paper,25.000
+2019,process heat food processing,25.000
+2019,other industrial energy use,25.000
+2020,process heat cement,39.000
+2020,industrial steam production,25.000
+2020,chemical energy use,25.000
+2020,process heat paper,25.000
+2020,process heat food processing,25.000
+2020,other industrial energy use,25.000
+2021,process heat cement,39.000
+2021,industrial steam production,25.000
+2021,chemical energy use,25.000
+2021,process heat paper,25.000
+2021,process heat food processing,25.000
+2021,other industrial energy use,25.000
+2022,process heat cement,39.000
+2022,industrial steam production,25.000
+2022,chemical energy use,25.000
+2022,process heat paper,25.000
+2022,process heat food processing,25.000
+2022,other industrial energy use,25.000
+2023,process heat cement,39.000
+2023,industrial steam production,25.000
+2023,chemical energy use,25.000
+2023,process heat paper,25.000
+2023,process heat food processing,25.000
+2023,other industrial energy use,25.000
+2024,process heat cement,39.000
+2024,industrial steam production,25.000
+2024,chemical energy use,25.000
+2024,process heat paper,25.000
+2024,process heat food processing,25.000
+2024,other industrial energy use,25.000

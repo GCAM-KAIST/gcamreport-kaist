@@ -1,0 +1,33 @@
+# Groups of the checksum (kaist/core/checksum.R) of the report after the inventory step whose parts do not add up to
+# the total, with the reason. They come from the package's maps or code for variables the inventory step does not
+# rebuild; the greenhouse gas rows it rebuilds add up. step2_inventory.R names any other group that does not add up.
+total,group,reason
+Investment|Energy Supply,carrier,"the package computes the total in code; only electricity, gases, hydrogen and liquids have a row"
+Secondary Energy|Liquids|Fossil,members,the package's map sends oil refining to Liquids|Oil and not to the aggregate Liquids|Fossil
+Secondary Energy|Liquids,fuel,biomass to liquids with hydrogen counts under two fuels in the package's map
+Water Withdrawal,water use,computed in code; water uses outside the five reported
+Water Consumption,water use,computed in code; water uses outside the five reported
+Water Withdrawal|Electricity,fuel,computed in code; the fuels add up to slightly more than the total
+Water Consumption|Electricity,fuel,computed in code; the fuels add up to slightly more than the total
+Gross Emissions|CO2,sector,the total holds the CO2 of waste incineration; the template has no gross row for waste
+Gross Emissions|CO2|Energy|Supply,carrier,the total holds the CO2 of solid fuel transformation; the gross tree has no row for solids
+Emissions|CO2|Energy|Demand,sector,desalinated water counts in two demand sectors of the package's map (0.001 Mt)
+Emissions|Kyoto Gases|Energy|Demand,sector,desalinated water counts in two demand sectors of the package's map (0.001 Mt)
+Final Energy|Residential and Commercial,end use,the package's map has end-use rows for space cooling and space heating only
+Final Energy|Residential,end use,the package's map has end-use rows for space cooling and space heating only
+Final Energy|Commercial,end use,"the package's map has end-use rows for space cooling, space heating and water only"
+Final Energy|Commercial|Water,parts,water and wastewater treatment are in the total only
+Agricultural Production|Livestock,parts,dairy is in the total and not in Ruminant or Non-Ruminant
+Agricultural Production|Livestock|Ruminant,parts,dairy is a part of Ruminant and not in its total
+Land Cover,parts,irrigated root and tuber land is in a part and not in the total
+Land Cover|Cropland,crop,root and tuber crops and other arable land are in the total only
+Land Cover|Cropland,water supply,root and tuber crops are in the total only
+Primary Energy|Biomass,biomass use,first-generation biofuel crops are in the total only
+Emissions|VOC|Industrial Processes,branch,air pollutants of the process sectors have no branch in the package's map
+Emissions|Sulfur|Industrial Processes,branch,air pollutants of the process sectors have no branch in the package's map
+Emissions|NOx|Industrial Processes,branch,air pollutants of the process sectors have no branch in the package's map
+Emissions|NH3|Industrial Processes,branch,air pollutants of the process sectors have no branch in the package's map
+Emissions|CO|Industrial Processes,branch,air pollutants of the process sectors have no branch in the package's map
+Emissions|BC|Industrial Processes,branch,air pollutants of the process sectors have no branch in the package's map
+Emissions|NH3|AFOLU|Land,sector,the NH3 of fodder crops is in the total only
+Emissions|NOx|AFOLU|Land,sector,the NOx of fodder crops is in the total only

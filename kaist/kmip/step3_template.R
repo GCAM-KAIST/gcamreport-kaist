@@ -404,6 +404,11 @@ write_submission <- function(template_path, csv_path, out_path, model = "GC") {
     b[[col("model")]]    <- model
     b[[col("scenario")]] <- scen
     keys <- paste(scen, b[[col("variable")]])
+    # a value whose unit could not be converted keeps its own unit
+    u <- df[keys, "Unit"]; tu <- b[[col("unit")]]
+    own <- !is.na(u) & nzchar(u) & !is.na(tu) & u != tu & !paste(u, tu) %in% paste(unit_table$from, unit_table$to)
+    if (any(own)) cat(sprintf("Unit kept in the submission: %s (%s; template %s)\n", b[[col("variable")]][own], u[own], tu[own]), sep = "")
+    b[[col("unit")]][own] <- u[own]
     for (j in year_cols) {
       v <- suppressWarnings(as.numeric(df[keys, header[j]]))
       v[is.na(v)] <- 0

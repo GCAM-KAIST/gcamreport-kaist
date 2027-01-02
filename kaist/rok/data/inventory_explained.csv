@@ -1,0 +1,5 @@
+# Rows of the inventory check (gas, group, year) that stay outside the tolerance, with the reason.
+# The check marks them "explained"; a row listed here that is within the tolerance is reported, so that the list stays short.
+gas,group,year,reason
+CO2,1.A.3.d,1990,"activity data: the inventory has 34.2 PJ of fuel for domestic navigation and 107.2 PJ for international marine bunkers in 1990, KEEI's energy balance 20.1 PJ and 121.7 PJ; the model follows the energy balance"
+CO2,1.A.4.c,1990,"activity data: the inventory has 79.2 PJ of fuel for agriculture, forestry and fishing in 1990, KEEI's energy balance 87.1 PJ (liquid fuels 69.5 against 77.4); the model follows the energy balance"

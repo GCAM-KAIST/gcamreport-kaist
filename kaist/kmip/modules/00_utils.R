@@ -28,6 +28,8 @@ load_gcam_rda <- function(prefix, version = version_number) {
   # KAIST-patched object (kaist/core/functions.R::patch_gcam_data), if any
   if (exists(".kaist_data") && length(ls(.kaist_data)) == 0) {
     suppressWarnings(suppressMessages(patch_gcam_data(paste0("v", version))))
+    # project rows (settings file: patch_project_data), as in step1
+    if (exists("patch_project_data", mode = "function")) suppressWarnings(suppressMessages(patch_project_data(paste0("v", version))))
   }
   if (exists(".kaist_data") && exists(obj_name, envir = .kaist_data, inherits = FALSE)) {
     return(get(obj_name, envir = .kaist_data))

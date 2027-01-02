@@ -1,0 +1,5 @@
+# Inputs of GCAM-ROK technologies that carry the carbon of an inventory category other than the technology's own (1 unit = 1000 Mt C).
+# CO2 of a carrier = input x 1000 x 44/12 x (1 - the technology's captured share).
+input,inventory_code,iamc_variable,note
+steel process carbon,2.C.1,Emissions|CO2|Industrial Processes|Iron and Steel,blast furnace carbon balance and carbonates and electrodes
+lime process carbon,2.A.2-4,Emissions|CO2|Industrial Processes|Non-Metallic Minerals,lime glass and other carbonate use carried by blast furnace steel
