@@ -99,10 +99,19 @@ following the package's own paths, with these rules:
    and paraffin wax use) to `Emissions|CO2|Product Use|Non-Energy Use`.
 4. **Biogenic carbon stays with biomass technologies.** A sector's difference between the two CO2 queries is not
    spread over its coal, gas and oil technologies.
+5. **Waste fuel: from its producers to its users.** The waste that the inventory books as fossil fuel in
+   manufacturing has a market of its own in the model, and its producers carry the carbon (plastic sent to energy
+   recovery and the market's own supply of other fossil waste, a resource). Their CO2 goes to the technologies that
+   burn the fuel, by waste fuel times the inventory's carbon factor of the sector (`data/kor_waste_fuel_factors.csv`),
+   and then follows those technologies' rows: kilns 1.A.2.f, manufacturing by industry, the steam plants' part by
+   owner (fuel `waste` of the owner table, which holds the part the inventory books under commercial and public,
+   1.A.4.a). Plastic incineration stays 5.C. The package's own map (`rok_map_rows.csv`) places both producers in industry
+   energy, so that its gross rows (`Gross Emissions|CO2|Energy|Demand|Industry`), which these rules do not rewrite,
+   keep the fuel's CO2 in industry.
 
 **CH4 and N2O** (`modules/inventory_gases.R`)
 
-5. The package's path (emissions by subsector, its map, resource production), with the rows of
+6. The package's path (emissions by subsector, its map, resource production), with the rows of
    `data/rok_nonco2_map.csv` (sector, subsector, gas): the fuel combustion of iron and steel, ammonia and the paper
    industry's biomass counts with manufacturing (1.A.2), not with industrial processes; the N2O of fodder crops with
    agricultural soils (3.D), not with land; the CH4 of petrochemicals (2.B.8) and the N2O of nitric acid and the other
@@ -112,7 +121,7 @@ following the package's own paths, with these rules:
 
 **F-gases and the Kyoto rows**
 
-6. HFC, PFC and SF6 totals stay as the package reports them; NF3, which is not among the package's gases, is read
+7. HFC, PFC and SF6 totals stay as the package reports them; NF3, which is not among the package's gases, is read
    with its own query. Each source has the node of its inventory category (`data/rok_fgas_nodes.csv`): substitutes of
    ozone depleting substances (2.F: cooling, foams, fire protection, aerosols, solvents) under
    `Product Use|ODS Substitutes`, electrical equipment (2.G.1) under `Product Use|Other`, fluorochemical production
@@ -120,15 +129,15 @@ following the package's own paths, with these rules:
    `Industrial Processes|Other Sector`, aluminium and magnesium (2.C.3, 2.C.4) under
    `Industrial Processes|Non-Ferrous Metals`. The package books F-gases under energy demand or "Other".
    `Emissions|F-Gases` is the sum of all of them in CO2-eq, with NF3 as in the inventory.
-7. The Kyoto rows are rebuilt as the sum of the gases at each node:
+8. The Kyoto rows are rebuilt as the sum of the gases at each node:
    `Kyoto|X = CO2|X + 28 x CH4|X + 265 x N2O|X + F-gases booked in X` (GWP of the package's table, AR5).
 
 **Land use**
 
-8. The package reports the CO2 of land-use change at `Emissions|CO2|AFOLU` only. The step writes it at
+9. The package reports the CO2 of land-use change at `Emissions|CO2|AFOLU` only. The step writes it at
    `Emissions|CO2|AFOLU|Land` and `...|Land|Land Use and Land-Use Change` too, so that the Kyoto tree has it where the
    template puts it.
-9. GCAM's land-use CO2 is a bookkeeping flux of land-use change. The inventory also counts the sink of forest that
+10. GCAM's land-use CO2 is a bookkeeping flux of land-use change. The inventory also counts the sink of forest that
    stays forest. Runs with KAIST LULUCF carry the difference as the gas `CO2_LULUCF_adj`. The step adds it to the rows
    that hold land-use CO2 (`Emissions|CO2`, `Emissions|CO2|AFOLU` and `[NGHGI]`, the land rows, the Kyoto rows,
    `Gross Removals|CO2`) and shows it in the row `Emissions|CO2|AFOLU|LULUCF Inventory Adjustment`, as module b9 of
@@ -136,17 +145,17 @@ following the package's own paths, with these rules:
 
 **Crosswalk and check**
 
-10. `data/inventory_crosswalk.csv` links inventory categories to variables, by gas; `data/inventory_rows.csv` says where
+11. `data/inventory_crosswalk.csv` links inventory categories to variables, by gas; `data/inventory_rows.csv` says where
    each category is in the GIR workbook. The check sums the variables by the crosswalk and sets them beside the
    inventory (tolerance 0.5 Mt for CO2 and the sector totals, 0.05 Mt for the other gases, or 1%). It covers the five
    sectors, land use and the totals with and without it, and the international bunkers of the memo items.
-11. A row that stays outside the tolerance needs a reason in `data/inventory_explained.csv` (gas, group, year). The
+12. A row that stays outside the tolerance needs a reason in `data/inventory_explained.csv` (gas, group, year). The
    check marks it "explained", prints the rows that are outside without a reason, and names a listed row that is within
    the tolerance again.
 
 **Sums**
 
-12. `kaist/core/checksum.R` runs on the report of this step: every total against the sum of its parts. The greenhouse
+13. `kaist/core/checksum.R` runs on the report of this step: every total against the sum of its parts. The greenhouse
    gas rows that the step rebuilds add up. The template has F-gases only as a total, so the step gives the checksum the
    F-gases it books at each Kyoto node (`{run}_inventory_fgas_nodes.csv`, for the check only, not in the report).
    Groups that do not add up come from the package's maps or code for other variables; each is in
@@ -206,7 +215,9 @@ complete groups that do not are in `data/checksum_known.csv`.
 
 - `step2_adjust.R`: `patch_project_data()` as in step 1; `project_step2(data, prj)` on all regions before Part B;
   `project_step2_korea()` on the Korea data; `step2_skip` names modules to leave out.
-  - `project_step2` runs the inventory step.
+  - `project_step2` runs the inventory step, which also rebuilds South Korea's primary energy on the direct equivalent.
+    Module a3 has already multiplied nuclear and renewable primary energy by 2.1 in every region, so the hook gives the
+    rebuilt rows the same factor (and World the same change): South Korea is on the pipeline's basis like the others.
   - GCAM-ROK leaves out a6 (relabels that row as EJ) and b6 (steel process CO2 by a fixed factor: the model carries
     2.C.1, and `project_step2_korea` fills the row the KMIP mapping reads from it).
 - `step3_template.R`: in the submission workbook a value whose unit cannot be converted carries its own unit (it was
@@ -218,10 +229,11 @@ complete groups that do not are in `data/checksum_known.csv`.
 
 On the reference scenario steps 2 to 5 complete and step 4 has no FAIL: C passes; A warns on keys the KAIST maps
 report as NoReported; B on the carbon price (none in the reference, module a1); D on template rows whose variable the
-reference does not have and on the chemical production row (`Production|Chemicals` is reported in Mt, the template asks EJ). After step 2 the Korea rows give energy 568.3,
+reference does not have and on the chemical production row (`Production|Chemicals` is reported in Mt, the template asks EJ). After step 2 the Korea rows give energy 568.8,
 industrial processes 93.5, product use 34.2, agriculture 22.1, waste 18.7 and land use -38.9 Mt CO2-eq in 2021 (the
 last with the LULUCF adjustment of module b9, which the hook carries into the land rows). `project_check_exceptions`
-lists the rows the step changes: the greenhouse gas trees, `Emissions|F-Gases` and the land rows.
+lists the rows the step changes: the greenhouse gas trees, `Emissions|F-Gases`, the land rows and the rebuilt primary
+energy rows (nuclear, renewables and the total are module a3's rows).
 
 ## Files
 

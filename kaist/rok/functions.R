@@ -301,7 +301,27 @@ rok_inventory_step <- function(report, prj, region = target_region, version = pa
 project_step2 <- function(data, prj) {
   r <- rok_inventory_step(as.data.frame(data, stringsAsFactors = FALSE, check.names = FALSE), prj, lulucf = FALSE)
   cat(paste0("  [GCAM-ROK] ", r$notes), sep = "\n")
-  tibble::as_tibble(r$report)
+  tibble::as_tibble(rok_kmip_primary_basis(r$report, target_region))
+}
+
+# Module a3 (kaist/kmip/modules/a3_nuclear_renewables.R) multiplies the nuclear and renewable primary energy of every
+# region and of World before this hook, and the inventory step then rebuilds the region's primary energy on the direct
+# equivalent. The rebuilt rows get module a3's factor again, and World the same change, so the region is on the
+# pipeline's basis like the other regions.
+rok_kmip_primary_basis <- function(report, region, world = "World") {
+  yrs <- rok_year_cols(report)
+  pe <- which(report$Region == region & (report$Variable == "Primary Energy" | startsWith(report$Variable, "Primary Energy|")))
+  if (length(pe) == 0) return(report)
+  old <- report[pe, , drop = FALSE]
+  new <- scale_renewable_primary(old)
+  report[pe, yrs] <- new[, yrs]
+  for (i in seq_along(pe)) {
+    w <- which(report$Region == world & report$Scenario == old$Scenario[i] & report$Variable == old$Variable[i])
+    if (length(w) == 1) report[w, yrs] <- as.list(as.numeric(report[w, yrs]) + as.numeric(new[i, yrs]) - as.numeric(old[i, yrs]))
+  }
+  cat(sprintf("  [GCAM-ROK] Primary energy of %s on module a3's basis: nuclear and renewables x %s\n", region,
+              formals(scale_renewable_primary)$factor))
+  report
 }
 
 # After module b9 has added the LULUCF inventory adjustment: the adjustment belongs to the land rows too. The KMIP
@@ -323,5 +343,7 @@ project_check_exceptions <- tibble::tribble(
   ~pattern,                                                      ~scope,  ~type,      ~module, ~verify, ~note,
   "^Emissions\\|(CO2|CH4|N2O|Kyoto Gases)(\\||$)",                "all",   "replaced", "rok",   "none",  "rebuilt by inventory category (kaist/rok)",
   "^Emissions\\|F-Gases$",                                        "all",   "replaced", "rok",   "none",  "sum of the F-gases with NF3 (kaist/rok)",
-  "^Emissions\\|(CO2|Kyoto Gases)\\|AFOLU\\|Land(\\|Land Use and Land-Use Change)?$", "korea", "scaled", "rok", "none", "+ CO2_LULUCF_adj, after b9"
+  "^Emissions\\|(CO2|Kyoto Gases)\\|AFOLU\\|Land(\\|Land Use and Land-Use Change)?$", "korea", "scaled", "rok", "none", "+ CO2_LULUCF_adj, after b9",
+  "^Primary Energy\\|(Biomass|Coal|Gas|Oil|Fossil|Non-Biomass Renewables)(\\||$)", "all", "replaced", "rok", "none",
+  "rebuilt from what the region consumes (kaist/rok/modules/primary_energy.R); nuclear, renewables and the total are a3's rows"
 )

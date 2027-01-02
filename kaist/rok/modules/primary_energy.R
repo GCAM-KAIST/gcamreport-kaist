@@ -8,6 +8,7 @@
 #   fossil fuels and bioenergy   the region's supply of the primary goods (regional oil, coal, natural gas, biomass, ...),
 #                                less the refined products it exports, at their energy content as energy balances
 #                                subtract exports; international bunkers stay, as the template's Final Energy holds them
+#   waste fuel                   the waste the inventory books as fossil fuel, where it is burned (Primary Energy|Other)
 #   nuclear, hydro, wind, solar  the electricity they make (direct equivalent, rooftop PV included); hydrogen from
 #   and geothermal               dedicated nuclear, wind or solar plants: the hydrogen made (shared by the resource
 #                                inputs where a technology has two); solar and geothermal heat: the resource input of
@@ -22,7 +23,8 @@ rok_pe_primary_goods <- c(
   "regional biomass" = "d biomass", "regional woodpulp for energy" = "d biomass",
   "regional biomassOil" = "d biomassOil", "regional corn for ethanol" = "d corn for ethanol",
   "regional sugar for ethanol" = "d sugar for ethanol", "regional sugarbeet for ethanol" = "d sugar for ethanol",
-  "traditional biomass" = "j traditional biomass")
+  "traditional biomass" = "j traditional biomass",
+  "waste fuel" = "waste fuel")          # the waste the inventory books as fossil fuel: a market of its own, no sector
 rok_pe_electricity <- c(nuclear = "e nuclear", hydro = "f hydro", wind = "g wind", solar = "h solar", rooftop_pv = "h solar",
                         geothermal = "i geothermal")
 rok_pe_heat <- c("global solar resource" = "global solar resource", "geothermal heat" = "geothermal")

@@ -5,7 +5,7 @@
 # the project, so that each variable holds one category of the national
 # inventory (kaist/rok/README.md). Follows gcamreport::get_co2_emiss() (CO2 by
 # technology, sector totals brought to the no-bio query, map to variables, CO2
-# of resource production) with five rules of its own:
+# of resource production) with rules of its own:
 #   1. map     the package's map, then data/rok_co2_map.csv (* = every subsector
 #              or technology of the sector);
 #   2. no-bio  a sector's bio difference stays with its technologies that are not
@@ -17,7 +17,12 @@
 #   5. share   a part of a sector's CO2, by fuel and year, belongs to another category
 #              (data/kor_other_industry_minerals.csv: other industry's glass, ceramics,
 #              lime and other non-cement minerals, 1.A.2.f); the rest stays with the row;
-#   6. years   a map row may name a first year and the variable before it.
+#   6. years   a map row may name a first year and the variable before it;
+#   7. users   the producers of the waste fuel carry its carbon in the model (plastic sent to energy recovery and the
+#              market's own supply of other fossil waste, a resource). Their CO2 goes to the technologies that burn
+#              the fuel, in proportion to each one's waste fuel times the inventory's carbon factor of its sector
+#              (data/kor_waste_fuel_factors.csv); a user's part then follows that technology's own rule (map, owner
+#              or share), so the plants' part goes on to their owners (fuel "waste" of the owner table).
 # All functions are data in, data out. Query tables have the rgcam columns
 # (scenario, region, sector, subsector, technology, year, value; MtC).
 ################################################################################
@@ -32,14 +37,24 @@ rok_var_chain <- function(leaf) {
   if (length(p) > 2 && p[3] %in% c("Energy", "Industrial Processes")) {
     out <- c(out, paste(p[1], p[2], "Energy and Industrial Processes", sep = "|"))
   }
+  # the template's totals of buildings and of buildings with agriculture, forestry and fishing are not parents by name
+  # (the package's map lists them for every building and farm technology)
+  if (length(p) >= 5 && p[4] == "Demand" && p[5] %in% c("Residential", "Commercial", "AFOFI")) {
+    if (p[5] != "AFOFI") out <- c(out, paste(c(p[1:4], "Residential and Commercial"), collapse = "|"))
+    out <- c(out, paste(c(p[1:4], "Residential and Commercial and AFOFI"), collapse = "|"))
+  }
   out
 }
 
 rok_tech_fuel <- function(technology) {
   ifelse(grepl("^coal", technology), "coal",
          ifelse(grepl("^gas", technology), "gas",
-                ifelse(grepl("^refined liquids", technology), "oil", NA_character_)))
+                ifelse(grepl("^refined liquids", technology), "oil",
+                       ifelse(grepl("^waste fuel", technology), "waste", NA_character_))))
 }
+
+# The fuel whose producers carry its carbon (rule 7) and the resource that is the market's own supply
+rok_waste_fuel <- "waste fuel"
 
 # Read the tables of kaist/rok/data
 rok_read_tables <- function(dir = file.path(getwd(), "kaist/rok/data")) {
@@ -47,6 +62,7 @@ rok_read_tables <- function(dir = file.path(getwd(), "kaist/rok/data")) {
   list(rok_map = rd("rok_co2_map.csv"), carriers = rd("rok_carbon_carriers.csv"),
        owners = rd("kor_plant_owners_by_code.csv"), owner_vars = rd("owner_variables.csv"),
        shares = if (file.exists(file.path(dir, "kor_other_industry_minerals.csv"))) rd("kor_other_industry_minerals.csv") else NULL,
+       waste_factors = if (file.exists(file.path(dir, "kor_waste_fuel_factors.csv"))) rd("kor_waste_fuel_factors.csv") else NULL,
        crosswalk = rd("inventory_crosswalk.csv"), nonco2_rules = rd("rok_nonco2_map.csv"), fgas_nodes = rd("rok_fgas_nodes.csv"),
        inventory_rows = rd("inventory_rows.csv"), explained = rd("inventory_explained.csv"))
 }
@@ -119,20 +135,29 @@ rok_co2_variables <- function(co2_tech, co2_sector_nobio, co2_resource, inputs_t
   }
   unmapped <- list()
   rule_cache <- list()
-  for (n in seq_len(nrow(tb))) {
-    s <- tb$sector[n]; ss <- tb$subsector[n]; t <- tb$technology[n]; y <- tb$year[n]; v <- tb$co2[n]; scen <- tb$scenario[n]
+  pool <- numeric(0)      # CO2 of the waste fuel's producers by scenario and year (rule 7)
+  pool_var <- character(0)
+  add_pool <- function(scen, y, v) {
+    k <- paste(scen, y, sep = "\r")
+    pool[k] <<- (if (is.na(pool[k])) 0 else pool[k]) + v
+  }
+  # The rules for one technology's CO2 (v, Mt CO2)
+  apply_rule <- function(s, ss, t, y, v, scen) {
     tk <- paste(s, ss, t, sep = "\r")
-    if (is.null(rule_cache[[tk]])) rule_cache[[tk]] <- list(rule = rok_rule_for(rok_map, s, ss, t))
+    if (is.null(rule_cache[[tk]])) rule_cache[[tk]] <<- list(rule = rok_rule_for(rok_map, s, ss, t))
     rule <- rule_cache[[tk]]$rule
     if (is.null(rule)) {
       vars <- stock[[tk]]
-      if (is.null(vars)) { unmapped[[length(unmapped) + 1]] <- data.frame(sector = s, subsector = ss, technology = t, year = y, value = v); next }
-      if (any(vars %in% c("NoReported", "noReported"))) next
-      put(vars, scen, y, v); next
+      if (is.null(vars)) { unmapped[[length(unmapped) + 1]] <<- data.frame(sector = s, subsector = ss, technology = t, year = y, value = v); return(invisible()) }
+      if (any(vars %in% c("NoReported", "noReported"))) return(invisible())
+      put(vars, scen, y, v); return(invisible())
     }
     if (rule$rule == "map") {
       before <- !is.na(rule$first_year) && nzchar(as.character(rule$iamc_variable_before)) && y < as.numeric(rule$first_year)
       put(rok_var_chain(if (before) rule$iamc_variable_before else rule$iamc_variable), scen, y, v)
+    } else if (rule$rule == "users") {
+      add_pool(scen, y, v)
+      pool_var[paste(scen, y, sep = "\r")] <<- rule$iamc_variable
     } else if (rule$rule == "owner") {
       f <- rok_tech_fuel(t)
       sh <- NULL
@@ -173,8 +198,37 @@ rok_co2_variables <- function(co2_tech, co2_sector_nobio, co2_resource, inputs_t
     } else {
       stop("rok_co2_map: unknown rule ", rule$rule)
     }
+    invisible()
   }
+  for (n in seq_len(nrow(tb))) apply_rule(tb$sector[n], tb$subsector[n], tb$technology[n], tb$year[n], tb$co2[n], tb$scenario[n])
   rs <- co2_resource[co2_resource$region == region, ]
+  # Rule 7: the waste fuel's own supply is a resource; its CO2 joins the producers' pool, which goes to the users
+  if ("resource" %in% names(rs)) {
+    wr <- rs[rs$resource == rok_waste_fuel, ]
+    rs <- rs[rs$resource != rok_waste_fuel, ]
+    if (nrow(wr) > 0) for (n in seq_len(nrow(wr))) add_pool(wr$scenario[n], wr$year[n], wr$value[n] * conv)
+  }
+  if (length(pool) > 0) {
+    wf <- inputs_tech[inputs_tech$region == region & inputs_tech$input == rok_waste_fuel, ]
+    wf$sector <- rok_strip_decile(wf$sector)
+    fac <- tables$waste_factors
+    factor_of <- function(sec, y) {
+      d <- if (is.null(fac)) NULL else fac[fac$sector == sec, ]
+      if (is.null(d) || nrow(d) == 0) return(25.0)
+      d$carbon_tC_per_TJ[which.min(abs(d$year - min(max(y, min(d$year)), max(d$year))))]
+    }
+    for (k in names(pool)) {
+      sc <- strsplit(k, "\r", fixed = TRUE)[[1]]; y <- as.numeric(sc[2])
+      u <- wf[wf$scenario == sc[1] & wf$year == y & wf$value > 0, ]
+      if (nrow(u) > 0) u <- stats::aggregate(value ~ sector + subsector + technology, data = u, FUN = sum)
+      w <- if (nrow(u) > 0) u$value * vapply(u$sector, factor_of, numeric(1), y = y) else numeric(0)
+      if (length(w) == 0 || sum(w) <= 0) {
+        if (abs(pool[[k]]) > 1e-9) put(rok_var_chain(if (is.na(pool_var[k])) "Emissions|CO2|Energy|Demand|Industry|Other Sector" else pool_var[[k]]), sc[1], y, pool[[k]])
+        next
+      }
+      for (j in seq_len(nrow(u))) apply_rule(u$sector[j], u$subsector[j], u$technology[j], y, pool[[k]] * w[j] / sum(w), sc[1])
+    }
+  }
   if (nrow(rs) > 0) {
     ra <- stats::aggregate(value ~ scenario + year, data = rs, FUN = sum)
     for (n in seq_len(nrow(ra))) put(rok_var_chain("Emissions|CO2|Energy|Supply|Fugitive"), ra$scenario[n], ra$year[n], ra$value[n] * conv)
